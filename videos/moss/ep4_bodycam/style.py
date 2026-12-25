@@ -2,14 +2,14 @@
 import os, math, cv2, numpy as np, timeline as TL
 from script import WHO
 from PIL import Image, ImageDraw, ImageFont
-FONT, SIZE, RF, CRF = 'oswald.ttf', 84, 12, 20
+FONT, SIZE, RF, CRF = 'oswald.ttf', 84, 12, 26
 TXT = lambda w: w.upper()
 CLR = dict(blood='#ff3b30', one='#ff3b30', eating='#ff3b30', inside='#ffffff'); COLS = dict(D='#ffe08a', C='#8fd8ff', O='#ffffff')
 def COLOR(i, now): return COLS[WHO[i]]
 Y = lambda i, t: 1435
 LOOK = {'*': (.86, 1.07, 1.42), 'c01_wet': (.96, 1.05, 1.55), 'c01b_deep': (.96, 1.05, 1.55), 'c02_walls': (.96, 1.05, 1.60), 'c07_turn': (.90, 1.08, 1.34), 'c08_close': (.92, 1.08, 1.30), 'c09_belly': (.95, 1.08, 1.12), 'c10_grin': (.92, 1.08, 1.32), 'c11_inside': (.96, 1.04, 1.36), 'c04_two': (.86, 1.05, 1.30)}
 K = TL.KNOCK; SHAKES = [(K[0], 13), (K[1], 15), (K[2], 22), (TL.BACK, 26), (TL.LUNGE, 20), (TL.BITE-.10, 34)]
-BLACK = [(TL.BITE-.02, TL.BITE+.62), (TL.END-.06, 99)]; HOLD = (); RATES = {'c10_grin': 24, 'c07_turn': 24}; JUMPS = [TL.DARK, TL.BACK, TL.WAKE, TL.WAKE+.10, TL.WAKE+.22, TL.WAKE+.42, TL.WAKE+.50]
+BLACK = [(TL.BITE-.145, TL.BITE+.62), (TL.END-.06, 99)]; HOLD = (); RATES = {'c10_grin': 24, 'c07_turn': 24}; JUMPS = [TL.DARK, TL.BACK, TL.WAKE, TL.WAKE+.10, TL.WAKE+.22, TL.WAKE+.42, TL.WAKE+.50]
 W, H = 1080, 1920; F_ = lambda s, n='vt.ttf': ImageFont.truetype(os.path.join(os.environ['MOSS_FONTS'], n), s); A, B = F_(50), F_(42); T0 = 2*3600+47*60+9; HALL = TL.LINE[2]-.32
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); u, w = xx/W*2-1, yy/H*2-1; r2 = (u*.62)**2+w*w; k_ = 1+.085*(r2-1.2); MX, MY = ((u*k_/1.02+1)*W/2).astype(np.float32), ((w*k_/1.02+1)*H/2).astype(np.float32); EDGE = np.clip(1.35-.62*r2**1.4, 0, 1)[...,None]
 def rough(t, s): return sum(math.sin(t*f+s*p)*a for f, p, a in ((2.3,1.1,.45),(5.1,2.3,.28),(9.7,3.7,.17),(17.3,5.9,.10)))

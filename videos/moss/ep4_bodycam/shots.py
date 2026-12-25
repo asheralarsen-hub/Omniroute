@@ -38,13 +38,13 @@ def c08():
 def c09():
     hall(False, False); room(); M = Moss(); M.pose(); bloody(M); B = Belly(M); world(); t = Torch(.32); a, b = S['c09_belly']; i, li, oh = TL.LINE[11], TL.find(11,'light'), TL.find(12,'oh')
     def at(T):
-        front(M, T, head=(.10,.20,0), jaw=.16, arms=(.25,.25)); fl = .82+.18*math.sin(T*23)*math.sin(T*7); g_ = smooth((T-a-.25)/.35)*fl; h1 = smooth((T-i+.02)/.45)*(1+.10*math.sin(T*9)); h2 = smooth((T-li+.25)/.40)*(1+.10*math.sin(T*8+2)); f = smooth((T-li-.15)/.55)*(1+.06*math.sin(T*11)); B.at([(.160,-.070,-.22,h1*1.05,1),(-.165,-.050,.25,h2*1.05,-1)], (.0,.050,.05*math.sin(T*3),f*1.15,1.12), g_, (0,.03), .035*g_)
+        front(M, T, head=(.10,.20,0), jaw=.16, arms=(.25,.25)); fl = .82+.18*math.sin(T*23)*math.sin(T*7); g_ = smooth((T-a-.25)/.35)*fl; h1 = smooth((T-i+.02)/.45)*(1+.10*math.sin(T*9)); h2 = smooth((T-li+.25)/.40)*(1+.10*math.sin(T*8+2)); f = smooth((T-li-.15)/.55)*(1+.06*math.sin(T*11)); B.at([(.160,-.070,-.22,h1*1.05,1),(-.165,-.050,.25,h2*1.05,-1)], (.0,.060,.05*math.sin(T*3),f*1.05,1.12), g_, (0,.03), .035*g_)
         l, g = path(T, [(a,(.02,CY+.10,1.46),(0,9.0,1.31)),(a+.50,(.02,CY+.04,1.24),(0,8.40,.80)),(b,(.01,CY+.16,1.12),(0,8.40,.76))]); cam(l, g, 27, T, t, sh=1.6, k=lerp(1, .42, smooth((T-a-.2)/.5)))
     return at
 def c10():
     hall(False, False); room(); M = Moss(); M.pose(); bloody(M); B = Belly(M); thr = ico('Throat', (.24,.21,.20), flesh('meat'), M.head, (0,-.17,-.045), 3); [setattr(p, 'use_smooth', True) for p in thr.data.polygons]; world(); t = Torch(.32); a, b = S['c10_grin']; gr, lu = TL.GRIN, TL.LUNGE
     def at(T):
-        k = smooth((T-gr)/.9); q = max(0, min(1, (T-lu)/(b-lu))); j = lerp(.16, .80, k)+1.75*smooth(q/.40); front(M, T, loc=(0,MX[1]-.60*q**2.6,-.10*q), head=(.10*(1-k)-.05-.55*smooth(q/.45),.20*(1-k),0), brow=2*k, grin=k, jaw=j, arms=(.25+.9*q,.25+.9*q), lean=.42*q); thr.hide_render = q <= .02; g_ = .55+.3*math.sin(T*19); B.at([(.160,-.070,-.22,.9+.15*math.sin(T*9),1),(-.165,-.050,.25,.9+.15*math.sin(T*8),-1)], (0,.050,.05*math.sin(T*3),1.0,1.12), g_*.9, (0,.03), .035)
+        k = smooth((T-gr)/.9); q = max(0, min(1, (T-lu)/(b-lu))); j = lerp(.16, .80, k)+1.75*smooth(q/.40); front(M, T, loc=(0,MX[1]-.60*q**2.6,-.10*q), head=(.10*(1-k)-.05-.55*smooth(q/.45),.20*(1-k),0), brow=2*k, grin=k, jaw=j, arms=(.25+.9*q,.25+.9*q), lean=.42*q); thr.hide_render = q <= .02; g_ = .55+.3*math.sin(T*19); B.at([(.160,-.070,-.22,.9+.15*math.sin(T*9),1),(-.165,-.050,.25,.9+.15*math.sin(T*8),-1)], (0,.060,.05*math.sin(T*3),1.0,1.12), g_*.9, (0,.03), .035)
         l, g = path(T, [(a,(.01,CY+.16,1.12),(0,8.40,.76)),(a+.55,(.02,CY-.02,1.38),(0,8.6,1.38)),(lu,(.02,CY-.06,1.40),(0,8.6,1.44)),(b,(.02,CY-.02,1.36),(0,8.3,1.40))]); cam(l, g, 25, T, t, sh=1.8+5*q)
     return at
 # ---------- inside ----------
