@@ -1,0 +1,19 @@
+SANTA VS DUSKWICK: THE LONGEST NIGHT
+
+Story, characters, drawing, score arrangement, sound effects: made for this film, all from code.
+Duskwick, Lord of Night, is an original character. Santa Claus is folklore.
+
+Melodies (public domain)
+  Shchedryk ("Carol of the Bells" tune), Mykola Leontovych, 1916
+  Silent Night, Franz Xaver Gruber, 1818
+  Jingle Bells, James Lord Pierpont, 1857
+Reindeer names: "A Visit from St. Nicholas", 1823 (public domain)
+
+Instrument samples (CC0)
+  VS Chamber Orchestra: Community Edition, Versilian Studios
+Voices
+  Synthetic voices from Kokoro TTS (Apache 2.0)
+Fonts (SIL Open Font License 1.1, see fonts/OFL.txt)
+  Dela Gothic One, Anton, Barlow Semi Condensed
+Render, sampler and voice tools
+  Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar)
