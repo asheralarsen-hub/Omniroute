@@ -1,33 +1,42 @@
-# Moss: a 55-second vertical 3D short
+# Moss: vertical 3D horror shorts
 
-Everything on screen is built in code and path traced with Blender's Cycles engine. The score and sound effects are synthesised, so there is no licensed audio.
+A set of Shorts about a very polite dinosaur. Everything on screen is built in code and path traced with Blender's Cycles engine. The scores and sound effects are synthesised, so there is no licensed audio.
 
-| File | What it does |
+| Episode | Length | Idea |
+|---|---|---|
+| `ep1_garden` | 0:55 | Every friend who leaves Moss gets a flower. Then you find out why. |
+| `ep2_rules` | 0:46 | Five rules for surviving a visit, told by someone who broke the first one. |
+| `ep3_trailcam` | 0:49 | A trail camera is hidden in his garden for six nights. |
+
+## Files
+
+Each episode folder holds `script.py` (voices and lines), `timeline.py` (the cut, derived from the word timings), `shots.py`, `score.py`, `style.py` (grade, captions, overlays) and `YOUTUBE.md` (title, description, upload settings).
+
+| Shared file | What it does |
 |---|---|
-| `narration.py` | Records the voice lines (Edge neural voices) with word timings |
-| `timeline.py` | Turns the word timings into the cut; every shot is timed from here |
 | `lib.py` | Moss, his friends, wind-blown grass, flowers, sky, lights, materials |
-| `sets.py` | Meadow, cottage, tea room, underground |
-| `shots.py` | The 14 shots: staging, acting, camera |
+| `sets.py` | Meadow, cottage, tea room, rain, glowing eyes, roots, dust |
+| `synth.py` | Instruments, sound effects, voice chain, mix |
+| `narration.py` | Records the voice lines (Edge neural voices) with word timings |
 | `render.py` | Renders one shot and resumes where it stopped |
-| `audio.py` | Score, sound design, voice mix |
 | `finish.py` | Motion smoothing, glow, grade, captions, MP4 |
-| `YOUTUBE.md` | Title, description, upload settings |
+| `run.sh` | Runs any of these for one episode |
 
-## Rebuild
+## Rebuild an episode
 
 ```bash
 pip install bpy edge-tts numpy scipy opencv-python-headless pillow
-export MOSS_WORK=/path/to/work MOSS_FONT=/path/to/Fredoka-Bold.ttf
+export MOSS_WORK=/path/to/work        # one work folder per episode
+export MOSS_FONTS=/path/to/fonts      # zilla.ttf (Zilla Slab 700), oswald.ttf (Oswald 700), vt.ttf (VT323)
+EP=ep2_rules
 
-python narration.py $MOSS_WORK/tts
-python timeline.py                                   # prints the shot list
-for s in s01_hook s02_pip s03_gone s04_yellow s05_rosie s06_red s07_row \
-         s08_field s09_cups s10_knock s11_door s12_smile s13_under s14_white; do
-  python render.py $MOSS_WORK/frames $s --size 612x1088 --spp 6
-done
-python audio.py $MOSS_WORK/mix.wav --check
-python finish.py $MOSS_WORK/frames $MOSS_WORK/mix.wav moss.mp4
+python narration.py $EP $MOSS_WORK/tts
+./run.sh $EP $EP/timeline.py                          # prints the shot list
+./run.sh $EP render.py $MOSS_WORK/frames r01_invite --size 612x1088 --spp 6 --fps 12    # once per shot
+./run.sh $EP $EP/score.py $MOSS_WORK/mix.wav
+./run.sh $EP finish.py $MOSS_WORK/frames $MOSS_WORK/mix.wav out.mp4
 ```
 
-Preview a single moment with `python render.py out s12_smile --still .5,.95 --size 360x640`.
+Episode 3 is rendered at 8 fps on purpose, like a real trail camera. Its last shot, `c09_door`, is 12 fps and goes in `frames_12`.
+
+Preview a single moment with `./run.sh $EP render.py out r07_listen --still .5,.95 --size 360x640`.

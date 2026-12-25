@@ -1,10 +1,11 @@
-"""Smooth, grade, caption and encode. Usage: finish.py <framesdir> <mix.wav> <out.mp4> [--sheet t1,t2,..]"""
+"""Smooth, grade, caption and encode; each episode's style.py sets fonts, colours and effects.
+Usage: run.sh <episode> finish.py <framesdir> <mix.wav> <out.mp4> [--sheet t1,t2,..]"""
 import sys, os, re, math, subprocess, numpy as np, cv2, json
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import timeline as TL
-W, H, RF, F = 1080, 1920, int(os.environ.get('RF', 12)), 24; FD, AUD, OUT = sys.argv[1:4]; FONT = os.environ['MOSS_FONT']; cv2.setNumThreads(1)
-CLR = dict(pip='#ffe033', yellow='#ffe033', rosie='#ff5a50', red='#ff5a50', blue='#5aa9ff', peach='#ffae73', plum='#c58bff', moss='#7be08a'); SOFT = '#ffe2ec'
+import timeline as TL, style as ST
+W, H, RF, F = 1080, 1920, int(os.environ.get('RF', getattr(ST, 'RF', 12))), 24; FD, AUD, OUT = sys.argv[1:4]; FONT = os.path.join(os.environ['MOSS_FONTS'], ST.FONT); cv2.setNumThreads(1)
+CLR = ST.CLR; _tc = {}
 # ---- captions ----
 def groups():
     out = []
@@ -26,7 +27,7 @@ def caption(img, t):
     for i, g, a, b in G:
         if a <= t < b: break
     else: return img
-    size = 104; words = [w[0] for w in g]; f = font(size); sp = 26
+    size = ST.SIZE; words = [ST.TXT(w[0]) for w in g]; f = font(size); sp = 26
     while True:
         lines = [[]]; x = 0
         for k, w in enumerate(words):
@@ -39,34 +40,35 @@ def caption(img, t):
     for li, ln in enumerate(lines):
         tot = ln[-1][1]+ln[-1][2]; ox = (W-tot)/2
         for k, x, wd in ln:
-            w, s, e = g[k]; key = re.sub(r'\W', '', w).lower(); on = t >= s-.03; now = on and (k+1 >= len(g) or t < g[k+1][1]-.03); base = SOFT if i == 10 else '#ffffff'; col = CLR.get(key) or ('#ffd34d' if now and i < 12 and i != 10 else base)
-            if i >= 12: col = '#ff6b57' if key in ('never','go') else CLR.get(key, '#fff3e0')
+            w, s, e = g[k]; key = re.sub(r'\W', '', w).lower(); w = ST.TXT(w); on = t >= s-.03; now = on and (k+1 >= len(g) or t < g[k+1][1]-.03); col = CLR.get(key) or ST.COLOR(i, now)
             al = 255 if on else 120; up = 8*math.sin(math.pi*min(1, max(0, (t-s+.03)/.16))) if on else 0; p = (ox+x, y0+li*lh-up); ds.text((p[0], p[1]+7), w, font=f, fill=230, stroke_width=11, stroke_fill=230)
             d.text(p, w, font=f, fill=(*[int(col[q:q+2], 16) for q in (1,3,5)], al), stroke_width=8, stroke_fill=(34,18,20,255))
     sh = sh.filter(ImageFilter.GaussianBlur(13)); M = cv2.getRotationMatrix2D((W/2, 210), 0, pop); L_ = cv2.warpAffine(np.asarray(lay).astype(np.float32), M, (W, 420), flags=cv2.INTER_LINEAR); S_ = cv2.warpAffine(np.asarray(sh).astype(np.float32), M, (W, 420))
-    y = (1455 if i == 11 and t > TL.LINE[11] else 1330)-210; r = img[y:y+420]; r *= (1-.62*S_[...,None]/255); al = L_[...,3:]/255; r[:] = r*(1-al)+L_[...,:3]/255*al; return img
+    y = ST.Y(i, t)-210; r = img[y:y+420]; r *= (1-.62*S_[...,None]/255); al = L_[...,3:]/255; r[:] = r*(1-al)+L_[...,:3]/255*al; return img
 # ---- picture ----
 _im = {}
 def load(i):
     if i not in _im:
         if len(_im) > 4: _im.clear()
-        _im[i] = cv2.cvtColor(cv2.imread(f'{FD}/{i:05d}.png'), cv2.COLOR_BGR2RGB)
+        _im[i] = cv2.cvtColor(cv2.imread(f'{i[0]}/{i[1]:05d}.png'), cv2.COLOR_BGR2RGB)
     return _im[i]
 def tween(a, b, k):
     A, B = load(a), load(b); h, w = A.shape[:2]; s = 480/w; g = [cv2.cvtColor(cv2.resize(q, None, fx=s, fy=s, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY) for q in (A, B)]
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); fw = dis.calc(g[0], g[1], None); bw = dis.calc(g[1], g[0], None); up = lambda f: cv2.resize(cv2.GaussianBlur(f, (0,0), 1.2), (w, h))/s
     fw, bw = up(fw), up(bw); X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); wa = cv2.remap(A, X-k*fw[...,0], Y-k*fw[...,1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); wb = cv2.remap(B, X-(1-k)*bw[...,0], Y-(1-k)*bw[...,1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); return wa*(1-k)+wb*k
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = 1-.26*np.clip((((xx/W-.5)/.72)**2+((yy/H-.5)/.68)**2), 0, 1.3)[...,None]**1.4
-LOOK = {'s03_gone': (.92, 1.05, 1.0), 's09_cups': (1.12, 1.10, 1.0), 's12_smile': (1.10, 1.10, 1.0), 's13_under': (1.12, 1.10, 1.16), 's11_door': (1.18, 1.08, 1.03)}
 def frame(n):
-    t = n/F; name, a, b = next((q for q in TL.SHOTS if q[1] <= t+1e-6 < q[2]), TL.SHOTS[-1]); lo = math.ceil(a*RF-1e-6); hi = math.ceil(b*RF-1e-6)-1; p = min(max(t*RF, lo), hi); i = int(p+1e-6); k = p-i
-    x = load(i).astype(np.float32) if k < .05 or i+1 > hi else tween(i, i+1, k); x = np.clip(cv2.resize(x, (W, H), interpolation=cv2.INTER_LANCZOS4), 0, 255)/255; x = np.clip(x+.55*(x-cv2.GaussianBlur(x, (0,0), 1.6)), 0, 1)
-    sat, con, ex = LOOK.get(name, (1.24, 1.12, 1.05)); small = cv2.resize(x, (W//4, H//4), interpolation=cv2.INTER_AREA); hot = small*np.clip((small.max(2, keepdims=True)-.68)/.30, 0, 1); bl = .55*cv2.GaussianBlur(hot, (0,0), 7)+.55*cv2.GaussianBlur(hot, (0,0), 26); x = 1-(1-x)*(1-np.clip(.62*cv2.resize(bl, (W, H)), 0, 1))
+    t = n/F; name, a, b = next((q for q in TL.SHOTS if q[1] <= t+1e-6 < q[2]), TL.SHOTS[-1]); rf = ST.RATES.get(name, RF); d = FD if rf == RF else f'{FD}_{rf}'; lo = math.ceil(a*rf-1e-6); hi = math.ceil(b*rf-1e-6)-1; p = min(max(t*rf, lo), hi); i = int(p+1e-6); k = p-i
+    if name in ST.HOLD: k = 0
+    elif any(i/rf < j+1e-6 <= (i+1)/rf+1e-6 for j in ST.JUMPS): k = 0          # never blend across a jump cut or a lightning strike
+    x = load((d, i)).astype(np.float32) if k < .05 or i+1 > hi else tween((d, i), (d, i+1), k); x = np.clip(cv2.resize(x, (W, H), interpolation=cv2.INTER_LANCZOS4), 0, 255)/255; x = np.clip(x+.55*(x-cv2.GaussianBlur(x, (0,0), 1.6)), 0, 1)
+    sat, con, ex = ST.LOOK.get(name, ST.LOOK['*']); small = cv2.resize(x, (W//4, H//4), interpolation=cv2.INTER_AREA); hot = small*np.clip((small.max(2, keepdims=True)-.68)/.30, 0, 1); bl = .55*cv2.GaussianBlur(hot, (0,0), 7)+.55*cv2.GaussianBlur(hot, (0,0), 26); x = 1-(1-x)*(1-np.clip(.62*cv2.resize(bl, (W, H)), 0, 1))
     x *= ex; l = (x*np.float32([.2126,.7152,.0722])).sum(2, keepdims=True); x = l+(x-l)*sat; x = np.clip(x, 0, 1); c = x*x*(3-2*x); x = x+(c-x)*(con-1)*3.2; l = np.clip(l, 0, 1); x += np.float32([.018,.004,-.014])*l+np.float32([-.006,.0,.014])*(1-l); x *= VIG
     r = np.random.default_rng(n); x += cv2.GaussianBlur(r.standard_normal((H, W), np.float32), (0,0), .7)[...,None]*.012
-    go = TL.SPEECH_END-.10; white = next(q[1] for q in TL.SHOTS if q[0] == 's14_white')
-    if go < t < go+.6: d = 9*math.exp(-(t-go)*7); x = np.roll(x, (int(d*math.sin(t*90)), int(d*math.cos(t*77))), (0, 1))
-    if white-.20 <= t < white: x[:] = 0
+    for go, amp in ST.SHAKES:
+        if go < t < go+.6: d = amp*math.exp(-(t-go)*7); x = np.roll(x, (int(d*math.sin(t*90)), int(d*math.cos(t*77))), (0, 1))
+    x = ST.post(x, t, n, name)
+    if any(p <= t < q for p, q in ST.BLACK): x[:] = 0
     x = np.clip(x, 0, 1); return (np.clip(caption(x, t), 0, 1)*255+.5).astype(np.uint8)
 def raw(n): return frame(n).tobytes()
 if __name__ == '__main__':

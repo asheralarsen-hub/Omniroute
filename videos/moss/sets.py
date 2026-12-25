@@ -37,12 +37,12 @@ class Smoke:
             k = ((t/s.life)+i/s.n) % 1; o.location = (s.loc[0]+math.sin(k*5+i)*s.size*.8+k*s.size*1.5, s.loc[1], s.loc[2]+k*s.life*s.rise); o.scale = (s.size*math.sin(math.pi*min(1,k*1.02))**.7*(.35+k)+1e-4,)*3
 class Burst:
     """Petals and sparks thrown out when a flower blooms."""
-    def __init__(s, loc, color, t0, n=26, seed=0, power=1.):
-        r = random.Random(seed+17); m1 = mat('BP'+color, color, .6, transl=.4); m2 = mat('BS', '#ffc65a', emit=3.2, fog=False); s.t0 = t0; s.loc = loc; s.p = []
+    def __init__(s, loc, color, t0, n=26, seed=0, power=1., dust=False):
+        r = random.Random(seed+17); m1 = mat('BP'+color, color, .6, transl=.4); m2 = m1 if dust else mat('BS', '#ffc65a', emit=3.2, fog=False); s.t0 = t0; s.loc = loc; s.p = []
         for i in range(n):
             a = r.uniform(0,TAU); sp = r.uniform(.5,1.5)*power; v = (math.cos(a)*sp, math.sin(a)*sp*.8, r.uniform(1.1,2.6)*power)
-            o = mesh('Pt', [(-.5,0,0),(0,-.32,.1),(.5,0,0),(0,.32,.1)], [(0,1,2,3)], m1) if i % 2 else ico('Sp', 1., m2, sub=1); o.visible_shadow = False
-            s.p.append((o, v, r.uniform(.05,.1) if i % 2 else r.uniform(.009,.02), r.uniform(0,6), r.uniform(1.,2.)))
+            o = mesh('Pt', [(-.5,0,0),(0,-.32,.1),(.5,0,0),(0,.32,.1)], [(0,1,2,3)], m1) if i % 2 and not dust else ico('Sp', 1., m2, sub=1); o.visible_shadow = False
+            s.p.append((o, v, r.uniform(.05,.1) if i % 2 and not dust else r.uniform(.006,.016), r.uniform(0,6), r.uniform(1.,2.)))
     def at(s, t):
         k = t-s.t0
         for o, v, sz, ph, life in s.p:
@@ -71,6 +71,9 @@ def meadow(mood='golden', fan_=None, n=90000, avoid=(), gheight=(.16,.42), fill=
     if mood == 'golden':
         FOG.update(color=srgb('#ffae74'), density=fog, start=6); sky([(0,'#ffb271'),(.07,'#ff9464'),(.28,'#d184ac'),(1,'#5b70c4')], GOLD, glow_str=1.7, strength=.8); sun(-GOLD, (1,.60,.30), 6, 2)
         area('Fill', fill_at, (0,0,1.2), (3.5,3.5), (1,.70,.42), fill); tones = ('#2f6b22','#7ab336','#dcd455')
+    elif mood == 'storm':
+        FOG.update(color=srgb('#5d4a63'), density=fog, start=5); d = Vector((.42,1,.07)).normalized(); sky([(0,'#e0683a'),(.05,'#9a4a55'),(.16,'#4b3a63'),(.45,'#231f3f'),(1,'#0f1026')], d, '#ff7a3c', 1.1, strength=.62); sun(-d, (1,.42,.20), 3.4, 2)
+        area('Fill', fill_at, (0,0,1.2), (3.5,3.5), (.55,.60,1), fill); tones = ('#1f4020','#4a7030','#a08a3e')
     elif mood == 'day':
         d = Vector((-.55,.5,.62)).normalized(); FOG.update(color=srgb('#ffe3b5'), density=fog*.6, start=8); sky([(0,'#ffe6b8'),(.12,'#bfe3ee'),(.5,'#6db4ea'),(1,'#3d83d0')], d, glow_str=.8, strength=.85); sun(-d, (1,.86,.62), 5.2, 2)
         area('Fill', fill_at, (0,0,1.2), (3.5,3.5), (1,.85,.66), fill); tones = ('#2f7a26','#74bf3c','#cfe05a')
@@ -125,7 +128,7 @@ class Room:
         # shelf and portraits: one per friend
         box('Shelf', (1.15,.22,.05), dk, None, (.95,YB-.12,1.42)); keep = [('pip',.55),('rosie',.8),('blue',1.05),('peach',1.3)]
         for i, (k, x) in enumerate(keep): ico('Jar', (.075,.075,.1), mat('Jar'+k, COL[k], .35, spec=.5), None, (x,YB-.13,1.53), 2)
-        for i in range(frames): s.frame(i, [COL[k] for k in ('pip','rosie','blue','peach','plum')][i])
+        for i in range(frames): s.frame(i, [COL[k] for k in ('pip','rosie','blue','peach','plum','white')][i])
         if empty_frame: s.frame(frames, None)
         s.light(mood)
     def cup(s, loc, c):
@@ -157,6 +160,9 @@ class Room:
             sky([(0,'#dfe9ee'),(.4,'#b4cfe2'),(1,'#7fa7cc')], strength=1.1); d = (1,-.12,-.62); sun(d, (1,.86,.66), 13, 1.5); shaft(d, (1,.85,.62), .10); area('Win', (-X-.35,cy,cz), (0,0,.6), (1.4,1.1), (.80,.88,1), 150); front((.86,.90,1), 60)
         elif mood == 'night':
             sky([(0,'#31407e'),(.4,'#202a5c'),(1,'#11183a')], strength=.7); d = (1,.25,-.55); sun(d, (.42,.56,1), 3.2, 1.5); shaft(d, (.35,.5,1), .045); area('Win', (-X-.35,cy,cz), (0,0,.6), (1.4,1.1), (.40,.52,1), 30); lamp(40); front((1,.72,.45), 14)
+        elif mood == 'candle':
+            sky([(0,'#27305e'),(.4,'#171d44'),(1,'#0b0f28')], strength=.6); area('Win', (-X-.35,cy,cz), (0,0,.6), (1.4,1.1), (.36,.46,1), 26); lamp(9); front((.55,.55,1), 5)
+            c = empty('Candle', (.02,-.80,s.th)); cyl('Wax', .035, .032, .15, mat('Wax', '#f3e6c8', .5, transl=.3), c, (0,0,0), 8); ico('CFl', (.018,.018,.04), mat('CFlame', '#ffb04a', emit=40, fog=False), c, (0,0,.19), 2); s.candle = point('CandleL', (.02,-.86,s.th+.24), (1,.52,.20), 17, .03)
         elif mood == 'dread':
             sky([(0,'#ffa25c'),(.12,'#ff7e52'),(.5,'#9b6aae'),(1,'#4c5196')], strength=.8); area('Win', (-X-.35,cy,cz), (0,0,.6), (1.4,1.1), (.45,.45,1), 16); lamp(10)
 
@@ -182,3 +188,39 @@ def bake(root, name):
 def kill(root):
     for c in list(root.children): kill(c)
     bpy.data.objects.remove(root)
+
+# ---------- weather and dread (episodes 2 and 3) ----------
+FLAT = lambda x, y: np.zeros_like(np.asarray(x, float))
+class Rain:
+    """Falling streaks in a box, recomputed for every frame."""
+    def __init__(s, n, lo, hi, color='#a9bbe0', emit=.55, w=.0035, length=.34, speed=9.5, slant=.12, seed=2):
+        r = np.random.default_rng(seed); s.lo, s.hi = np.array(lo, float), np.array(hi, float); s.p = s.lo+(s.hi-s.lo)*r.random((n,3)); s.v = speed*(.8+.4*r.random(n)); s.n, s.w, s.L, s.sl = n, w, length, slant
+        s.o = mesh('Rain', np.zeros((n*4,3)).tolist(), [(i*4,i*4+1,i*4+2,i*4+3) for i in range(n)], mat('Rain', color, emit=emit, alpha=.42, fog=False)); s.o.visible_shadow = False; s.o.visible_diffuse = False; MATS['Rain'].cycles.emission_sampling = 'NONE'
+    def at(s, t):
+        z = s.lo[2]+(s.p[:,2]-s.lo[2]-s.v*t) % (s.hi[2]-s.lo[2]); x = s.p[:,0]+s.sl*(s.hi[2]-z); y = s.p[:,1]; V = np.zeros((s.n,4,3), np.float32)
+        for k, (dx, dz) in enumerate(((-1,0),(1,0),(1,1),(-1,1))): V[:,k,0] = x+dx*s.w-s.sl*dz*s.L; V[:,k,1] = y; V[:,k,2] = z+dz*s.L
+        s.o.data.vertices.foreach_set('co', V.ravel()); s.o.data.update()
+def flashes(t, times, decay=11): return sum(math.exp(-(t-q)*decay)*h for q, h in times if t >= q)
+def glow_eyes(c, on, strength=3.):
+    """Swap a character's eye whites for a reflective night glow."""
+    W, G = MATS['Eye_White'], mat('Eye_Glow', '#eef6ff', emit=strength, fog=False)
+    for o in c.root.children_recursive:
+        if o.type == 'MESH' and o.name.startswith(('SM_Moss_EyeBall', 'SM_Eb')): o.data.materials[0] = G if on else W
+def bust(kind, color, loc, s=.42, tilt=0.):
+    """A painted relief portrait whose eyes can follow the camera."""
+    c = Critter(kind, color, (loc[0], loc[1], loc[2]-.62*s*1.55), 0, s); c.root.scale = (s, s*.30, s); c.pose(0, head=(0,tilt,0))
+    for o in c.root.children:
+        if o.name.startswith(('SM_F', 'SM_L')): o.hide_render = True
+    return c
+def look_at_x(c, k):
+    for l in c.lids: l.parent.rotation_euler.z = k
+def new_objects(fn):
+    before = set(bpy.data.objects); fn(); return [o for o in bpy.data.objects if o not in before]
+def show(objs, on):
+    for o in objs: o.hide_render = not on
+def wrap_roots(x, y, z, top, s=1., n=4, m=None, seed=1):
+    m = m or mat('Root', '#a57a55', .8, noise=.25); r = random.Random(seed)
+    for j in range(n):
+        sg = -1 if j % 2 else 1; pts = [(x+sg*.05*j, y+.05, top)]
+        for i in range(1, 20): u = i/19; a = sg*(u*8.5+j*1.3); q = min(1, u*2.0); pts.append((x+math.sin(a)*(.10+.50*q)*s*(1-.15*u), y-math.cos(a)*.44*q*s, lerp(top, z-.05*s, u)+r.uniform(-.02,.02)))
+        tube('Root', pts, .040*s, .012*s, m, 6)

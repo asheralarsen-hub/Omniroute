@@ -1,0 +1,17 @@
+"""Episode 3: almost all of it is the camera's own microphone."""
+from synth import *
+F = TL.find; X = {k: S[k] for k in S}
+def tape(a, b, wd=.08, ck=.045): hum(a, b, 120, .035); static(a, b, .016); wind(a, b, wd); (crickets(a, b, ck) if ck else None); static(a, a+.13, .30)
+def hit(t, g=.5, f=42): static(t-.03, t+.10, .32); boom(t, g, f)
+a, b = X['c01_hook']; te = TL.TEASE; static(0, .06, .5); put(sfx, strings([80,81,86,87,92,93], te, .34, .003, .05, cut=6500), 0, .80); boom(0, .9, 44); cut(te, .02); x = T(.55); put(sfx, edge(np.sin(2*np.pi*np.cumsum(500+2600*x)/SR)*.25+filt(R.normal(0,1,len(x)),(1500,8000),'band')*.25, .003, .06), te, .30); hum(te+.5, b, 120, .035); wind(te+.4, b, .10); crickets(te+.5, b, .045); [put(sfx, swell(noise(.18,(300,2500),'band',.5),.03,.12), te+.55+i*.38, .20) for i in range(4)]; clunk(F(0,'hid')+.9, .22); drone(te+.4, b, 33, .13, 220, .8)
+a, b = X['c02_night1']; tape(a, b); drone(a, b, 33, .10, 200, 1.); put(music, strings([68,69], 1.9, .05, .8, cut=1600), F(1,'flowers')+.10)
+a, b = X['c03_night2']; tape(a, b, .07); static(F(2,'three')-.09, F(2,'three')+.02, .25); static(F(2,'whispered')-.09, F(2,'whispered')+.02, .25); static(F(2,'single')-.09, F(2,'single')+.02, .25); whisper(a+.3, F(2,'single'), .07); whisper(F(2,'single'), b, .16); drone(a, b, 32, .15, 220, 1.); [dig(t, .10) for t in (a+.5, a+1.6, a+3.1)]
+a, b = X['c04_night3']; tape(a, b, .08); drone(a, b, 31, .15, 220, .6); hit(F(3,'new')-.05, .45); phrase(box, [A4,C5,E5,D5], F(3,'new')+.15, .34, .34, det=.35)
+a, b = X['c05_night4']; tu = F(4,'turned'); hum(a, b, 120, .035); static(a, b, .016); wind(a, tu, .08); crickets(a, tu-.15, .05); static(a, a+.13, .30); riser(tu-.9, tu, .16); cut(tu, .05); put(sfx, swell(noise(.16,(900,7000),'band',.8),.002,.14), tu, .7); boom(tu+.02, .55, 40); put(music, strings([44,45,50], b-tu, .15, .05, .3, cut=900), tu)     # the crickets stop
+a, b = X['c06_night5']; so = F(5,'so'); hum(a, b, 120, .035); static(a, b, .018); static(a, a+.13, .30); drone(a, so-.15, 33, .13, 200, .3); cut(so-.10, .04); static(so-.12, so, .5); sting(so-.12, .60, (80,81,86,87,92), .55); boom(so-.12, .55, 44); creak(F(5,'he')+.35, .9, .13, 120); put(music, strings([32,33,38], b-so, .20, .05, .2, cut=600), so)
+a, b = X['c07_house']; my = L[8]; hum(a, b, 120, .035); static(a, b, .016); static(a, a+.16, .35); wind(a, b, .07); drone(a, b, 33, .20, 260, 1.4); put(music, strings([57,58,64], 3.8, .07, 1.5, .5, cut=1500, bend=-.6), F(6,'garden')-.2); phrase(piano, [E5,None,D5,None,C5], F(6,'garden')+.6, .55, .30); hit(my-.09, .26); static(my+.90, my+1.0, .25); heart(my-.1, b, .74, .5)
+a, b = X['c08_yard']; ho, du = F(9,'hole'), F(9,'dug'); hum(a, b, 120, .035); static(a, b, .016); static(a, a+.13, .30); wind(a, b, .07); drone(a, b, 31, .22, 240, .4); hit(ho-.08, .5); static(du+.05, du+.16, .5); sting(du+.10, .75, (79,80,86,92), .9); boom(du+.10, .7, 42)
+# now: a quiet hallway, no camera hiss
+a, b = X['c09_door']; kn = TL.KNOCK; en = TL.SPEECH_END; cut(a, .10); hum(a+.05, b, 60, .022); [step(t, .20+.05*i, 82) for i, t in enumerate(np.linspace(a+.45, kn[0]-.35, 5))]; [knock(t, 1.15) for t in kn]; heart(kn[2]+.45, b-.2, .60, .62); put(music, strings([44,45,51], b-kn[2]-.5, .15, 1.2, .1, cut=800, bend=1.), kn[2]+.5); clunk(en+.18, .28); creak(en+.50, .75, .20, 150)
+tel = lambda v: filt(filt(v, 220, 'high'), 5200)*1.05
+master(sys.argv[1], voice_fx=lambda i, v: tel(v) if i < 10 else v, room=.05)     # a recorded log, until the last two lines

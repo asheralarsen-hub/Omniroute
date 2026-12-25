@@ -10,24 +10,28 @@ def white_grave(p, lit=False, rise=.06):
     mound((p[0],p[1],gh(*p)), .24, 5); q = (p[0]+.38, p[1]-.14, gh(p[0]+.38,p[1]-.14)-.05); cyl('Stump', .23, .20, .05+rise, mat('Bark', '#6b4630', .9), None, q, 9); lantern((q[0],q[1],q[2]+.05+rise), lit, 1.5)
 
 def s01_hook():
-    a, b = S['s01_hook']; w = (-.12,-1.75); av = [(0,0,.45),(w[0],w[1],.30),(w[0]+.38,w[1]-.14,.27)]
-    g = meadow('golden', fan(0,-6,.5,24,math.pi/2,.52), 115000, av, fill=230, fill_at=(-3.2,-5.5,2.6)); cottage((-4.6,13,gh(-4.6,13)-.1), .35, 1.15); tree((5.2,14,gh(5.2,14)), 1.5, 1); tree((-8.5,18,gh(-8.5,18)), 1.7, 2); clouds()
-    field(330, 4, (-6,6), (-2.6,17), [(0,0,.75),(.0,-1.6,1.05),(-.2,-3.4,1.15)]); white_grave(w, rise=.24); flower(COL['white'], (w[0],w[1],gh(*w)+.05), 1.75, .4, .4)
-    m = Moss((0,0,gh(0,0)-.03)); mo = Motes(70, (-3,-4,.7), (3,5,4), emit=7); bl = blinker([.9]); sig = word_t(0,'loves'); lv = word_t(0,'leaves')
+    """Cold open: storm light, his back to us, a shovel in the ground. He turns to look at whoever is watching."""
+    a, b = S['s01_hook']; w = (-.12,-1.75); av = [(0,0,.45),(w[0],w[1],.30),(w[0]+.38,w[1]-.14,.27),(.86,-.25,.16)]
+    g = meadow('storm', fan(0,-6,.5,24,math.pi/2,.52), 115000, av, fill=95, fill_at=(-3.2,-5.5,2.6), fog=.05); cottage((-4.4,12,gh(-4.4,12)-.1), .35, 1.15); tree((5.2,14,gh(5.2,14)), 1.5, 1); clouds('#5a4a6b', .22)
+    field(330, 4, (-6,6), (-2.6,17), [(0,0,.75),(.0,-1.6,1.05),(-.2,-3.4,1.15)]); white_grave(w, rise=.24); flower(COL['white'], (w[0],w[1],gh(*w)+.05), 1.75, .4, .4); shovel((.86,-.25,gh(.86,-.25)-.14), (.06,.10,.3))
+    m = Moss((0,0,gh(0,0)-.03)); mo = Motes(60, (-3,-4,.7), (3,5,4), '#ffb46a', 5); lv = word_t(0,'leaves'); hi = word_t(0,'him'); boltL = area('Bolt', (-5,-7,8), (0,0,1), (5,5), (.72,.80,1), 0); bg = bpy.context.scene.world.node_tree.nodes['Background'].inputs[1]; base = bg.default_value; r = random.Random(3)
+    pet = [(mesh('Pet', [(-.06,0,0),(0,-.04,.012),(.06,0,0),(0,.04,.012)], [(0,1,2,3)], mat('Petal'+c, c, .55, transl=.4)), r.uniform(-3,3), r.uniform(-3.4,2), r.uniform(.8,3.2), r.uniform(0,6)) for c in (r.choice(list(COL.values())[:5]) for _ in range(34))]
     def at(T):
-        t = T-a; g.wind(T); k = smooth(T, lv-.2, lv+.7); m.pose(T, yaw=.16, head=(-.10+.32*k,.05*k,.05+.12*k), look=(.22*k-.05,.05+.22*k), blink=max(bl(T),.28*k), brow_up=.4*k, arms=(-.05*k,-.05*k), squash=.03*k, lean=.03*k); mo.at(T)
-        q = smooth(t, 0, b-a+.6); aim((lerp(-.75,-.35,q), lerp(-6.5,-5.0,q), lerp(1.15,1.75,q)), (.08,0,lerp(1.75,1.92,q)), 46, focus=(0,-.4,2.4), fstop=1.6)
+        t = T-a; g.wind(T*1.5, 1.7); mo.at(T*2.2); k = smooth(T, lv-.45, lv+.55); d = smooth(T, hi, hi+.5); m.pose(T, yaw=lerp(math.pi-.35, .52, k), head=(.16*(1-k)+.08,.07*d,lerp(.10,-.46,k)), look=(-.06*k,.03), blink=.20*k, brow=.35+.75*d, brow_up=0, arms=(-.05,-.05), lean=.05)
+        f = sum(math.exp(-(t-q)*9)*h for q, h in ((.62,1.),(.80,.7),(lv-a+.62,.55)) if t > q); boltL.data.energy = 1500*f; bg.default_value = base*(1+1.6*f)
+        for i, (o, x, y, z, ph) in enumerate(pet): u = (x+t*2.6+3.6) % 7.2-3.6; o.location = (u, y+.3*math.sin(t*2+ph), z+gh(0,0)*.4+.25*math.sin(t*3.1+ph)); o.rotation_euler = (t*6+ph, t*4.5+ph, t*3)
+        q = smooth(t, -.2, b-a+.5); aim((lerp(-.75,-.30,q), lerp(-6.2,-4.7,q), lerp(1.05,1.62,q)), (.10,0,lerp(1.80,1.98,q)), 46, roll=.012*math.sin(t*2), focus=(0,-.4,2.4), fstop=1.8)
     return at
 def word_t(i, w): return TL.find(i, w.lower())
 
 def tea(mood, frames, empty_frame=False, friend=None, door=0.):
     r = Room(mood, frames, empty_frame, door); m = Moss((-.60,.28,0)); m.root.rotation_euler.z = .5; return r, m
 def s02_pip():
-    a, b = S['s02_pip']; r, m = tea('evening', 0); c = Critter('chick', COL['pip'], (.70,-.42,.55), -.75, .60, '#fff3b8'); area('PipKey', (-.2,-3.2,1.9), (.7,-.4,1.1), (.6,.6), (1,.80,.5), 22); st = [Smoke((x,-.68,.92), 5, .05, .16, 2.2, '#fff0dc', .07, .8) for x in (-.33,.33)]
+    a, b = S['s02_pip']; r, m = tea('candle', 0); c = Critter('chick', COL['pip'], (.70,-.42,.55), -.75, .60, '#fff3b8'); area('PipKey', (-.2,-3.2,1.9), (.7,-.4,1.1), (.6,.6), (1,.62,.32), 7); st = [Smoke((x,-.68,.92), 5, .05, .16, 2.2, '#fff0dc', .07, .8) for x in (-.33,.33)]
     mo = Motes(60, (-1.8,-2.5,.4), (1.8,1.6,2.8), '#ffcf8a', 3.0, .0075); bl = blinker([a+1.3,a+3.7]); bc = blinker([a+.8,a+2.6,a+4.4]); lt = word_t(1,'together')
     def at(T):
-        t = T-a; gg = smooth(T, lt-.2, lt+.3)*(1-smooth(T, lt+1.5, lt+2.1)); m.pose(T, yaw=.62, head=(.06-.10*gg+.03*math.sin(t*9)*gg,0,.10+.05*math.sin(t*1.2)), look=(.22,.12), blink=max(bl(T),.32*gg), brow=.55+.2*gg, brow_up=.7*gg, jaw=.35*gg*(.6+.4*math.sin(t*13)), arms=(.15+.3*gg,.15), hop=.018*abs(math.sin(t*9))*gg)
-        c.pose(T, yaw=-.72, head=(-.12-.1*gg,.06*math.sin(t*2.2),-.1), blink=max(bc(T),.5*gg), arms=(.3+.6*gg*abs(math.sin(t*8)),.3+.6*gg*abs(math.sin(t*8+1))), hop=.05*abs(math.sin(t*7))*gg+.015*abs(math.sin(t*3))); [q.at(T) for q in st]; mo.at(T)
+        t = T-a; gg = smooth(T, lt-.2, lt+.3)*(1-smooth(T, lt+1.5, lt+2.1)); m.pose(T, yaw=.62, head=(.10-.04*gg,0,.14), look=(.24,.10), blink=.16+.06*gg, brow=.35+.45*gg, brow_up=0, arms=(.15,.15))
+        c.pose(T, yaw=-.72, head=(-.12-.1*gg,.06*math.sin(t*2.2),-.1), blink=max(bc(T),.5*gg), arms=(.3+.25*gg,.3), hop=0); [q.at(T) for q in st]; mo.at(T)
         r.lamp.rotation_euler = (.02*math.sin(t*1.3),.03*math.sin(t*1.1),0); q = smooth(t, -.4, b-a+.4); aim((lerp(.55,-.02,q), lerp(-6.3,-5.3,q), lerp(1.75,1.50,q)), (lerp(.0,.02,q),0,lerp(1.40,1.24,q)), 43, focus=(-.3,-.35,1.3), fstop=2.4)
     return at
 def s03_gone():
