@@ -44,5 +44,5 @@ Details for replying to comments:
 - **Audience: "No, it's not made for kids."** Moss looks like a cartoon, and YouTube does not allow graphic content that appears aimed at children.
 - **Age restriction: "Yes, restrict my video to viewers over 18."** This limits reach, but YouTube can apply it anyway and may act on the video if it isn't labelled.
 - No kids, cartoon or dinosaur tags, and no "for kids" wording.
-- **Cover frame:** the door with his name on it, around 0:23, or his eyes in the dark at 0:33. Avoid the bodies: YouTube's thumbnail rules are stricter than its video rules.
+- **Cover frame:** the door with his name on it, around 0:23. Avoid the bodies: YouTube's thumbnail rules are stricter than its video rules.
 - **Loop:** it ends on "It's dark. It's wet." and restarts on "911. Where are you?" Don't add an end card.
