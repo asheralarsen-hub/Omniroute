@@ -63,8 +63,7 @@ def frame(n):
     x = load(i).astype(np.float32) if k < .05 or i+1 > hi else tween(i, i+1, k); x = np.clip(cv2.resize(x, (W, H), interpolation=cv2.INTER_LANCZOS4), 0, 255)/255; x = np.clip(x+.55*(x-cv2.GaussianBlur(x, (0,0), 1.6)), 0, 1)
     sat, con, ex = LOOK.get(name, (1.24, 1.12, 1.05)); small = cv2.resize(x, (W//4, H//4), interpolation=cv2.INTER_AREA); hot = small*np.clip((small.max(2, keepdims=True)-.68)/.30, 0, 1); bl = .55*cv2.GaussianBlur(hot, (0,0), 7)+.55*cv2.GaussianBlur(hot, (0,0), 26); x = 1-(1-x)*(1-np.clip(.62*cv2.resize(bl, (W, H)), 0, 1))
     x *= ex; l = (x*np.float32([.2126,.7152,.0722])).sum(2, keepdims=True); x = l+(x-l)*sat; x = np.clip(x, 0, 1); c = x*x*(3-2*x); x = x+(c-x)*(con-1)*3.2; l = np.clip(l, 0, 1); x += np.float32([.018,.004,-.014])*l+np.float32([-.006,.0,.014])*(1-l); x *= VIG
-    r = np.random.default_rng(n); x += cv2.resize(r.normal(0, .013, (H//2, W//2)).astype(np.float32), (W, H))[...,None]
-    if t < .12: pass
+    r = np.random.default_rng(n); x += cv2.GaussianBlur(r.standard_normal((H, W), np.float32), (0,0), .7)[...,None]*.012
     go = TL.SPEECH_END-.10; white = next(q[1] for q in TL.SHOTS if q[0] == 's14_white')
     if go < t < go+.6: d = 9*math.exp(-(t-go)*7); x = np.roll(x, (int(d*math.sin(t*90)), int(d*math.cos(t*77))), (0, 1))
     if white-.20 <= t < white: x[:] = 0
@@ -74,7 +73,7 @@ if __name__ == '__main__':
     if '--sheet' in sys.argv:
         for q in sys.argv[sys.argv.index('--sheet')+1].split(','): Image.fromarray(frame(round(float(q)*F))).save(f'{OUT}_{float(q):05.2f}.png')
         sys.exit()
-    N = round(TL.END*F); ff = subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',AUD,'-af','loudnorm=I=-14:TP=-1.2:LRA=11','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-t',f'{N/F:.3f}',OUT], stdin=subprocess.PIPE)
+    N = round(TL.END*F); ff = subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',AUD,'-af','loudnorm=I=-14:TP=-1.2:LRA=11','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-t',f'{N/F:.3f}',OUT], stdin=subprocess.PIPE)
     with Pool(4) as p:
         for n, d in enumerate(p.imap(raw, range(N), chunksize=6)):
             ff.stdin.write(d)

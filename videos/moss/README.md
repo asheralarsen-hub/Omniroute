@@ -24,7 +24,7 @@ python narration.py $MOSS_WORK/tts
 python timeline.py                                   # prints the shot list
 for s in s01_hook s02_pip s03_gone s04_yellow s05_rosie s06_red s07_row \
          s08_field s09_cups s10_knock s11_door s12_smile s13_under s14_white; do
-  python render.py $MOSS_WORK/frames $s --size 612x1088 --spp 8
+  python render.py $MOSS_WORK/frames $s --size 612x1088 --spp 6
 done
 python audio.py $MOSS_WORK/mix.wav --check
 python finish.py $MOSS_WORK/frames $MOSS_WORK/mix.wav moss.mp4
