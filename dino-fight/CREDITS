@@ -1,0 +1,19 @@
+DON'T CALL HIM LIZARD: third-party assets
+
+Fonts
+  Dela Gothic One, SIL Open Font License 1.1 (fonts/OFL-DelaGothicOne.txt)
+  Barlow Condensed ExtraBold Italic, SIL Open Font License 1.1 (fonts/OFL-BarlowCondensed.txt)
+
+Voices
+  Synthetic voices made with Kokoro (Kokoro-82M, Apache License 2.0), then pitched, layered and distorted in audio/voice.py
+
+Instruments
+  Drums: "MuldjordKit" by Lars Muldjord (drumgizmo.org), FreePats version, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Samples (CC0): FreePats project (freepats.zenvoid.org), VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
+
+Code
+  three.js, MIT License (https://threejs.org)
+  Rendered with the Lemo-Opuscar library (https://github.com/lemomo-ai/lemo-opuscar)
+
+The music, the sound effects and the animation were made for this film.
+If you post it, the CC BY 4.0 line for the drums must be credited, for example in the video description.
