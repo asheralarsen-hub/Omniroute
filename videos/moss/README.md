@@ -37,6 +37,9 @@ python narration.py $EP $MOSS_WORK/tts
 ./run.sh $EP finish.py $MOSS_WORK/frames $MOSS_WORK/mix.wav out.mp4
 ```
 
-Episode 3 is rendered at 8 fps on purpose, like a real trail camera. Its last shot, `c09_door`, is 12 fps and goes in `frames_12`.
+Shots render at 12 fps and are smoothed to 24. Exceptions are listed in `RATES` in each `style.py`, and their frames go in a folder with the rate added to the name:
+
+- Episode 2: `r01_invite`, `r03_portraits` and `r04_window` are a true 24 fps (`frames_24`), because rain and fast pans don't smooth cleanly.
+- Episode 3: 8 fps on purpose, like a real trail camera. Its last shot, `c09_door`, is 12 fps (`frames_12`).
 
 Preview a single moment with `./run.sh $EP render.py out r07_listen --still .5,.95 --size 360x640`.
