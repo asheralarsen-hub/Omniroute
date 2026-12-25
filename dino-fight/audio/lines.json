@@ -1,0 +1,13 @@
+[
+{"id": "kneel", "text": "Kneel, little lizard.", "voice": "am_onyx", "speed": 0.82},
+{"id": "lizard_q", "text": "Lizard?", "voice": "am_puck", "speed": 0.85},
+{"id": "im", "text": "I'm!", "voice": "am_fenrir", "speed": 0.9},
+{"id": "a", "text": "A!", "voice": "am_fenrir", "speed": 0.8},
+{"id": "dinosaur", "text": "Dinosaur!", "voice": "am_fenrir", "speed": 0.75},
+{"id": "what", "text": "What?!", "voice": "am_onyx", "speed": 0.9},
+{"id": "extinct", "text": "Go extinct.", "voice": "am_onyx", "speed": 0.9},
+{"id": "jurassic", "text": "Jurassic.", "voice": "am_fenrir", "speed": 0.8},
+{"id": "chomp", "text": "Chomp chomp!", "voice": "am_fenrir", "speed": 0.9},
+{"id": "dino_soft", "text": "Dinosaur.", "voice": "am_puck", "speed": 0.85},
+{"id": "hey2", "text": "Hey, lizard.", "voice": "bm_george", "speed": 0.8}
+]

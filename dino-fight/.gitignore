@@ -1,0 +1,5 @@
+out/
+audio/vox/
+__pycache__/
+# 40 s of 1080x1920 is too big for git; rebuild it with build.sh
+dino-fight.mp4
