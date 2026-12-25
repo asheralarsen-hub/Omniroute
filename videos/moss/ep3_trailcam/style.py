@@ -6,9 +6,9 @@ TXT = lambda w: w.upper()
 CLR = dict(new='#ff4a3d', turned='#ff4a3d', he='#ff4a3d', my='#ff4a3d', dug='#ff4a3d', door='#ff4a3d')
 COLOR = lambda i, now: '#ffffff'
 Y = lambda i, t: 1400
-LOOK = {'*': (0., 1.10, 1.12), 'c09_door': (1.02, 1.10, 1.15)}
+LOOK = {'*': (0., 1.10, 1.12), 'c09_door': (1.02, 1.10, 1.25)}
 _f = TL.find; _so = _f(5,'so')-.10; _du = _f(9,'dug')+.10; SHAKES = [(0, 14), (_so, 16), (_du, 12)]
-BLACK = [(TL.END-.20, 99)]; HOLD = tuple(n for n, *_ in TL.SHOTS if n != 'c09_door'); RATES = {'c09_door': 12}; JUMPS = list(TL.KNOCK)
+BLACK = [(TL.END-.20, 99)]; HOLD = tuple(n for n, *_ in TL.SHOTS if n != 'c09_door'); RATES = {'c09_door': 24}; JUMPS = list(TL.KNOCK)
 _v = ImageFont.truetype(os.path.join(os.environ['MOSS_FONTS'], 'vt.ttf'), 58); _s = {n: (a, b) for n, a, b in TL.SHOTS}; W, H = 1080, 1920
 INFO = dict(c01_hook=('SETUP', 19*3600+41*60+12, 'PM', 54), c02_night1=('NIGHT 1', 3*3600+12*60+8, 'AM', 49), c03_night2=('NIGHT 2', 3*3600+4, 'AM', 47), c04_night3=('NIGHT 3', 3*3600+21*60+40, 'AM', 46), c05_night4=('NIGHT 4', 3*3600+7*60+31, 'AM', 41), c06_night5=('NIGHT 5', 3*3600+33*60+29, 'AM', 38), c07_house=('NIGHT 6', 3*3600+33*60+30, 'AM', 33), c08_yard=('NIGHT 6', 3*3600+41*60+2, 'AM', 33))
 GL = [q for n, a, _ in TL.SHOTS[1:8] for q in [(a, .15)]]+[(TL.TEASE, .42), (_so, .10), (_du, .12), (_f(2,'three')-.05, .08), (_f(2,'whispered')-.05, .08), (_f(2,'single')-.05, .08), (_f(3,'new')-.08, .08), (_f(4,'turned'), .10), (TL.LINE[8]-.05, .08), (TL.LINE[8]+.95, .08), (_f(9,'hole')-.08, .08)]
