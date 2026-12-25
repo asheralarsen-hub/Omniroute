@@ -33,7 +33,7 @@ Details for replying to comments:
 
 1. Night 1: two eyes appear in the left window, and blink once.
 2. Night 3: the new flower is white. White was the visitor's colour in the first Moss short.
-3. Night 5 is 3:33 AM. Night 6 starts seconds after Night 5 ends on the clock.
+3. Night 5 and Night 6 were both recorded at 3:33 AM.
 4. Night 6: he brought a teacup.
 
 ## Upload settings

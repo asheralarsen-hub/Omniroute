@@ -75,7 +75,7 @@ if __name__ == '__main__':
     if '--sheet' in sys.argv:
         for q in sys.argv[sys.argv.index('--sheet')+1].split(','): Image.fromarray(frame(round(float(q)*F))).save(f'{OUT}_{float(q):05.2f}.png')
         sys.exit()
-    N = round(TL.END*F); ff = subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',AUD,'-af','loudnorm=I=-14:TP=-1.2:LRA=11','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-t',f'{N/F:.3f}',OUT], stdin=subprocess.PIPE)
+    N = round(TL.END*F); ff = subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',AUD,'-af','loudnorm=I=-14:TP=-1.2:LRA=11','-c:v','libx264','-preset','medium','-crf',str(getattr(ST, 'CRF', 18)),'-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-t',f'{N/F:.3f}',OUT], stdin=subprocess.PIPE)
     with Pool(4) as p:
         for n, d in enumerate(p.imap(raw, range(N), chunksize=6)):
             ff.stdin.write(d)

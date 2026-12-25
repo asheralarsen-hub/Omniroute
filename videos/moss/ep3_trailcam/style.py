@@ -1,7 +1,7 @@
 """Look of episode 3: an infrared trail camera with a burned-in timestamp, then plain colour for the last shot."""
 import os, math, cv2, numpy as np, timeline as TL
 from PIL import Image, ImageDraw, ImageFont
-FONT, SIZE, RF = 'oswald.ttf', 100, 8
+FONT, SIZE, RF, CRF = 'oswald.ttf', 100, 8, 21          # heavy grain needs a lighter hand from the encoder
 TXT = lambda w: w.upper()
 CLR = dict(new='#ff4a3d', turned='#ff4a3d', he='#ff4a3d', my='#ff4a3d', dug='#ff4a3d', door='#ff4a3d')
 COLOR = lambda i, now: '#ffffff'

@@ -24,6 +24,9 @@ def garden(eyes=False, extra=True):
         if (x-.05)**2+(y+3.2)**2 < .60 or (abs(x) < .28 and d < 3) or (x**2+(y-9)**2 < 8): continue
         o = flower(r.choice([COL[k] for k in ('pip','rosie','blue','peach','plum')]), (x,y,0), r.uniform(1.25,1.8), 0, 0, r.randrange(4)); o.rotation_euler = (r.uniform(-.3,.35), r.uniform(-.25,.25), r.uniform(-2.5,2.5)); fl.append(o)
     return g, fl
+def newcomer():
+    """The flower that appears on night three, and stays."""
+    mound((.05,-3.2,0), .27, 5); o = flower(COL['white'], (.05,-3.2,.08), 1.75, 0, 0, 2); o.rotation_euler = (.55,0,.2); lantern((.44,-3.0,.02), 0, 1.35); return o
 def winks(): gm = mat('Eye_Glow', '#eef6ff', emit=5, fog=False); return [uvs('WEye', .075, gm, None, (-1.93+.36*x,7.28,2.05), 10, 6) for x in (0,1)]
 def lens(t, z=46, jx=0, jz=0): aim((CAM[0]+jx, CAM[1], CAM[2]+jz), (TGT[0]+jx*2, TGT[1], TGT[2]+jz*2), z)
 def in_lens(m, T, t0, grin=0., tilt=.16): m.pose(T, yaw=.02, loc=(-.02,-4.02,-.80), head=(.04,tilt,0), look=(0,-.04), blink=0, brow=1.35+.45*grin, jaw=.55*grin, grin=grin, breathe=.4, arms=(0,0))
@@ -45,11 +48,11 @@ def c03_night2():
         g.wind(T*.8, .7); i, (t0, (x, y), yw) = [(i, q) for i, q in enumerate(P) if T >= q[0]][-1]; m.pose(T, yaw=yw, loc=(x,y,0), lean=.42, head=(.42,.05*math.sin(T*2),.12*math.sin(T*1.7)), look=(0,.25), blink=.25, brow=.6, jaw=.16*abs(math.sin(T*11))*abs(math.sin(T*2.3)), arms=(.2,.2)); glow_eyes(m, True, .9); expose((1,.75,.55,.30)[i]); lens(T)
     return at
 def c04_night3():
-    a, b = S['c04_night3']; g, fl = garden(); mound((.05,-3.2,0), .27, 5); o = flower(COL['white'], (.05,-3.2,.08), 1.75, 0, 0, 2); o.rotation_euler = (.55,0,.2); ln = lantern((.44,-3.0,.02), 0, 1.35); nw = F(3,'new'); w = winks(); show(w, False)
+    a, b = S['c04_night3']; g, fl = garden(); o = newcomer(); nw = F(3,'new'); w = winks(); show(w, False)
     def at(T): g.wind(T*.8, .7); k = 0 if T < nw-.08 else .6 if T < nw+.12 else 1; aim(CAM, (lerp(TGT[0],.14,k), lerp(TGT[1],-3.2,k), lerp(TGT[2],.62,k)), lerp(46,68,k)); o.rotation_euler.y = .05*math.sin(T*2)
     return at
 def c05_night4():
-    a, b = S['c05_night4']; g, fl = garden(); base = [(o, o.data, o.rotation_euler.copy()) for o in fl]; tu = F(4,'turned'); r = random.Random(3); dl = [r.uniform(0,.10) for _ in fl]
+    a, b = S['c05_night4']; g, fl = garden(); fl.append(newcomer()); base = [(o, o.data, o.rotation_euler.copy()) for o in fl]; tu = F(4,'turned'); r = random.Random(3); dl = [r.uniform(0,.10) for _ in fl]
     def at(T):
         g.wind(T*.8, .7*(T < tu))
         for (o, d, e), q in zip(base, dl):
@@ -59,7 +62,7 @@ def c05_night4():
         j = .012*math.exp(-max(0,T-tu)*6)*(T > tu); lens(T, 46 if T < tu+.75 else 54, j*math.sin(T*80), j*math.cos(T*70))
     return at
 def c06_night5():
-    a, b = S['c06_night5']; g, fl = garden(); [(setattr(o, 'data', bent(o.data)), setattr(o, 'rotation_euler', (.04,0,-math.atan2(o.location.x, o.location.y+6.2)))) for o in fl]; m = Moss(); glow_eyes(m, True, 1.6); so = F(5,'so'); he = F(5,'he')
+    a, b = S['c06_night5']; g, fl = garden(); fl.append(newcomer()); [(setattr(o, 'data', bent(o.data)), setattr(o, 'rotation_euler', (.04,0,-math.atan2(o.location.x, o.location.y+6.2)))) for o in fl]; m = Moss(); glow_eyes(m, True, 1.6); so = F(5,'so'); he = F(5,'he')
     def at(T):
         g.wind(T*.8, .4)
         if T < so-.10: m.pose(T, yaw=0, loc=(.0,3.2,0), brow=1.2, breathe=0)
