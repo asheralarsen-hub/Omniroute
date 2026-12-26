@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Dino vs Santa</title>
+<link rel="stylesheet" href="/node_modules/@fontsource/dela-gothic-one/index.css"><link rel="stylesheet" href="/node_modules/@fontsource/bangers/index.css"><link rel="stylesheet" href="/node_modules/@fontsource/reggae-one/index.css">
+<body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","@dimforge/rapier3d-compat":"/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs"}}</script>
+<script type="module">
+import { boot, begin, step, SHOTS, S } from '/src/film.js'; import { renderer, W, H, FPS } from '/src/core.js';
+await boot(); const gl = renderer.getContext(), px = new Uint8Array(W * H * 4);
+window.info = () => SHOTS.map(s => [s.name, s.dur, s.t0]);
+/** render frames [a,b) of shot i, posting raw RGBA to the sink */
+window.renderShot = async (i, sink, a = 0, b = 1e9) => { begin(i); const n = Math.min(b, Math.round(SHOTS[i].dur * FPS)); let last = Promise.resolve(); for (let f = 0; f < n; f++) { step(f >= a); if (f >= a) { gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px); await last; last = fetch('/' + sink, { method: 'POST', body: px.slice() }); } } await last; return n; };
+/** step to each time in ts and return JPEGs */
+window.stills = (i, ts, q = .85) => { begin(i); const out = []; const fr = ts.map(t => Math.min(Math.round(SHOTS[i].dur * FPS) - 1, Math.round(t * FPS))); for (let f = 0; f <= Math.max(...fr); f++) { const r = fr.includes(f); step(r); if (r) out.push(renderer.domElement.toDataURL('image/jpeg', q)); } return out; };
+window.cues = () => { S.log = true; S.cues = []; for (let i = 0; i < SHOTS.length; i++) { begin(i); const n = Math.round(SHOTS[i].dur * FPS); for (let f = 0; f < n; f++) step(false); } S.log = false; return S.cues; };
+window.play = async () => { for (let i = 0; i < SHOTS.length; i++) { begin(i); for (let f = 0; f < SHOTS[i].dur * FPS; f++) { step(true); await new Promise(r => requestAnimationFrame(r)); } } };
+window.ready = 1; if (location.search.includes('play')) window.play();
+</script>

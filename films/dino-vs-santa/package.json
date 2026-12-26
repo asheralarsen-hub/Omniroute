@@ -1,0 +1,13 @@
+{
+  "name": "dino-vs-santa",
+  "private": true,
+  "type": "module",
+  "description": "A 3-minute cel-shaded anime fight, rendered entirely from code.",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@fontsource/bangers": "6.0.0",
+    "@fontsource/dela-gothic-one": "6.0.0",
+    "@fontsource/reggae-one": "6.0.0",
+    "three": "0.188.0"
+  }
+}
