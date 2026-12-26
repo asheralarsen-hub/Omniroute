@@ -12,6 +12,7 @@ STEM = dict(str=3.0, brass=1.5, choir=1.0, bells=1.0, wood=1.5, band=-5.0, perc=
 SEND = dict(str=.30, brass=.26, choir=.42, bells=.34, wood=.30, band=.06, perc=.22, kit=.10, okit=.22)
 # music rides: (time, gain dB); hard stops where the film goes quiet
 RIDE = [(0, 8), (5.5, 7), (6, 3), (10.8, 3), (11.2, 0), (14.8, 0), (15, 4), (20.9, 4), (21.5, 1), (26, 0), (37.8, 0), (41, 3), (44.5, 3), (45, 2), (48, 0), (59, 0), (59.6, 9), (61.5, 8), (62.9, 2), (63, 0), (77.9, 0), (77.96, 4), (79.7, 4), (79.8, 0), (80.2, 2), (83, 1), (88, 0), (104, 0), (104.05, 2), (104.8, 2), (104.9, 0), (108.3, 1), (111.93, 2), (111.96, -60), (116.4, -60), (116.6, 9), (124, 9), (125.6, 5), (128.7, 0), (146.88, 0), (146.95, -1), (150.6, 1), (152.6, 4), (153, 0), (158.4, 0), (158.6, 4), (160, 0), (162, 1), (162.6, 6), (164.3, 6), (165, 0), (169.95, 1), (170.6, 2), (172.3, 2), (172.42, 0), (174.9, 1), (175.3, 6), (179, 6), (180, 4), (187, 4), (192, 1), (200, 2), (205, 2)]
+HUSH = [(111.96, .20), (145.0, .12), (170.0, .16)]
 def impulse(d=3.2, seed=5):   # synthetic scoring stage
     r = np.random.default_rng(seed); n = int(d * SR); t = np.arange(n) / SR; out = np.zeros((n, 2))
     for c in (0, 1):
@@ -33,7 +34,7 @@ def shape(k, x):
     if k == 'choir': return fx(x, HighpassFilter(110), HighShelfFilter(6000, 3))
     return x
 def pan(y, p, g): a = (np.clip(p, -1, 1) + 1) * np.pi / 4; return y * np.array([np.cos(a), np.sin(a)]) * 1.414 * g
-SG = dict(stepS=.20, step=.30, hitS=.34, hitM=.46, hitL=.62, boomS=.42, boom=.62, boomBig=.92, nuke=1.12, rumble=.50, wind=.32, ashwind=.42, gatling=.42, clang=.42, charge=.42, riser=.46, meteors=.55, meteorBig=.8, whoosh=.36, whooshBig=.52, jump=.18, land=.30, landBig=.62, roar=.44, choirhit=.42, tick=.38, bells=.34, sparkle=.30, chime=.34, birds=.16, paper=.34, slurp=.55, heart=.85, space=.34, beam=.42, corrupt=.55, titan=.85, slash=.80, crack=.62, slowmo=.70, inflate=.55, jet=.60, inhale=.40, steam=.24, sting=.42, creep=.42, gulp=.55, pop=.32, twinkle=.45, zap=.34, skid=.34, spin=.34, stop=.42, wood=.55, bat=.80, stretch=.34, ripwind=.44)
+SG = dict(stepS=.20, step=.30, hitS=.34, hitM=.46, hitL=.62, boomS=.42, boom=.62, boomBig=.92, nuke=1.35, rumble=.50, wind=.32, ashwind=.42, gatling=.42, clang=.42, charge=.42, riser=.46, meteors=.55, meteorBig=.8, whoosh=.36, whooshBig=.52, jump=.18, land=.30, landBig=.62, roar=.44, choirhit=.42, tick=.38, bells=.34, sparkle=.30, chime=.34, birds=.16, paper=.34, slurp=.55, heart=.85, space=.34, beam=.42, corrupt=.55, titan=.85, slash=.80, crack=.62, slowmo=.70, inflate=.55, jet=.60, inhale=.40, steam=.24, sting=.42, creep=.42, gulp=.55, pop=.32, twinkle=.45, zap=.34, skid=.34, spin=.34, stop=.42, wood=.55, bat=.80, stretch=.34, ripwind=.44)
 VG = dict(d=.62, s=.66, g=.72, a=.68)
 def lufs(x):   # ITU-R BS.1770 integrated loudness
     from scipy.signal import lfilter
@@ -65,6 +66,7 @@ def main():
     ev, es = follow(vo, .02, .25), follow(sfx, .004, .30); duck = 1 / (1 + 2.4 * np.clip(ev, 0, .5)) / (1 + .85 * np.clip(es - .25, 0, 1.2)); sfxd = 1 / (1 + 1.5 * np.clip(ev, 0, .5))
     mix = mus * duck + sfx * sfxd * .80 + vo * 1.0
     t = np.arange(N) / SR; mix *= np.interp(t, [0, .5, DUR - .8, DUR], [0, 1, 1, 0])[:, None]
+    for h, w in HUSH: mix *= (1 - .97 * np.interp(t, [h - w - .05, h - w, h - .012, h - .004], [0, 1, 1, 0]))[:, None]   # the breath before impact
     mix = fx(mix, HighpassFilter(24)); g = 0.0
     for _ in range(3):   # settle on -14 LUFS after the limiter
         y = fx(mix, Gain(g), Compressor(-10, 1.5, 15, 200), Limiter(-2.4, 150)); y = np.clip(y, -.77, .77); L = lufs(y); g += -14 - L
