@@ -1,0 +1,12 @@
+{
+  "name": "secret-base-video",
+  "private": true,
+  "type": "module",
+  "description": "9:16 low-poly short: how to make a secret underground base, starring the gator",
+  "scripts": {
+    "voice": "python3 audio/voice.py",
+    "frames": "node render.mjs",
+    "mix": "python3 audio/mix.py"
+  },
+  "dependencies": { "three": "^0.188.0" }
+}
