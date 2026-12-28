@@ -1,0 +1,6 @@
+node_modules/
+out/
+episodes/*/build/frames/
+episodes/*/build/lines/
+episodes/*/build/*.wav
+__pycache__/

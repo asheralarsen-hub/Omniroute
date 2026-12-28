@@ -1,0 +1,76 @@
+{
+ "title": "I Bet My House on a Snail",
+ "music": "race",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "I bet my house on a snail. His name is Turbo.",
+   "gap": 0.35
+  },
+  {
+   "id": "odds",
+   "who": "G",
+   "text": "The odds were nine thousand to one. Everybody laughed.",
+   "gap": 0.4
+  },
+  {
+   "id": "go",
+   "who": "MC",
+   "text": "On your marks! Get set! Go!",
+   "gap": 0.6
+  },
+  {
+   "id": "gone",
+   "who": "G",
+   "text": "The rabbit was gone. The race car was gone.",
+   "gap": 0.3
+  },
+  {
+   "id": "turbo",
+   "who": "G",
+   "text": "Turbo was eating a leaf.",
+   "gap": 0.7
+  },
+  {
+   "id": "inch",
+   "who": "G",
+   "text": "Twenty minutes later, he had moved four inches. I started packing.",
+   "gap": 0.35
+  },
+  {
+   "id": "back",
+   "who": "G",
+   "text": "Then the car came around the last corner. And the rabbit was right behind it.",
+   "gap": 0.35
+  },
+  {
+   "id": "line",
+   "who": "G",
+   "text": "And that's when I saw it. The start line is also the finish line.",
+   "gap": 0.4
+  },
+  {
+   "id": "four",
+   "who": "G",
+   "text": "Four inches was all he needed.",
+   "gap": 1.5
+  },
+  {
+   "id": "half",
+   "who": "G",
+   "text": "We won. I offered him half the house.",
+   "gap": 0.3
+  },
+  {
+   "id": "own",
+   "who": "G",
+   "text": "He said no thanks. He brought his own.",
+   "gap": 1.0
+  }
+ ],
+ "post": {
+  "description": "The rabbit was fast. The car was faster. Turbo read the rules.\n\nWho would you have bet on? 🐌",
+  "tags": "snail race, underdog, plot twist, funny animation, 3d animation, racing, low poly, gator"
+ }
+}

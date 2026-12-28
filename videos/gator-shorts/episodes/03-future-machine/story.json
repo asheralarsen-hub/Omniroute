@@ -1,0 +1,71 @@
+{
+ "title": "This Vending Machine Sells the Future",
+ "music": "synth",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "This vending machine sells the future. One dollar each.",
+   "gap": 0.4
+  },
+  {
+   "id": "first",
+   "who": "G",
+   "text": "My first can just said, duck.",
+   "gap": 0.4
+  },
+  {
+   "id": "what",
+   "who": "G",
+   "text": "What duck?",
+   "gap": 0.95
+  },
+  {
+   "id": "next",
+   "who": "G",
+   "text": "The next one said, take one step left.",
+   "gap": 1.25
+  },
+  {
+   "id": "real",
+   "who": "G",
+   "text": "Okay. This thing is real.",
+   "gap": 0.35
+  },
+  {
+   "id": "turn",
+   "who": "G",
+   "text": "Can number three. Do not turn around.",
+   "gap": 1.1,
+   "rate": "+0%"
+  },
+  {
+   "id": "did",
+   "who": "G",
+   "text": "I turned around.",
+   "gap": 0.75
+  },
+  {
+   "id": "party",
+   "who": "G",
+   "text": "It was my surprise party. I ruined it.",
+   "gap": 0.55
+  },
+  {
+   "id": "last",
+   "who": "G",
+   "text": "I had one dollar left. So I bought one for you.",
+   "gap": 0.4
+  },
+  {
+   "id": "yours",
+   "who": "G",
+   "text": "Yours says, watch this again.",
+   "gap": 0.5
+  }
+ ],
+ "post": {
+  "description": "Every can is one line from the next ten seconds of your life. He should have listened to number three.\n\nWhat does your can say? 🥫",
+  "tags": "vending machine, sells the future, plot twist, funny animation, 3d animation, short story, low poly, gator"
+ }
+}

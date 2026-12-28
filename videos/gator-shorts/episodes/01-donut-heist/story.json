@@ -1,0 +1,89 @@
+{
+ "title": "I Have 30 Seconds to Steal This Donut",
+ "music": "heist",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "I have thirty seconds to steal this donut.",
+   "gap": 0.35
+  },
+  {
+   "id": "laser",
+   "who": "G",
+   "text": "Rule one. Don't touch the lasers.",
+   "gap": 1.0
+  },
+  {
+   "id": "tight",
+   "who": "G",
+   "text": "This would be easier if I wasn't round.",
+   "gap": 0.45
+  },
+  {
+   "id": "guard",
+   "who": "G",
+   "text": "Rule two. Never wake the guard.",
+   "gap": 1.0
+  },
+  {
+   "id": "swap",
+   "who": "G",
+   "text": "Rule three. Swap it for something that weighs exactly the same.",
+   "gap": 0.9
+  },
+  {
+   "id": "perf",
+   "who": "G",
+   "text": "Perfect.",
+   "gap": 0.75
+  },
+  {
+   "id": "not",
+   "who": "G",
+   "text": "Not perfect!",
+   "gap": 0.35,
+   "rate": "+22%"
+  },
+  {
+   "id": "run",
+   "who": "G",
+   "text": "Ten years of training. For one bite.",
+   "gap": 0.2,
+   "rate": "+20%"
+  },
+  {
+   "id": "over",
+   "who": "G",
+   "text": "Over the laser. Under the laser. Through the laser.",
+   "gap": 0.3,
+   "rate": "+20%",
+   "at": 20.1
+  },
+  {
+   "id": "five",
+   "who": "G",
+   "text": "Five. Four. Three. Two.",
+   "gap": 0.2,
+   "rate": "-24%",
+   "at": 24.4
+  },
+  {
+   "id": "who",
+   "who": "D",
+   "text": "Are you stealing your own donut again?",
+   "gap": 0.75,
+   "at": 30.6
+  },
+  {
+   "id": "diet",
+   "who": "G",
+   "text": "The diet starts tomorrow.",
+   "gap": 0.9
+  }
+ ],
+ "post": {
+  "description": "The clock is real. The lasers are real. The guard is... asleep. Can he get the donut out before it hits zero?\n\nWait for the lights to come on. 🍩",
+  "tags": "donut heist, 30 second heist, funny animation, 3d animation, low poly, gator, plot twist"
+ }
+}

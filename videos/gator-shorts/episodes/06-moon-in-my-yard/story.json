@@ -1,0 +1,69 @@
+{
+ "title": "The Moon Fell in My Yard",
+ "music": "lullaby",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "Last night, the moon fell in my yard. And it was crying.",
+   "gap": 0.5,
+   "rate": "+4%"
+  },
+  {
+   "id": "nobody",
+   "who": "MOON",
+   "text": "Nobody looks up anymore.",
+   "gap": 0.6
+  },
+  {
+   "id": "true",
+   "who": "G",
+   "text": "And it was right. Everybody was looking down.",
+   "gap": 0.55,
+   "rate": "+4%"
+  },
+  {
+   "id": "soup",
+   "who": "G",
+   "text": "So I made it some soup. I gave it my good blanket. And I made a plan.",
+   "gap": 0.45
+  },
+  {
+   "id": "knock",
+   "who": "G",
+   "text": "I knocked on every door in town. I said, tonight, turn off your lights.",
+   "gap": 0.35
+  },
+  {
+   "id": "one",
+   "who": "G",
+   "text": "Just look up. One time.",
+   "gap": 1.2,
+   "rate": "-4%"
+  },
+  {
+   "id": "go",
+   "who": "G",
+   "text": "And then, I let go.",
+   "gap": 1.7,
+   "rate": "-6%"
+  },
+  {
+   "id": "came",
+   "who": "MOON",
+   "text": "You all came.",
+   "gap": 1.0
+  },
+  {
+   "id": "hi",
+   "who": "G",
+   "text": "So if you can see the moon tonight, say hi. It remembers.",
+   "gap": 1.6,
+   "rate": "-2%"
+  }
+ ],
+ "post": {
+  "description": "The moon did not fall by accident. It just thought nobody was looking.\n\nIf you can see it tonight, go say hi. 🌙",
+  "tags": "moon, wholesome animation, emotional short film, 3d animation, bedtime story, low poly, gator"
+ }
+}
