@@ -1,0 +1,87 @@
+{
+ "title": "I Built a Silent Submarine. Then I Got Hiccups.",
+ "music": "heist",
+ "tail": 0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "This is the quietest machine in the ocean. And I've got the hiccups.",
+   "gap": 0.95
+  },
+  {
+   "id": "see",
+   "who": "D",
+   "text": "Ha ha! I heard that!",
+   "gap": 0.2
+  },
+  {
+   "id": "prop",
+   "who": "G",
+   "text": "The duck is listening. So, x-ray time. Propellers are noisy. So I hide mine inside a tube.",
+   "gap": 0.2
+  },
+  {
+   "id": "skin",
+   "who": "G",
+   "text": "Then rubber tiles. They soak up his pings.",
+   "gap": 0.25
+  },
+  {
+   "id": "power",
+   "who": "G",
+   "text": "The engine is nuclear. Some can run thirty years without filling up.",
+   "gap": 0.2
+  },
+  {
+   "id": "air",
+   "who": "G",
+   "text": "It even makes its own air, out of seawater. The only thing that runs out is food.",
+   "gap": 0.25
+  },
+  {
+   "id": "pad",
+   "who": "G",
+   "text": "And the periscope? It's a video game controller. For real.",
+   "gap": 0.25
+  },
+  {
+   "id": "hush",
+   "who": "G",
+   "text": "Now, total, silence.",
+   "gap": 1.45,
+   "pause": 0.3
+  },
+  {
+   "id": "again",
+   "who": "D",
+   "text": "Heard you!",
+   "gap": 0.25
+  },
+  {
+   "id": "me",
+   "who": "G",
+   "text": "Okay, x-ray me. Is that a frog?",
+   "gap": 0.3,
+   "pause": 0.42
+  },
+  {
+   "id": "boo",
+   "who": "D",
+   "text": "Boo!",
+   "gap": 1.15
+  },
+  {
+   "id": "end",
+   "who": "G",
+   "text": "They're gone! Finally. Listen to that.",
+   "gap": 0.85,
+   "pause": 0.16
+  }
+ ],
+ "post": {
+  "title": "I Built a Silent Submarine. Then I Got Hiccups.",
+  "description": "A hidden propeller. Rubber skin. An engine that can run for 30 years. The quietest machine in the ocean, ruined by one frog.\n\nYes, some submarines really do use a video game controller.\n\nHow would you stop the hiccups? 🐸",
+  "tags": "submarine, nuclear submarine, how submarines work, x-ray, 3d animation, how it works, stealth, funny animation, gator, shorts"
+ }
+}

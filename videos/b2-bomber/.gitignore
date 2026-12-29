@@ -1,6 +1,0 @@
-node_modules/
-out/
-build/frames/
-build/lines/
-build/*.wav
-__pycache__/

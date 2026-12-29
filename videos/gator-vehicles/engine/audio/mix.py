@@ -1,4 +1,4 @@
-"""Score + effects + voice: python3 audio/mix.py .  ->  build/master.wav at -14 LUFS."""
+"""Score + effects + voice: python3 engine/audio/mix.py episodes/<name>  ->  build/master.wav at -14 LUFS."""
 import json, re, subprocess, sys
 import numpy as np, soundfile as sf
 from scipy.signal import fftconvolve
@@ -66,5 +66,5 @@ def main(ep):
             if w["e"]-w["s"] < .1 or s.start >= N: continue
             d = db(bv[s])-db(bo[s])                          # speech band only
             if d < 3: low.append(f"{w['w']}@{w['s']:.1f}({d:.0f}dB)")
-    print(f"mix: {L:.1f}s {i} LUFS peak {p} | voice over music {db(.82*v[a > .05])-db(mv[a > .05]):.0f} dB | words crowded: {' '.join(low) or 'none'}")
+    print(f"{ep.split('/')[-1]}: {L:.1f}s {i} LUFS peak {p} | voice over music {db(.82*v[a > .05])-db(mv[a > .05]):.0f} dB | words crowded: {' '.join(low) or 'none'}")
 for ep in sys.argv[1:]: main(ep.rstrip("/"))

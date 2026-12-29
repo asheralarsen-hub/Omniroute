@@ -63,6 +63,9 @@ export function makeGator({ mono = null } = {}) {
     { const c = at(H('straw', head, cyl(1.0, 1.18, .8, 9, '#e8c878', 0, .4, 0), cyl(2.1, 2.2, .1, 11, '#d9b35c', 0, 0, .05), cyl(1.18, 1.2, .2, 9, '#c4543c', 0, .16, 0)), 2.1, -.08); c.rotation.z = .08; }
     at(H('party', head, mesh(new THREE.ConeGeometry(.7, 1.7, 8), mat('#ff6f91'), 0, .8, 0), ico(.24, 1, '#ffd04a')), 2.35, -.06); W.party.children[1].position.y = 1.7;
     at(H('cap', head, dome(1.36, '#e2574c', .8), box(1.7, .12, 1.3, '#c4433a', 0, .06, 1.6)), 1.96, -.06);
+    { const c = at(H('captain', head, cyl(1.62, 1.3, .5, 14, '#f7f9ff', 0, .5, 0), cyl(1.32, 1.34, .34, 14, '#1d2a48', 0, .1, 0), box(1.7, .1, .9, '#0f1830', 0, .02, 1.42), box(.5, .42, .12, '#ffd04a', 0, .3, 1.36)), 2.02, -.1); c.children[2].rotation.x = .18; }
+    { const c = at(H('racer', head, dome(1.42, '#ff4a2e', .98, 12), cyl(1.43, 1.46, .22, 12, '#ffffff', 0, .06, 0), mesh(new THREE.TorusGeometry(1.4, .1, 4, 14, Math.PI), mat('#ffffff')), box(2.7, .16, 1.1, '#1d2a48', 0, .12, 1.15)), 1.94, -.08); c.children[2].rotation.y = Math.PI / 2; c.children[2].scale.z = 2.6; }
+    { const c = at(H('beret', head, mesh(new THREE.SphereGeometry(1.5, 12, 6), mat('#8a2f3a'), .28, .3, 0), cyl(1.32, 1.36, .24, 12, '#5e1f28', 0, .02, 0), box(.36, .42, .12, '#ffd04a', -.62, .26, 1.3)), 2.0, -.06); c.children[0].scale.y = .34; c.children[0].rotation.z = -.14; }
     { const t = H('tie', torso, box(.5, .36, .2, '#e2574c', 0, 3.42, 2.42), box(.62, 1.7, .14, '#e2574c', 0, 2.4, 2.62)); t.children[1].rotation.x = -.05; t.children.forEach(q => { q.castShadow = false; }); if (mono) t.children.forEach(q => { q.material = MAT('#e2574c'); }); }
     { const b = H('bandana', torso, mesh(new THREE.ConeGeometry(1.5, 1.5, 4), mat('#d8443c'), 0, 3.2, 1.75)); b.children[0].rotation.set(Math.PI + .28, Math.PI / 4, 0, 'XYZ'); b.children[0].scale.z = .34; b.children[0].castShadow = false; }
     { const b = H('belt', torso, cyl(2.52, 2.4, .42, 12, '#6b3f26', 0, 1.7, .05), box(.8, .62, .3, '#ffd04a', 0, 1.7, 2.5)); }
@@ -129,9 +132,10 @@ export function makeDuck() {
   X.helmet = group(dome(.29, '#e2574c', 1), box(.1, .1, .5, '#fff6e0', 0, .33, 0)); X.helmet.children[0].position.y = .1;
   for (const n in X) if (n !== 'shades') head.add(X[n]);
   root.add(body, tail, wL, wR, head, fL, fR);
-  return { root, head, pose(o = {}) {
+  X.captain = group(cyl(.29, .22, .1, 10, '#f7f9ff', 0, .36, 0), cyl(.23, .23, .07, 10, '#1d2a48', 0, .28, 0), box(.28, .02, .16, '#0f1830', 0, .26, .2)); X.mask = group(box(.44, .2, .08, '#ff8a3c', 0, .18, .2), box(.36, .13, .03, '#9fe8ff', 0, .18, .25), cyl(.03, .03, .5, 6, '#ff8a3c', .3, .3, .05)); X.goggles = group(cyl(.09, .09, .06, 10, '#8a94a3', -.12, .18, .22), cyl(.09, .09, .06, 10, '#8a94a3', .12, .18, .22)); X.goggles.children.forEach(q => { q.rotation.x = Math.PI / 2; }); for (const n of ['captain', 'mask', 'goggles']) head.add(X[n]);
+  return { root, head, beakU, beakL, pose(o = {}) {
     const p = { x: 0, y: 0, z: 0, yaw: 0, roll: 0, pitch: 0, walk: 0, headYaw: 0, headPitch: 0, headRoll: 0, quack: 0, flap: 0, scale: 1, wear: null, sleep: 0, visible: true, ...o };
-    for (const n in X) X[n].visible = !!p.wear && p.wear.includes(n); eyes.forEach(e => e.scale.y = p.sleep ? .15 : 1); root.scale.setScalar(p.scale); root.visible = p.visible; root.position.set(p.x, p.y + Math.abs(Math.sin(p.walk)) * .05, p.z); root.rotation.set(p.pitch, p.yaw, p.roll + Math.sin(p.walk) * .13, 'YXZ');
+    beakU.visible = beakL.visible = p.beak !== false; for (const n in X) X[n].visible = !!p.wear && p.wear.includes(n); eyes.forEach(e => e.scale.y = p.sleep ? .15 : 1); root.scale.setScalar(p.scale); root.visible = p.visible; root.position.set(p.x, p.y + Math.abs(Math.sin(p.walk)) * .05, p.z); root.rotation.set(p.pitch, p.yaw, p.roll + Math.sin(p.walk) * .13, 'YXZ');
     head.rotation.set(p.headPitch, p.headYaw, p.headRoll, 'YXZ'); beakL.rotation.x = p.quack * .5; beakL.position.y = .01 - p.quack * .05; beakU.rotation.x = -p.quack * .22;
     fL.position.set(-.15, Math.max(0, Math.sin(p.walk)) * .08, Math.cos(p.walk) * .1); fR.position.set(.15, Math.max(0, -Math.sin(p.walk)) * .08, -Math.cos(p.walk) * .1);
     if (!p.walk) { fL.position.z = fR.position.z = 0; }

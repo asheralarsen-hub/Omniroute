@@ -80,6 +80,24 @@ FX.update({
 })
 DEFAULT_GAIN.update(jetpass=.5, jetroar=.32, hiss=.2, radar=.3, ping=.24, tweet=.26, burp=.42, riser=.3, boom=.8, scan=.26, fan=.16, deflate=.28, flush=.34, recscratch=.42, beepbeep=.26)
 
+# submarine, race car, tank and bullet train
+def rev(d, f0, f1, c=1.): t = tt(d); f = f0*(f1/f0)**((t/d)**c); x = saw(fm(f))+.7*saw(fm(f*2.01))+.5*sq(fm(f*.5)); return fade(np.tanh(1.4*filt(x, [180, 4200], "band"))*(1+.15*np.sin(2*np.pi*31*t)), .02, .12)
+FX.update({
+ "hic": lambda d: cat((0, .5*filt(noise(.05), [900, 4000], "band")*env(.05, .001, 40)), (.02, filt(sq(fm(330+900*(tt(.13)/.13)**2)), [500, 2600], "band")*hump(.13, .6)), (.05, .4*sweep(.1, 500, 1500, .7)*hump(.1))),
+ "ribbit": lambda d: cat(*[(o, filt(saw(fm(np.full(len(tt(l)), f)))*(.5+.5*sq(38*tt(l))), [350, 1900], "band")*hump(l, .6)) for o, l, f in ((0, .11, 150), (.14, .17, 210))]),
+ "gulp": lambda d: cat((0, sweep(.13, 520, 160, .6)*hump(.13)), (.13, .8*sweep(.12, 180, 420, .8)*hump(.12))), "bubbles": lambda d: cat(*[(i*.07+.03*(i % 3), .8*sweep(.07, 380+70*(i*5 % 7), 900+90*(i*3 % 5), .7)*env(.07, .004, 30)) for i in range(max(3, int((d or .8)/.07)))]),
+ "clang": lambda d: cat((0, sum(np.sin(2*np.pi*f*tt(.7))*env(.7, .001, k) for f, k in ((523, 7), (1187, 9), (1913, 12), (2740, 16)))), (0, .5*filt(noise(.06), [1500, 8000], "band")*env(.06, .001, 60))),
+ "prop": lambda d: fade(filt(noise(d or 1.4), [90, 900], "band")*(.35+.65*np.abs(np.sin(2*np.pi*5.5*tt(d or 1.4))))+.5*filt(saw(fm(np.full(len(tt(d or 1.4)), 58.))), 400), .04, .15),
+ "rev": lambda d: rev(d or 1., 95, 420, .8), "revup": lambda d: rev(d or 1., 120, 760, .9), "pass": lambda d: fade(cat((0, rev(.5, 520, 560)), (.48, rev(.75, 540, 300, .4)))*np.interp(tt(1.23), [0, .45, .62, 1.23], [.15, 1, .9, .08]), .02, .2), "horn": lambda d: fade(filt(sq(415*tt(d or .35))+sq(523*tt(d or .35)), [300, 2600], "band"), .01, .05),
+ "neigh": lambda d: (lambda t: fade(filt(saw(fm((900-520*t/.9)*(1+.09*np.sin(2*np.pi*13*t)))), [700, 3000], "band")*(.6+.4*np.sin(2*np.pi*13*t)), .04, .2))(tt(.9)), "gallop": lambda d: cat(*[(i*.36+o, thud(150+40*j, .08, .7)*(1-.2*j)) for i in range(max(1, int((d or 1.1)/.36))) for j, o in enumerate((0, .09, .18))]),
+ "wrench": lambda d: cat(*[(i*.03, .8*filt(noise(.025), [1800, 7000], "band")*env(.025, .001, 90)) for i in range(9)], (0, .35*filt(saw(fm(np.full(len(tt(.28)), 190.))), 1800)*fade(np.ones(len(tt(.28))), .01, .05))), "sizzle": lambda d: fade(filt(noise(d or 1), 4500, "high")*(.5+.5*filt(np.abs(noise(d or 1)), 30)), .08, .2),
+ "tracks": lambda d: fade(filt(noise(d or 1), 260)+.35*filt(saw(fm(np.full(len(tt(d or 1)), 47.))), 300)+.5*filt(noise(d or 1), [900, 3000], "band")*(np.sin(2*np.pi*9*tt(d or 1)) > .55), .05, .2), "cannon": lambda d: cat((0, 1.5*sweep(1.3, 150, 30, .25)*env(1.3, .001, 3.4)), (0, 1.2*filt(noise(.9), 2600)*env(.9, .001, 7)), (.09, .5*filt(noise(1.1), 500)*env(1.1, .02, 3))),
+ "kettle": lambda d: fade(np.sin(2*np.pi*fm(1500+500*np.minimum(1, tt(d or .9)*2)+18*np.sin(2*np.pi*9*tt(d or .9))))+.5*filt(noise(d or .9), [2500, 6000], "band"), .15, .12), "sip": lambda d: filt(noise(.62), [1500, 5000], "band")*hump(.62, .7)*(.55+.45*np.sin(2*np.pi*(18+22*tt(.62))*tt(.62))), "flyby": lambda d: fade(sweep(d or .8, 1500, 420, .8)*(1+.3*np.sin(2*np.pi*17*tt(d or .8))), .02, .25),
+ "train": lambda d: fade(filt(noise(d or 1), [120, 1400], "band")+.5*filt(noise(d or 1), 160)+.4*filt(noise(d or 1), 2500)*(np.sin(2*np.pi*7*tt(d or 1)) > .8), .08, .25), "toot": lambda d: fade(filt(sum(saw(f*tt(d or .5)) for f in (311, 370, 466)), [250, 2400], "band"), .02, .08), "moo": lambda d: (lambda t: fade(filt(saw(fm(150+40*np.sin(np.pi*np.minimum(1, t/.7)))), [220, 1100], "band"), .08, .2))(tt(.8)),
+ "cricket": lambda d: cat(*[(o+i*.045, .8*np.sin(2*np.pi*4300*tt(.03))*hump(.03)) for o in (0, .42) for i in range(4)]), "cork": lambda d: cat((0, sweep(.06, 300, 1300, .5)*env(.06, .001, 20)), (.02, .6*filt(noise(.12), [600, 3000], "band")*env(.12, .001, 30))), "maglev": lambda d: fade(sum(np.sin(2*np.pi*f*tt(d or 1.5)*(1+.02*tt(d or 1.5)))/n for n, f in ((1, 220), (2, 331), (2, 441), (4, 662))), .2, .3), "bigquack": lambda d: cat((0, 1.2*quack(.75, 150)), (0, .9*thud(60, .6, .5)), (.02, .6*quack(.7, 226))),
+})
+DEFAULT_GAIN.update(hic=.62, ribbit=.3, gulp=.4, bubbles=.2, clang=.34, prop=.36, rev=.26, revup=.3, **{"pass": .4}, horn=.24, neigh=.26, gallop=.3, wrench=.3, sizzle=.2, tracks=.3, cannon=.9, kettle=.16, sip=.34, flyby=.2, train=.34, toot=.3, moo=.34, cricket=.12, cork=.5, maglev=.2, bigquack=.75)
+
 # ---------------- instruments: f(midi, seconds) ----------------
 def adsr(d, a, r, k=0): t = tt(d+r); return np.minimum(1, t/a)*np.minimum(1, np.maximum(0, (d+r-t)/r))*np.exp(-t*k)
 def i_rhodes(m, d): t = tt(d+.4); f = mtof(m); return np.sin(2*np.pi*f*t+1.1*np.exp(-t*5)*np.sin(2*np.pi*f*t)+.22*np.exp(-t*11)*np.sin(14*np.pi*f*t))*adsr(d, .008, .4, 1.5)*(1+.12*np.sin(2*np.pi*4.6*t))

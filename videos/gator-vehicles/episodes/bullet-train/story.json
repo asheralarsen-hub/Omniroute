@@ -1,0 +1,90 @@
+{
+ "title": "This Bullet Train Stole a Bird's Face",
+ "music": "chase",
+ "tail": 0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "This train stole a bird's face. And the bird wants it back.",
+   "gap": 0.15
+  },
+  {
+   "id": "give",
+   "who": "D",
+   "text": "Give me my beak!",
+   "gap": 0.2
+  },
+  {
+   "id": "boom",
+   "who": "G",
+   "text": "Here's why. Fast trains shove air into tunnels. And out the other end comes a giant...",
+   "gap": 1.0
+  },
+  {
+   "id": "xr",
+   "who": "G",
+   "text": "X-ray the tunnel. The air gets squeezed, like a cork in a bottle.",
+   "gap": 0.2
+  },
+  {
+   "id": "try",
+   "who": "G",
+   "text": "So it needs a better nose. First, I tried a duck.",
+   "gap": 1.15
+  },
+  {
+   "id": "no",
+   "who": "G",
+   "text": "Nope.",
+   "gap": 0.2
+  },
+  {
+   "id": "king",
+   "who": "G",
+   "text": "Then an engineer watched a kingfisher. It dives in with almost no splash.",
+   "gap": 0.25
+  },
+  {
+   "id": "fix",
+   "who": "G",
+   "text": "So he copied the beak. And now the tunnel goes...",
+   "gap": 1.05
+  },
+  {
+   "id": "fast",
+   "who": "G",
+   "text": "A hundred and eighty-six miles an hour.",
+   "gap": 0.2
+  },
+  {
+   "id": "sorry",
+   "who": "G",
+   "text": "And in Japan, one train left twenty seconds early. The company said sorry.",
+   "gap": 0.25
+  },
+  {
+   "id": "mag",
+   "who": "G",
+   "text": "The next one floats. X-ray! Magnets hold it four inches up.",
+   "gap": 0.2
+  },
+  {
+   "id": "mine",
+   "who": "D",
+   "text": "My turn!",
+   "gap": 0.55
+  },
+  {
+   "id": "end",
+   "who": "G",
+   "text": "Hey! Now a bird stole the train's face. And...",
+   "gap": 0.1
+  }
+ ],
+ "post": {
+  "title": "This Bullet Train Stole a Bird's Face",
+  "description": "Fast trains used to come out of tunnels with a boom. Then an engineer who loved birds looked at a kingfisher.\n\nWhich nose would you have tried first? 🚄",
+  "tags": "bullet train, shinkansen, kingfisher, biomimicry, maglev, japan, how it works, x-ray, 3d animation, funny animation, gator, shorts"
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "title": "I Built a 64-Ton Tank to Protect One Cup of Tea",
+ "music": "race",
+ "tail": 0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "Sixty-four tons of tank. Twelve hundred horsepower. To protect one cup of tea.",
+   "gap": 0.2
+  },
+  {
+   "id": "mine",
+   "who": "D",
+   "text": "Ooh! My tea!",
+   "gap": 0.2
+  },
+  {
+   "id": "armor",
+   "who": "G",
+   "text": "The duck wants it. So, x-ray time! The armor is layers of steel and ceramic, like a very angry lasagna.",
+   "gap": 0.2
+  },
+  {
+   "id": "track",
+   "who": "G",
+   "text": "Wide tracks spread the weight. A tank can press the ground less than your car does.",
+   "gap": 0.2
+  },
+  {
+   "id": "gun",
+   "who": "G",
+   "text": "But the road is bumpy. So the gun has a brain. The tank jumps. The gun stays still.",
+   "gap": 0.2
+  },
+  {
+   "id": "top",
+   "who": "G",
+   "text": "So guess where I put the tea.",
+   "gap": 0.3
+  },
+  {
+   "id": "kettle",
+   "who": "G",
+   "text": "And the best part? X-ray the turret. Real British tanks have a kettle inside.",
+   "gap": 0.25
+  },
+  {
+   "id": "run",
+   "who": "G",
+   "text": "Go, go, go!",
+   "gap": 2.0
+  },
+  {
+   "id": "drop",
+   "who": "G",
+   "text": "Not one drop! Wait. Why is it empty?",
+   "gap": 0.2,
+   "pause": 0.3
+  },
+  {
+   "id": "xg",
+   "who": "G",
+   "text": "X-ray the gun.",
+   "gap": 0.75
+  },
+  {
+   "id": "duck",
+   "who": "D",
+   "text": "Mmm! Needs sugar.",
+   "gap": 0.35
+  },
+  {
+   "id": "fire",
+   "who": "G",
+   "text": "Fire.",
+   "gap": 0.95
+  },
+  {
+   "id": "worth",
+   "who": "D",
+   "text": "Worth it!",
+   "gap": 0.25
+  },
+  {
+   "id": "end",
+   "who": "G",
+   "text": "New cup. How heavy is this thing again?",
+   "gap": 0.12
+  }
+ ],
+ "post": {
+  "title": "I Built a 64-Ton Tank to Protect One Cup of Tea",
+  "description": "64 tons. 1,200 horsepower. One cup of tea.\n\nReal British tanks do have a kettle inside. Watch the tea gauge in the corner.\n\nWhen did you spot the straw? 🫖",
+  "tags": "tank, how tanks work, british tank, challenger 2, x-ray, 3d animation, tea, how it works, funny animation, gator, shorts"
+ }
+}

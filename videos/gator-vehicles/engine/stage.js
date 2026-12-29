@@ -1,15 +1,15 @@
-// Renderer, lights, camera, captions, radar scope, x-ray scan and heat vision. The film itself is film.js.
+// Renderer, lights, camera, captions, radar scope, x-ray scan and heat vision. The films are episodes/<name>/film.js.
 // Every frame is a pure function of t, so any frame can be rendered on its own.
 import * as THREE from 'three';
 import * as U from './util.js';
 import { makeGator, makeDuck, K } from './actors.js';
-import { noScan } from './plane.js';
+import { noScan } from './xray.js';
 const { clamp, lerp, prog, backOut, bump, hash, keys } = U;
 export const W0 = 1080, H0 = 1920, FPS = 30;
 
-export async function createFilm({ scale = 1 }) {
+export async function createFilm({ ep, scale = 1 }) {
   await new FontFace('Lilita', 'url(./vendor/lilita-one-latin-400-normal.woff2)').load().then(f => document.fonts.add(f));
-  const J = async f => (await fetch(`./build/${f}`)).json(), TL = await J('timeline.json'), MOUTH = await J('mouth.json');
+  const J = async f => (await fetch(`./episodes/${ep}/build/${f}`)).json(), TL = await J('timeline.json'), MOUTH = await J('mouth.json');
   const line = Object.fromEntries(TL.lines.map(l => [l.id, l])), END = TL.total;
   const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); gl.setPixelRatio(1); gl.setSize(W0 * scale, H0 * scale); gl.localClippingEnabled = true;
   gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.toneMapping = THREE.NoToneMapping;
@@ -33,7 +33,7 @@ export async function createFilm({ scale = 1 }) {
     jaw: (t, who = 'G') => { const m = MOUTH[who]; if (!m) return 0; const f = clamp(t * FPS, 0, m.length - 1), i = Math.floor(f); return lerp(m[i], m[Math.min(i + 1, m.length - 1)], f - i); },
     blink: (t, s = 0) => { const k = Math.floor((t + s * 1.7) / 2.3), t0 = k * 2.3 + .7 + hash(k * 3.3 + s) * 1.2 - s * 1.7; return bump(t, t0, t0 + .16); },
     act: (g, t, o = {}) => { const j = o.mute ? 0 : S.jaw(t); g.pose({ ...o, y: (o.y || 0) + (o.bob || 0), jaw: clamp(j * .95 + (o.jaw || 0)), blink: Math.max(o.blink || 0, (o.wide || 0) > .5 || o.stare ? 0 : S.blink(t)), sq: (o.sq || 0) + Math.sin(t * 3.1) * .008 - j * .008, headPitch: (o.headPitch || 0) - j * .05 }); g.root.updateMatrixWorld(true); },
-    put: (o, x, y, z, rx = 0, ry = 0, rz = 0, s) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(rx, ry, rz); if (s !== undefined) o.scale.setScalar(s); return o; },
+    put: (o, x, y, z, rx = 0, ry = 0, rz = 0, s) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(rx, ry, rz); if (s !== undefined || !o.isSprite) o.scale.setScalar(s ?? 1); return o; },
     pool: (n, geo, colors, o = {}) => { const m = new THREE.InstancedMesh(geo || new THREE.IcosahedronGeometry(1, 0), o.mat || (o.basic ? new THREE.MeshBasicMaterial(o.basic) : new THREE.MeshLambertMaterial({ flatShading: true })), n); m.frustumCulled = false; m.castShadow = !o.basic && !o.mat; const c = new THREE.Color(); if (!o.mat) for (let i = 0; i < n; i++) m.setColorAt(i, c.set(colors[i % colors.length])); scene.add(m); hideLater(m); const D = new THREE.Object3D(), Z = new THREE.Matrix4().makeScale(0, 0, 0);
       return { m, set: f => { m.visible = true; let i = 0; f((x, y, z, s, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => { if (i >= n) return; D.position.set(x, y, z); D.rotation.set(rx, ry, rz); D.scale.set(s * sx, s * sy, s * sz); D.updateMatrix(); m.setMatrixAt(i++, D.matrix); }); for (; i < n; i++) m.setMatrixAt(i, Z); m.instanceMatrix.needsUpdate = true; },
         burst: (t, list) => { m.visible = true; let i = 0; for (const b of list) { const a = t - b.t; if (a < 0 || a > b.life * 1.3) continue; for (let k = 0; k < b.n && i < n; k++) { const h = q => hash(k * 7.13 + q * 31.7 + b.t * 3.3), an = h(1) * 6.283, sp = b.v[0] * (.4 + h(2) * .8), life = b.life * (.6 + h(5) * .6); if (a > life) continue; let y = b.at[1] + b.v[1] * (.5 + h(3) * .7) * a - (b.g ?? 7) * a * a; if (b.floor !== undefined && y < b.floor) y = b.floor; D.position.set(b.at[0] + Math.cos(an) * sp * a + (b.drift || 0) * a, y, b.at[2] + Math.sin(an) * sp * a * (b.flat ?? .5)); D.rotation.set(a * 6 * h(6), a * 7 * h(7), 0); D.scale.setScalar(b.size * (.5 + h(4)) * Math.min(1, (life - a) * 6)); D.updateMatrix(); m.setMatrixAt(i++, D.matrix); } } for (; i < n; i++) m.setMatrixAt(i, Z); m.instanceMatrix.needsUpdate = true; } }; },
@@ -59,7 +59,7 @@ export async function createFilm({ scale = 1 }) {
   };
   const D2 = { ctx, text, tag: tagBox, pointer, scope, INK };
 
-  const def = (await import('./film.js')).default(S, D2), SHOTS = def.shots; sun.shadow.camera.updateProjectionMatrix();
+  const def = (await import(`../episodes/${ep}/film.js`)).default(S, D2), SHOTS = def.shots; sun.shadow.camera.updateProjectionMatrix();
   const BASE = { hemi: ['#ffffff', '#27405a', 1.5], sun: ['#fff6e0', 2.3, 5, 12, 9], spot: null, pt: [], bg: '#5cc7ae', fov: 26, vig: .22, blur: 1, shake: 0, capY: 1390, fade: 0, set: [], look: [0, 0, 0], shadow: 9, bloom: .16, ...(def.base || {}) };
   let shW = 9;
 

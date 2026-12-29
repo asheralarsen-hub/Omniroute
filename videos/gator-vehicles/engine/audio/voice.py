@@ -1,4 +1,4 @@
-"""Voices: python3 audio/voice.py .
+"""Voices: python3 engine/audio/voice.py episodes/<name> ...
 Reads story.json, writes build/voice.wav, build/timeline.json, build/mouth.json (30 fps envelope per speaker)."""
 import asyncio, json, os, subprocess, sys
 import numpy as np, soundfile as sf, certifi
