@@ -1,0 +1,1 @@
+{ "name": "b2-bomber", "private": true, "type": "module", "description": "A 9:16 short: the gator builds a B-2 to hide from a duck", "dependencies": { "three": "^0.188.0" } }

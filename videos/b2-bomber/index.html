@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>B-2 bomber short</title>
+<body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import { createFilm } from './src/stage.js';
+const q = new URLSearchParams(location.search), film = await createFilm({ scale: +(q.get('scale') || 1) });
+film.out.style.maxHeight = '100vh'; document.body.append(film.out); window.film = film;
+window.grab = (f, type = 'image/jpeg', quality = .95) => { film.renderAt(f / 30); return film.out.toDataURL(type, quality).split(',')[1]; };
+window.ready = true;
+if (!q.has('render')) { const t0 = performance.now(); const tick = () => { film.renderAt(((performance.now() - t0) / 1000) % film.total); requestAnimationFrame(tick); }; tick(); }
+</script>

@@ -1,0 +1,92 @@
+{
+ "title": "I Built a B-2 Bomber to Hide From a Duck",
+ "music": "phonk",
+ "tail": 0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "Wider than a football field. Two billion dollars. And I have to make it vanish.",
+   "gap": 0.18
+  },
+  {
+   "id": "see",
+   "who": "D",
+   "text": "Ha ha! Found you!",
+   "gap": 0.18
+  },
+  {
+   "id": "tail",
+   "who": "G",
+   "text": "The duck has radar. And radar loves a tail. So I ate it.",
+   "gap": 0.32
+  },
+  {
+   "id": "wing",
+   "who": "G",
+   "text": "The body? Gone. Now it's all wing. And it wants to flip over, so computers hold it steady.",
+   "gap": 0.2
+  },
+  {
+   "id": "eng",
+   "who": "G",
+   "text": "X-ray time. Radar sees those spinning blades. So I bury the engines inside the wing, behind an S-shaped tunnel. Radar goes in, and gets lost.",
+   "gap": 0.2
+  },
+  {
+   "id": "heat",
+   "who": "G",
+   "text": "Heat vision! The exhaust is glowing. So I mix in cold air, and blow it out the top.",
+   "gap": 0.2
+  },
+  {
+   "id": "skin",
+   "who": "G",
+   "text": "Then the skin. It soaks up radar. But if one panel sticks up...",
+   "gap": 0.08
+  },
+  {
+   "id": "again",
+   "who": "D",
+   "text": "Found you!",
+   "gap": 0.3
+  },
+  {
+   "id": "fix",
+   "who": "G",
+   "text": "Fixed.",
+   "gap": 0.28
+  },
+  {
+   "id": "loo",
+   "who": "G",
+   "text": "X-ray the cockpit. Two seats, and a real toilet. One mission took forty-four hours.",
+   "gap": 0.2
+  },
+  {
+   "id": "me",
+   "who": "G",
+   "pause": 0.45,
+   "text": "Now x-ray me. Wait, don't x-ray me!",
+   "gap": 0.35
+  },
+  {
+   "id": "bird",
+   "who": "D",
+   "text": "Huh? It's just a bird.",
+   "gap": 0.2
+  },
+  {
+   "id": "end",
+   "who": "G",
+   "pause": 0.25,
+   "text": "Perfect! So, has anyone seen my bomber? It's...",
+   "gap": 0.05
+  }
+ ],
+ "post": {
+  "title": "I Built a B-2 Bomber to Hide From a Duck",
+  "description": "172 feet wide. Two billion dollars. One very smug duck with a radar.\n\nWatch the x-rays. One of them was a mistake. 🦆\n\nWhat would you hide in it?",
+  "tags": "b2 bomber, stealth bomber, how to build, x-ray, 3d animation, aviation, how it works, funny animation, gator, shorts"
+ }
+}
