@@ -32,7 +32,14 @@ Check single frames: `node render.mjs --out /tmp/check --scale .4 --times 0,8.9,
 Real: the 172 ft wingspan against a 160 ft wide football field, about $2.1 billion per aircraft with development
 included, no tail, computer-controlled flight because a flying wing is unstable, engines buried in the wing behind
 curved intakes, exhaust mixed with cool air and let out on top, radar-absorbing skin, a crew of two, a toilet, and a
-44-hour mission in 2001. Sources: Northrop Grumman and US Air Force fact pages, and Wikipedia's B-2 article.
+44-hour mission in 2001. Sources:
+[Northrop Grumman](https://www.northropgrumman.com/what-we-do/aircraft/b-2-stealth-bomber/10-fast-facts) (wingspan,
+44 hours), [Wikipedia](https://en.wikipedia.org/wiki/Northrop_B-2_Spirit) (cost, engines, exhaust mixing, skin, crew,
+toilet) and [BoltFlight](https://boltflight.com/how-the-b-2-spirit-uses-s-shaped-engine-ducts-to-outsmart-radar-and-heat-seeking-missiles/)
+(curved intakes, exhaust on top). The field width is the standard American football field.
+
+Less certain: the "4 flight computers" label. Wikipedia describes the flight controls as "quadruplex", which means four
+parallel channels, but no source read for this film states the number of computers outright.
 
 Simplified: the "radar sees a barn / a truck / a bird" labels are a gag, not measurements. The insides are a cartoon
 layout, not a technical drawing.
