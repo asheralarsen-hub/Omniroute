@@ -1,0 +1,102 @@
+{
+ "title": "I Took the Fastest Jet in the World to Escape a Duck",
+ "music": "chase",
+ "tail": 0.1,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "This duck follows me everywhere. So I took the fastest jet in the world.",
+   "gap": 0.15
+  },
+  {
+   "id": "where",
+   "who": "D",
+   "text": "Where are we going?",
+   "gap": 0.12
+  },
+  {
+   "id": "away",
+   "who": "G",
+   "text": "Away. From. You.",
+   "gap": 0.25
+  },
+  {
+   "id": "leak",
+   "who": "G",
+   "text": "It leaks fuel on the ground. That's normal. The panels are loose on purpose.",
+   "gap": 0.2
+  },
+  {
+   "id": "ti",
+   "who": "G",
+   "text": "X-ray! It's mostly titanium. When it gets hot, the whole jet grows longer, and the leaks close up.",
+   "gap": 0.2
+  },
+  {
+   "id": "go",
+   "who": "G",
+   "text": "Mach three! That's half a mile every second.",
+   "gap": 0.25
+  },
+  {
+   "id": "lunch",
+   "who": "G",
+   "text": "The windshield gets so hot, pilots warmed up lunch on it.",
+   "gap": 0.25
+  },
+  {
+   "id": "miss",
+   "who": "G",
+   "text": "Missile? The plan is, just go faster.",
+   "gap": 0.75
+  },
+  {
+   "id": "alone",
+   "who": "G",
+   "text": "Eighty five thousand feet. No people. No noise. No duck.",
+   "gap": 0.55
+  },
+  {
+   "id": "yet",
+   "who": "D",
+   "text": "Are we there yet?",
+   "gap": 0.4
+  },
+  {
+   "id": "back",
+   "who": "G",
+   "text": "X-ray the back seat.",
+   "gap": 0.35
+  },
+  {
+   "id": "two",
+   "who": "G",
+   "text": "This jet has two seats?",
+   "gap": 0.12
+  },
+  {
+   "id": "snack",
+   "who": "D",
+   "text": "Got any snacks?",
+   "gap": 0.2
+  },
+  {
+   "id": "eject",
+   "who": "G",
+   "text": "Eject! Eject! Eject!",
+   "gap": 0.9
+  },
+  {
+   "id": "wait",
+   "who": "D",
+   "text": "Wait for me!",
+   "gap": 0.45
+  }
+ ],
+ "post": {
+  "title": "I Took the Fastest Jet in the World to Escape a Duck",
+  "description": "The SR-71 Blackbird leaks fuel on the ground, grows in the air, and really was used to warm up lunch.\n\nIt also has two seats. I forgot about that. 🦆\n\nWhere would you go to get away from him?",
+  "tags": "sr-71 blackbird, fastest jet, spy plane, x-ray, 3d animation, aviation, how it works, funny animation, dinosaur, t rex, duck, shorts"
+ }
+}

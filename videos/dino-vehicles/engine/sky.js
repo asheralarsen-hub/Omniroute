@@ -1,0 +1,33 @@
+// The backdrop: photographed skies (with their ground projected onto y = 0), space, and the view from 85,000 feet. Drawn per pixel, in linear light.
+import * as THREE from 'three';
+import { noiseTex } from './pbr.js';
+export const SKIES = {};
+// the photo's light: what reflections see is capped, and the energy cut off the sun goes into a real sun lamp instead
+export async function loadSky(name, gl) {
+  if (SKIES[name]) return SKIES[name];
+  const { HDRLoader } = await import('three/addons/loaders/HDRLoader.js'), t = await new HDRLoader().setDataType(THREE.FloatType).loadAsync(`./assets/${name}.hdr`), { data: d, width: w, height: h } = t.image, cap = 9; let E = [0, 0, 0], dir = [0, 0, 0], amb = 0;
+  for (let y = 0; y < h; y++) { const th = Math.PI * (y + .5) / h, dO = 2 * Math.PI / w * Math.PI / h * Math.sin(th); for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, m = Math.max(d[i], d[i + 1], d[i + 2]); amb += m * dO; if (m <= cap) continue; const k = 1 - cap / m, ph = 2 * Math.PI * (x + .5) / w, v = [-Math.cos(ph) * Math.sin(th), Math.cos(th), -Math.sin(ph) * Math.sin(th)]; for (let c = 0; c < 3; c++) { const e = d[i + c] * k * dO; E[c] += e; dir[c] += v[c] * m * k * dO; d[i + c] *= 1 - k; } } }
+  t.mapping = THREE.EquirectangularReflectionMapping; t.needsUpdate = true; const pm = new THREE.PMREMGenerator(gl), env = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose();
+  const map = await new THREE.TextureLoader().loadAsync(`./assets/${name}.jpg`); map.colorSpace = THREE.NoColorSpace; map.wrapS = THREE.RepeatWrapping; map.anisotropy = 1; const l = Math.hypot(...dir) || 1, top = Math.max(...E) || 1;
+  return SKIES[name] = { env, map, w: map.image.width, sun: { dir: E[0] ? dir.map(q => q / l) : [.4, .8, .4], power: top, color: E.map(e => e / top) }, amb: amb / 12.57 };
+}
+// a hand-made light set: f(x, y, z) -> [r, g, b]
+export function makeSky(name, gl, f) { if (SKIES[name]) return SKIES[name]; const w = 256, h = 128, d = new Float32Array(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const th = Math.PI * (y + .5) / h, ph = 2 * Math.PI * (x + .5) / w, c = f(-Math.cos(ph) * Math.sin(th), Math.cos(th), -Math.sin(ph) * Math.sin(th)); d.set([...c, 1], (y * w + x) * 4); }
+  const t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat, THREE.FloatType); t.mapping = THREE.EquirectangularReflectionMapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.flipY = true; t.needsUpdate = true; const pm = new THREE.PMREMGenerator(gl), env = pm.fromEquirectangular(t).texture; pm.dispose(); return SKIES[name] = { env, map: null, sun: { dir: [.4, .8, .4], power: 0, color: [1, 1, 1] } }; }
+export function makeDome() {
+  const m = new THREE.ShaderMaterial({ depthTest: true, depthWrite: false, transparent: true, blending: THREE.NoBlending, toneMapped: false, uniforms: { map: { value: null }, nz: { value: noiseTex() }, mode: { value: 0 }, rot: { value: 0 }, gain: { value: 1 }, lod: { value: 0 }, eye: { value: new THREE.Vector3() }, iv: { value: new THREE.Matrix4() }, gr: { value: new THREE.Vector2(0, 1) }, A: { value: new THREE.Color() }, B: { value: new THREE.Color() }, G: { value: new THREE.Color() }, off: { value: new THREE.Vector2() }, sunD: { value: new THREE.Vector3(0, 1, 0) }, tint: { value: new THREE.Color(1, 1, 1) } },
+    vertexShader: 'varying vec4 f; uniform mat4 iv; void main() { vec4 p = vec4(position.xy, 1., 1.); f = iv * p; gl_Position = vec4(position.xy, .999999, 1.); }',
+    fragmentShader: `precision highp float; varying vec4 f; uniform sampler2D map, nz; uniform int mode; uniform float rot, gain, lod; uniform vec3 eye, A, B, G, sunD, tint; uniform vec2 gr, off;
+      vec3 photo(vec3 d) { float u = atan(d.z, d.x) / 6.2831853 + .5 + rot, v = asin(clamp(d.y, -1., 1.)) / 3.14159265 + .5; vec3 c = textureLod(map, vec2(u, v), lod).rgb; return pow(c, vec3(2.4)) * 8.; }
+      float h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float star(vec3 d, float n, float th) { vec3 a = abs(d); vec2 q; float s; if (a.x > a.y && a.x > a.z) { q = d.yz / a.x; s = 1.; } else if (a.y > a.z) { q = d.xz / a.y; s = 2.; } else { q = d.xy / a.z; s = 3.; } q = q * n + s * 17.; vec2 i = floor(q), g = fract(q) - .5; float h = h2(i + s); if (h < th) return 0.; vec2 o = (vec2(h2(i + 3.1), h2(i + 7.7)) - .5) * .7; float b = pow((h - th) / (1. - th), 5.) * 5. + .22; return b * exp(-dot(g - o, g - o) * 900.); }
+      void main() { vec3 d = normalize(f.xyz / f.w - eye), c;
+        if (mode == 0) { if (gr.x > 0.) { float s = d.y < 0. ? -eye.y / d.y : 1e9; vec3 p = eye + d * s; if (d.y >= 0. || length(p.xz) > gr.y) { float a = dot(d.xz, d.xz), b = dot(eye.xz, d.xz), k = dot(eye.xz, eye.xz) - gr.y * gr.y; p = eye + d * ((-b + sqrt(max(0., b * b - a * k))) / max(a, 1e-5)); } d = normalize(p - vec3(0., gr.x, 0.)); } c = photo(d); }
+        else if (mode == 1) { c = vec3(star(d, 74., .955) * .8 + star(d.yzx, 38., .96) * 1.3); float mw = exp(-pow(dot(d, normalize(vec3(.5, .62, -.6))) * 3.4, 2.)); c = c * (1. + mw) + mw * vec3(.018, .016, .022) * (texture2D(nz, d.xy * .7 + d.z).r * 1.5); c += A * smoothstep(.4, 1., dot(d, sunD)); }
+        else if (mode == 2) { // from the edge of space: dark sky, a thin bright band of air, cloud tops far below
+          float hz = d.y + .062; vec3 band = G * exp(-abs(hz) * 30.); if (hz > 0.) c = mix(B, A, 1. - exp(-hz * 6.)) + band;
+          else { float dist = 1. / max(.0035, -hz), L = lod + log2(max(1., dist * .16)); vec2 p = normalize(d.xz) * length(d.xz) * dist * .8 + off; vec2 sh2 = normalize(sunD.xz + 1e-4) * .02; float a1 = textureLod(nz, p * .021, L - 3.).g, n = textureLod(nz, p * .067, L - 1.).r, n2 = textureLod(nz, p * .31, L).r, n3 = textureLod(nz, p * .067 + sh2 * .5, L - 1.).r, n4 = textureLod(nz, p * .31 + sh2, L).r, h = n * .6 + n2 * .22 + a1 * .3, cl = smoothstep(.5, .62, h), sh = clamp(.74 + (n - n3) * 3.2 + (n2 - n4) * 1.6 + (h - .56) * 1.2, .3, 1.2); vec3 sea = mix(vec3(.01, .04, .095), vec3(.02, .07, .14), n2), cv = mix(vec3(.5, .6, .78), vec3(1.05, 1.03, 1.), sh); c = mix(sea, cv * (.35 + .65 * sh), cl); c = mix(c, B * .75 + G * .25, 1. - exp(-dist * .028)) + band * .8; } }
+        else { c = mix(A, B, smoothstep(-.35, .6, d.y)); c += G * exp(-dot(d.xy, d.xy) * 2.); }
+        gl_FragColor = vec4(c * gain * tint, 1.); }` });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 1, 3, -1, 1, -1, 3, 1], 3)); const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = -1000; o.castShadow = o.receiveShadow = false; return o;
+}

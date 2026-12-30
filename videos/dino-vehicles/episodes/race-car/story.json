@@ -1,0 +1,90 @@
+{
+ "title": "This Car Can Drive on the Ceiling. So I Tried It.",
+ "music": "phonk",
+ "tail": 0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "This car can drive on the ceiling. And I'm late for dinner.",
+   "gap": 0.2
+  },
+  {
+   "id": "honk",
+   "who": "D",
+   "text": "Move it! Move it!",
+   "gap": 0.2
+  },
+  {
+   "id": "wing",
+   "who": "G",
+   "text": "Traffic. So, the plan. Take airplane wings, and put them on upside down. Now they push instead of lift.",
+   "gap": 0.2
+  },
+  {
+   "id": "floor",
+   "who": "G",
+   "text": "X-ray the floor. Secret tunnels pull the car onto the road.",
+   "gap": 0.2
+  },
+  {
+   "id": "math",
+   "who": "G",
+   "text": "Past a hundred and thirty miles an hour, it pushes harder than it weighs. So the ceiling is just another road.",
+   "gap": 0.2
+  },
+  {
+   "id": "eng",
+   "who": "G",
+   "text": "The engine is tiny. But it's hiding nine hundred and fifty horses.",
+   "gap": 0.25
+  },
+  {
+   "id": "heat",
+   "who": "G",
+   "text": "Heat vision! The brakes hit a thousand degrees.",
+   "gap": 0.25
+  },
+  {
+   "id": "pit",
+   "who": "G",
+   "text": "New tires? The record is one point eight seconds.",
+   "gap": 0.3
+  },
+  {
+   "id": "go",
+   "who": "G",
+   "text": "Okay. Ceiling time!",
+   "gap": 0.75
+  },
+  {
+   "id": "yes",
+   "who": "G",
+   "text": "Ha ha! It works!",
+   "gap": 0.2
+  },
+  {
+   "id": "cop",
+   "who": "D",
+   "text": "Speed limit! Slow down!",
+   "gap": 0.2
+  },
+  {
+   "id": "uh",
+   "who": "G",
+   "text": "Slow down? But if I slow down...",
+   "gap": 1.35
+  },
+  {
+   "id": "end",
+   "who": "G",
+   "text": "Great. Traffic again. Good thing...",
+   "gap": 0.1
+  }
+ ],
+ "post": {
+  "title": "This Car Can Drive on the Ceiling. So I Tried It.",
+  "description": "Upside-down wings, secret tunnels and 950 horses. On paper, a fast enough F1-style car could stick to the ceiling. Nobody has tried it for real. Please don't.\n\nWould you get in? 🏎️",
+  "tags": "race car, f1, downforce, drive on the ceiling, how it works, x-ray, 3d animation, physics, funny animation, dinosaur, shorts"
+ }
+}
