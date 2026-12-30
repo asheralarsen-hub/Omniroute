@@ -14,7 +14,6 @@ export const clay = (o = {}) => { if (typeof o === 'string') o = { color: o }; c
 // something printed: a sign, a number plate, a ticket
 export const paper = o => new THREE.MeshLambertMaterial(o);
 const M = c => typeof c === 'string' ? clay(c) : c;
-export const mix3 = (a, b, k) => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * k);
 
 // ---------- shapes ----------
 export const V3 = (...a) => new THREE.Vector3(...a);
