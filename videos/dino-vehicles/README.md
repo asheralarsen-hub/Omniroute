@@ -26,7 +26,7 @@ Everything is code: Three.js for the picture, edge-tts for the voices, numpy for
 
 ```bash
 npm ci                                 # three.js
-python3 assets.py                      # photographed skies and surfaces for the realistic films, about 300 MB fetched
+python3 assets.py                      # photographed skies and surfaces for the realistic films, one download
 ./build.sh --voice submarine tank      # voices, frames, mix, out/<episode>.mp4 (1080x1920, 30 fps)
 ./build.sh submarine                   # same, reusing the recorded voices
 ```
