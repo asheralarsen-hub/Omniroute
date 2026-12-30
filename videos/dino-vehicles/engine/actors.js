@@ -37,6 +37,8 @@ export function makeDino({ mono = null } = {}) {
   const jaw = new THREE.Group(); jaw.position.set(0, .12, .6); head.add(jaw);
   const chin = ico(1, 1, mat(JAW), .03, 9); chin.scale.set(1.2, .56, 1.25); chin.position.set(0, -.66, 1.08); chin.rotation.y = .3; jaw.add(chin);
   const mouthIn = ico(1, 1, basic('#26303f')); mouthIn.scale.set(.98, .3, 1.0); mouthIn.position.set(0, -.02, 1.55); mouthIn.castShadow = false; head.add(mouthIn);
+  // the inside of a roaring mouth; only films that pose with `maw` show it
+  const maw = ico(1, 2, basic('#5c0f2a')), tongue = ico(1, 1, basic('#f0647c')); maw.position.set(0, -.3, .98); tongue.scale.set(.6, .2, .8); tongue.position.set(0, -.16, 1.2); maw.castShadow = tongue.castShadow = maw.visible = tongue.visible = false; head.add(maw); jaw.add(tongue);
   const fang = s => { const f = mesh(new THREE.ConeGeometry(.17, .52, 4), basic('#fffdf0'), s * .92, -.3, 2.14); f.rotation.x = Math.PI; f.rotation.y = .5; f.castShadow = false; return f; };
   head.add(fang(-1), fang(1));
 
@@ -66,6 +68,13 @@ export function makeDino({ mono = null } = {}) {
     { const c = at(H('captain', head, cyl(1.62, 1.3, .5, 14, '#f7f9ff', 0, .5, 0), cyl(1.32, 1.34, .34, 14, '#1d2a48', 0, .1, 0), box(1.7, .1, .9, '#0f1830', 0, .02, 1.42), box(.5, .42, .12, '#ffd04a', 0, .3, 1.36)), 2.02, -.1); c.children[2].rotation.x = .18; }
     { const c = at(H('racer', head, dome(1.42, '#ff4a2e', .98, 12), cyl(1.43, 1.46, .22, 12, '#ffffff', 0, .06, 0), mesh(new THREE.TorusGeometry(1.4, .1, 4, 14, Math.PI), mat('#ffffff')), box(2.7, .16, 1.1, '#1d2a48', 0, .12, 1.15)), 1.94, -.08); c.children[2].rotation.y = Math.PI / 2; c.children[2].scale.z = 2.6; }
     { const c = at(H('beret', head, mesh(new THREE.SphereGeometry(1.5, 12, 6), mat('#8a2f3a'), .28, .3, 0), cyl(1.32, 1.36, .24, 12, '#5e1f28', 0, .02, 0), box(.36, .42, .12, '#ffd04a', -.62, .26, 1.3)), 2.0, -.06); c.children[0].scale.y = .34; c.children[0].rotation.z = -.14; }
+    // flying, space and polar gear
+    { const f = at(H('flight', head, dome(1.62, '#f4f6fa', 1.02, 11), box(.34, .1, 2.3, '#e2574c', 0, 1.6, .1), cyl(.42, .42, .3, 8, '#8c95a6', -1.6, .02, .1), cyl(.42, .42, .3, 8, '#8c95a6', 1.6, .02, .1)), 1.62, -.34); f.children[2].rotation.z = f.children[3].rotation.z = Math.PI / 2; const v = mesh(new THREE.SphereGeometry(1.7, 10, 3, -.1, Math.PI + .2, .62, .52), MAT('#e8963a', { side: THREE.DoubleSide })); f.add(v);
+      const c = H('collar', torso, cyl(1.5, 1.72, .42, 12, '#f4f6fa', 0, 4.36, .22), cyl(1.76, 1.8, .14, 12, '#e2574c', 0, 4.12, .22)); c.children.forEach(q => { q.receiveShadow = true; }); }
+    { const s = H('space', torso), glass = MAT('#cfeaff', { transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide }), b = mesh(new THREE.IcosahedronGeometry(3.05, 2), glass, 0, 5.62, 1.0); b.castShadow = b.receiveShadow = false; b.renderOrder = 20; b.scale.set(.86, .86, 1.0); const g1 = box(.22, 1.25, .05, basic('#ffffff', { transparent: true, opacity: .7 }), -1.75, 6.6, 2.72), g2 = box(.2, .4, .05, basic('#ffffff', { transparent: true, opacity: .7 }), -2.05, 5.62, 2.72); for (const q of [g1, g2]) { q.rotation.set(-.35, -.62, .42, 'YXZ'); q.castShadow = q.receiveShadow = false; q.renderOrder = 21; }
+      const ring = new THREE.Group(); ring.add(cyl(1.86, 2.04, .4, 12, '#f4f6fa', 0, .14, 0), cyl(2.1, 2.14, .16, 12, '#ff8a3c', 0, -.13, 0)); ring.position.set(0, 3.5, .45); ring.rotation.x = .2; s.add(b, g1, g2, ring, box(2.6, 2.7, 1.1, '#f4f6fa', 0, 2.8, -2.35), box(.5, 1.9, .3, '#ff8a3c', -.7, 2.8, -2.95), box(.5, 1.9, .3, '#ff8a3c', .7, 2.8, -2.95)); }
+    { const u = at(H('ushanka', head, cyl(1.34, 1.5, .95, 9, '#7a5236', 0, .5, 0), cyl(1.62, 1.66, .62, 9, '#a87b52', 0, .2, 0), box(1.9, .82, .4, '#a87b52', 0, .52, 1.42), box(.42, 1.75, 1.05, '#a87b52', -1.62, -.62, -.1), box(.42, 1.75, 1.05, '#a87b52', 1.62, -.62, -.1), box(.42, .42, .12, '#e2574c', 0, .55, 1.66)), 2.0, -.14); u.children[3].rotation.z = -.16; u.children[4].rotation.z = .16; }
+    { H('scarf', torso, cyl(1.9, 2.05, .5, 11, '#ff8a3c', 0, 4.02, .3), cyl(1.92, 2.0, .2, 11, '#ffd04a', 0, 3.98, .3), box(.7, 1.5, .3, '#ff8a3c', .9, 3.1, 2.2)); }
     { const t = H('tie', torso, box(.5, .36, .2, '#e2574c', 0, 3.42, 2.42), box(.62, 1.7, .14, '#e2574c', 0, 2.4, 2.62)); t.children[1].rotation.x = -.05; t.children.forEach(q => { q.castShadow = false; }); if (mono) t.children.forEach(q => { q.material = MAT('#e2574c'); }); }
     { const b = H('bandana', torso, mesh(new THREE.ConeGeometry(1.5, 1.5, 4), mat('#d8443c'), 0, 3.2, 1.75)); b.children[0].rotation.set(Math.PI + .28, Math.PI / 4, 0, 'XYZ'); b.children[0].scale.z = .34; b.children[0].castShadow = false; }
     { const b = H('belt', torso, cyl(2.52, 2.4, .42, 12, '#6b3f26', 0, 1.7, .05), box(.8, .62, .3, '#ffd04a', 0, 1.7, 2.5)); }
@@ -86,11 +95,11 @@ export function makeDino({ mono = null } = {}) {
     root, inner, torso, head, armL, armR, jaw, wearables: W, blanket: bl,
     // a full pose every frame; anything left out goes back to its default
     pose(o = {}) {
-      const p = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, sq: 0, headYaw: 0, headPitch: 0, headRoll: 0, headUp: 0, jaw: 0, brow: 0, tilt: 0, look: [0, 0], blink: 0, wide: 0, armL: [0, 0], armR: [0, 0], legL: 0, legR: 0, legsUp: 0, wear: null, shades: 0, blanket: false, visible: true, scale: 1, ...o };
-      root.visible = p.visible; root.scale.setScalar(p.scale); root.position.set(p.x, p.y, p.z); root.rotation.set(p.pitch, p.yaw, p.roll, 'YXZ');
+      const p = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, sq: 0, headYaw: 0, headPitch: 0, headRoll: 0, headUp: 0, jaw: 0, brow: 0, tilt: 0, look: [0, 0], blink: 0, wide: 0, armL: [0, 0], armR: [0, 0], legL: 0, legR: 0, legsUp: 0, wear: null, shades: 0, blanket: false, visible: true, scale: 1, lean: 0, twist: 0, ...o };
+      torso.rotation.set(p.lean, p.twist, 0); root.visible = p.visible; root.scale.setScalar(p.scale); root.position.set(p.x, p.y, p.z); root.rotation.set(p.pitch, p.yaw, p.roll, 'YXZ');
       inner.scale.set(K * (1 + p.sq * .5), K * (1 - p.sq), K * (1 + p.sq * .5));
       head.rotation.set(p.headPitch, p.headYaw, p.headRoll, 'YXZ'); head.position.y = 4.3 + p.headUp;
-      jaw.rotation.x = .04 + p.jaw * .5;
+      jaw.rotation.x = .04 + p.jaw * .5; maw.visible = tongue.visible = !!p.maw && p.jaw > .25; maw.scale.set(1.0, .15 + .62 * Math.min(1.3, p.jaw), 1.0);
       for (const [e, b] of [[eyeL, browL], [eyeR, browR]]) {
         const s = e.userData.s, lx = p.look[0], ly = p.look[1];
         e.scale.set(1 + p.wide * .14, Math.max(.07, (1 + p.wide * .2) * (1 - p.blink)), 1 + p.wide * .05);
@@ -101,7 +110,7 @@ export function makeDino({ mono = null } = {}) {
       }
       armL.rotation.set(-p.armL[0], -.22 + p.armL[1], 0, 'YXZ'); armR.rotation.set(-p.armR[0], .22 - p.armR[1], 0, 'YXZ');
       legL.rotation.x = -p.legL - p.legsUp; legR.rotation.x = -p.legR - p.legsUp;
-      for (const n in W) W[n].visible = !!p.wear && p.wear.includes(n);
+      for (const n in W) W[n].visible = !!p.wear && p.wear.includes(n); W.collar.visible = W.flight.visible;
       bl.visible = p.blanket; shades.visible = p.shades > 0; shades.position.y = 1.4 + (1 - p.shades) * 7;
     },
   };
@@ -133,12 +142,22 @@ export function makeDuck() {
   for (const n in X) if (n !== 'shades') head.add(X[n]);
   root.add(body, tail, wL, wR, head, fL, fR);
   X.captain = group(cyl(.29, .22, .1, 10, '#f7f9ff', 0, .36, 0), cyl(.23, .23, .07, 10, '#1d2a48', 0, .28, 0), box(.28, .02, .16, '#0f1830', 0, .26, .2)); X.mask = group(box(.44, .2, .08, '#ff8a3c', 0, .18, .2), box(.36, .13, .03, '#9fe8ff', 0, .18, .25), cyl(.03, .03, .5, 6, '#ff8a3c', .3, .3, .05)); X.goggles = group(cyl(.09, .09, .06, 10, '#8a94a3', -.12, .18, .22), cyl(.09, .09, .06, 10, '#8a94a3', .12, .18, .22)); X.goggles.children.forEach(q => { q.rotation.x = Math.PI / 2; }); for (const n of ['captain', 'mask', 'goggles']) head.add(X[n]);
+  // heavy eyelids for when it is pleased with itself
+  const lids = [-1, 1].map(s => { const l = box(.13, .055, .1, '#f1e2c0', s * .15, .205, .17); l.rotation.set(.1, s * .5, -s * .22); l.castShadow = false; head.add(l); return l; });
+  X.flight = group(dome(.33, '#f4f6fa', 1.02), box(.07, .03, .42, '#e2574c', 0, .335, .02), mesh(new THREE.SphereGeometry(.345, 9, 3, -.1, Math.PI + .2, .62, .5), MAT('#e8963a', { side: THREE.DoubleSide }))); X.flight.position.set(0, .13, -.01); X.flight.rotation.x = -.3; head.add(X.flight);
+  { const b = mesh(new THREE.IcosahedronGeometry(.56, 1), MAT('#cfeaff', { transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide }), 0, .13, .12), g1 = box(.045, .24, .01, basic('#ffffff', { transparent: true, opacity: .7 }), -.33, .32, .44); b.castShadow = b.receiveShadow = g1.castShadow = g1.receiveShadow = false; b.renderOrder = 20; g1.renderOrder = 21; g1.rotation.set(-.3, -.6, .4, 'YXZ'); X.space = group(b, g1, cyl(.3, .33, .09, 10, '#f4f6fa', 0, -.26, .05), cyl(.335, .34, .035, 10, '#ff8a3c', 0, -.31, .05)); head.add(X.space); }
+  // the worst penguin costume in the world: an egg with a belly, a hood with a spare beak
+  { const B = '#2a2d3e', e = ico(.5, 1, B, .02, 3), v = ico(.4, 1, '#ffffff', .02, 5), tl = mesh(new THREE.ConeGeometry(.16, .3, 4), mat(B), 0, .16, -.42); e.scale.set(.96, 1.14, .92); e.position.set(0, .62, 0); v.scale.set(.86, 1.12, .62); v.position.set(0, .56, .27); tl.rotation.x = -2.2; X.penguin = group(e, v, tl); root.add(X.penguin);
+    const h = ico(.36, 1, B, .02, 8), f = [-1, 1].map(s => { const q = ico(.17, 1, '#ffffff', .02, 2); q.scale.z = .5; q.position.set(s * .11, .15, .2); return q; }), pu = [-1, 1].map(s => { const q = mesh(new THREE.SphereGeometry(.05, 10, 8), basic('#1d0b28'), s * .115, .19, .29); q.castShadow = false; return q; }), bk = mesh(new THREE.ConeGeometry(.065, .22, 5), O, 0, .4, .32), ey = [-1, 1].map(s => { const q = mesh(new THREE.IcosahedronGeometry(.035, 1), basic('#ffffff'), s * .12, .44, .23); q.castShadow = false; return q; }); h.scale.set(.98, 1.0, .9); h.position.set(0, .15, -.06); bk.rotation.x = 1.75; X.hood = group(h, ...f, ...pu, bk, ...ey); head.add(X.hood); }
+  const flips = [wL, wR].map((w, i) => { const q = ico(.3, 1, '#2a2d3e'); q.scale.set(1.15, 1.35, .8); w.add(q); return q; });
   return { root, head, beakU, beakL, pose(o = {}) {
     const p = { x: 0, y: 0, z: 0, yaw: 0, roll: 0, pitch: 0, walk: 0, headYaw: 0, headPitch: 0, headRoll: 0, quack: 0, flap: 0, scale: 1, wear: null, sleep: 0, visible: true, ...o };
-    beakU.visible = beakL.visible = p.beak !== false; for (const n in X) X[n].visible = !!p.wear && p.wear.includes(n); eyes.forEach(e => e.scale.y = p.sleep ? .15 : 1); root.scale.setScalar(p.scale); root.visible = p.visible; root.position.set(p.x, p.y + Math.abs(Math.sin(p.walk)) * .05, p.z); root.rotation.set(p.pitch, p.yaw, p.roll + Math.sin(p.walk) * .13, 'YXZ');
+    const smug = p.smug || 0; lids.forEach(l => { l.visible = smug > .15 && !(p.wear && p.wear.includes('shades')); l.position.y = .235 - smug * .04; }); flips.forEach(q => { q.visible = !!p.wear && p.wear.includes('penguin'); }); beakU.visible = beakL.visible = p.beak !== false; for (const n in X) X[n].visible = !!p.wear && p.wear.includes(n); eyes.concat(X.hood.children.slice(3, 5)).forEach(e => { e.scale.y = p.sleep ? .15 : 1; }); root.scale.setScalar(p.scale); root.visible = p.visible; root.position.set(p.x, p.y + Math.abs(Math.sin(p.walk)) * .05, p.z); root.rotation.set(p.pitch, p.yaw, p.roll + Math.sin(p.walk) * .13, 'YXZ');
     head.rotation.set(p.headPitch, p.headYaw, p.headRoll, 'YXZ'); beakL.rotation.x = p.quack * .5; beakL.position.y = .01 - p.quack * .05; beakU.rotation.x = -p.quack * .22;
     fL.position.set(-.15, Math.max(0, Math.sin(p.walk)) * .08, Math.cos(p.walk) * .1); fR.position.set(.15, Math.max(0, -Math.sin(p.walk)) * .08, -Math.cos(p.walk) * .1);
     if (!p.walk) { fL.position.z = fR.position.z = 0; }
-    wL.rotation.z = -p.flap; wR.rotation.z = p.flap;
+    wL.rotation.z = -p.flap; wR.rotation.z = p.flap; fL.visible = fR.visible = p.legs !== false; head.position.y = .86 + (p.neck || 0) * .16;
+    // wing: [left, right] lifts each one from the shoulder instead
+    [wL, wR].forEach((w, i) => { const s = i ? 1 : -1, a = p.wing ? p.wing[i] : 0, r = .15, big = p.wear && p.wear.includes('penguin') ? .1 : 0; if (p.wing) w.rotation.z = s * a; w.position.set(s * (.36 + big + r * Math.sin(a)), .52 + big + r * (1 - Math.cos(a)), -.04); });
   } };
 }

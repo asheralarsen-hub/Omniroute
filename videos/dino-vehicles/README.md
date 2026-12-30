@@ -3,56 +3,50 @@
 Vertical 3D films about one grumpy green dinosaur, a real machine, x-rays of how it works, and a duck he can't stand.
 Every film has its own story, and the end of each one leads back into its first line, so they loop.
 
-**Realistic look:** photographed skies and surfaces, scaly skin, feathers, metal, soft shadows, motion blur.
-
 | Episode | Title | Length |
 | --- | --- | --- |
 | `monster-truck` | A Duck Took My Parking Spot. So I Built This. | 38 s |
 | `spy-jet` | I Took the Fastest Jet in the World to Escape a Duck | 37 s |
 | `icebreaker` | I Moved to the North Pole to Get Away From a Duck | 36 s |
 | `space-crash` | An Asteroid Killed My Family. So I Hit One With a Spaceship. | 34 s |
-
-**Low-poly look** (the first five):
-
-| Episode | Title | Length |
-| --- | --- | --- |
 | `b2-bomber` | I Built a B-2 Bomber to Hide From a Duck | 44 s |
 | `submarine` | I Built a Silent Submarine. Then I Got Hiccups. | 36 s |
 | `race-car` | This Car Can Drive on the Ceiling. So I Tried It. | 39 s |
 | `tank` | I Built a 64-Ton Tank to Protect One Cup of Tea | 40 s |
 | `bullet-train` | This Bullet Train Stole a Bird's Face | 39 s |
 
+The look is low-poly 3D: flat facets, bright colours, painted skies.
+
 Everything is code: Three.js for the picture, edge-tts for the voices, numpy for the music and effects.
 
 ```bash
 npm ci                                 # three.js
-python3 assets.py                      # photographed skies and surfaces for the realistic films, one download
 ./build.sh --voice submarine tank      # voices, frames, mix, out/<episode>.mp4 (1080x1920, 30 fps)
 ./build.sh submarine                   # same, reusing the recorded voices
 ```
 
 `--voice` is needed on a fresh clone, because recordings are not in git. A new recording can shift word times a little;
 the shots follow the measured times. Needs Node 22+, Playwright with Chromium, FFmpeg and Python with
-`edge-tts numpy scipy soundfile pillow`. A realistic film takes about 20 minutes to render on 4 cores.
+`edge-tts numpy scipy soundfile pillow`. A film takes a few minutes to render on 4 cores.
 
 | Want to change | Edit |
 | --- | --- |
 | Lines, music, title, description, tags | `episodes/<name>/story.json` |
 | Shots, jokes, camera, sound cues | `episodes/<name>/film.js` |
-| The vehicle | `episodes/<name>/models.js` in the realistic films, `plane.js` for the bomber, otherwise `film.js` |
-| The dinosaur, the duck, their clothes | `engine/realactors.js` (realistic), `engine/actors.js` (low-poly) |
-| Realistic light, lens, skies, materials | `engine/real.js`, `engine/sky.js`, `engine/pbr.js` |
-| Smoke, fire, flying bits, gauges, x-ray in the realistic films | `engine/realkit.js` |
+| The vehicle | `episodes/<name>/models.js`, `plane.js` for the bomber, or `film.js` where neither exists |
+| The dinosaur, the duck, their clothes | `engine/actors.js` |
+| Places, painted skies, smoke, fire, gauges in the four newest films | `engine/world.js`, `engine/earth.js` (globe) |
+| Shapes and flat colours the four newest films build with | `engine/parts.js` |
 | X-ray look, scan line | `engine/xray.js` |
-| Checklist, dials, sound rings, clouds, the dinosaur's skeleton (low-poly) | `engine/kit.js` |
+| Checklist, dials, sound rings, clouds, the dinosaur's skeleton | `engine/kit.js` |
 | Captions, labels, radar scope | `engine/overlay.js` |
-| Low-poly lights and heat vision | `engine/stage.js` |
+| Lights, camera and heat vision | `engine/stage.js` |
 | Voice cast, effects, music, levels | `engine/audio/` |
 
 Check single frames: `node render.mjs tank --out /tmp/check --scale .4 --times 0,8.9,38.5`.
 
-A new film is a new folder in `episodes/` with a `story.json` and a `film.js` that starts from `engine/realkit.js`
-(and says `export const look = 'real'`) or from `engine/kit.js`.
+A new film is a new folder in `episodes/` with a `story.json` and a `film.js` that starts from `engine/world.js`
+(ready-made places and skies) or straight from `engine/kit.js`.
 
 ## What is real and what is a joke
 
@@ -137,5 +131,6 @@ Sources:
 toilet) and [BoltFlight](https://boltflight.com/how-the-b-2-spirit-uses-s-shaped-engine-ducts-to-outsmart-radar-and-heat-seeking-missiles/)
 (curved intakes, exhaust on top). The field width is the standard American football field.
 
-Font: Lilita One (SIL Open Font License, `vendor/lilita-one-LICENSE.txt`). Skies and surfaces: [Poly Haven](https://polyhaven.com) (CC0).
-Earth: NASA Blue Marble, by way of the npm package [three-globe](https://www.npmjs.com/package/three-globe) (MIT).
+Font: Lilita One (SIL Open Font License, `vendor/lilita-one-LICENSE.txt`).
+The coastlines on the globe come from NASA's Blue Marble, by way of the npm package
+[three-globe](https://www.npmjs.com/package/three-globe) (MIT).

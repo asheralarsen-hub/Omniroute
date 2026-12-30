@@ -25,7 +25,7 @@ export async function createFilm({ ep, scale = 1 }) {
 
   const EV = [], MUS = [], SETS = {}, actors = [], hideLater = o => { actors.push(o); o.visible = false; return o; };
   const S = {
-    ...U, THREE, scene, cam, K, END, line, C,
+    ...U, THREE, scene, cam, K, END, line, C, scale,
     w: (id, i = 0) => { const q = line[id]?.words[i]; if (!q) throw new Error(`no word ${id}[${i}]`); return q.s; }, at: id => line[id].start, till: id => line[id].end,
     ev: (t, sfx, gain = 1, o = {}) => EV.push({ t: +Math.max(0, t).toFixed(3), sfx, gain, ...o }), mus: (t, layers, fade = .08) => MUS.push([+t.toFixed(3), layers, fade]),
     set: (name, ...kids) => { const g = U.group(...kids); g.visible = false; scene.add(g); SETS[name] = g; return g; },
@@ -51,12 +51,12 @@ export async function createFilm({ ep, scale = 1 }) {
   function render3D(t) {
     actors.forEach(o => { o.visible = false; }); for (const n in SETS) SETS[n].visible = false; noScan(false);
     const c = { ...BASE, cam: [0, 1, 0, 6, 0, .08, 0] }; let s = SHOTS[0]; for (const q of SHOTS) if (t >= q[0]) s = q;
-    const place = () => { const [x, y, z, h, yaw = 0, pitch = .08, roll = 0] = c.cam, dist = h / 2 / Math.tan(c.fov * Math.PI / 360), n1 = U.noise(t * 1.1, 3) * h * .004, n2 = U.noise(t * 1.3, 8) * h * .004, sh = c.shake * U.noise(t * 31, 1), sv = c.shake * U.noise(t * 29, 5); if (cam.fov !== c.fov) cam.fov = c.fov; cam.near = Math.max(.1, dist * .05); cam.far = dist + 400; cam.updateProjectionMatrix(); cam.position.set(x + dist * Math.sin(yaw) * Math.cos(pitch) + sh + n1, y + dist * Math.sin(pitch) + sv + n2, z + dist * Math.cos(yaw) * Math.cos(pitch)); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(x + sh, y + sv, z); cam.updateMatrixWorld(true); };
+    const place = () => { const [x, y, z, h, yaw = 0, pitch = .08, roll = 0] = c.cam, dist = h / 2 / Math.tan(c.fov * Math.PI / 360), n1 = U.noise(t * 1.1, 3) * h * .004, n2 = U.noise(t * 1.3, 8) * h * .004, sh = c.shake * U.noise(t * 31, 1), sv = c.shake * U.noise(t * 29, 5); if (cam.fov !== c.fov) cam.fov = c.fov; cam.near = Math.max(.1, dist * .05); cam.far = dist + (c.far || 400); cam.updateProjectionMatrix(); cam.position.set(x + dist * Math.sin(yaw) * Math.cos(pitch) + sh + n1, y + dist * Math.sin(pitch) + sv + n2, z + dist * Math.cos(yaw) * Math.cos(pitch)); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(x + sh, y + sv, z); cam.updateMatrixWorld(true); };
     c.place = place; s[1](t, c, s[0]); place();
     [].concat(c.set).forEach(n => { SETS[n].visible = true; });
     hemi.color.set(c.hemi[0]); hemi.groundColor.set(c.hemi[1]); hemi.intensity = c.hemi[2];
     sun.color.set(c.sun[0]); sun.intensity = c.sun[1]; const lk = c.look, f = c.shadow / 9; sun.position.set(lk[0] + c.sun[2] * f, lk[1] + c.sun[3] * f, lk[2] + c.sun[4] * f); sun.target.position.set(...lk);
-    if (shW !== c.shadow) { shW = c.shadow; Object.assign(sun.shadow.camera, { left: -shW, right: shW, top: shW, bottom: -shW, near: .5, far: 60 * f }); sun.shadow.camera.updateProjectionMatrix(); }
+    if (shW !== c.shadow) { shW = c.shadow; Object.assign(sun.shadow.camera, { left: -shW, right: shW, top: shW, bottom: -shW, near: .5, far: 60 * f }); sun.shadow.normalBias = .03 * Math.max(1, shW / 20); sun.shadow.camera.updateProjectionMatrix(); }
     if (c.spot) { const p = c.spot; spot.color.set(p.col); spot.intensity = p.i; spot.position.set(...p.at); spot.target.position.set(...p.to); spot.angle = p.a ?? .6; spot.penumbra = p.pen ?? .6; spot.distance = p.dist ?? 30; } else spot.intensity = 0;
     pts.forEach((p, i) => { const q = c.pt[i]; if (q) { p.color.set(q[0]); p.intensity = q[1]; p.position.set(q[2], q[3], q[4]); p.distance = q[5] ?? 8; } else p.intensity = 0; });
     scene.background = typeof c.bg === 'string' ? C(c.bg) : c.bg; scene.fog = c.fog ? new THREE.Fog(c.fog[0], c.fog[1], c.fog[2]) : null;
@@ -70,9 +70,9 @@ export async function createFilm({ ep, scale = 1 }) {
 
   function renderAt(t) {
     t = clamp(t, 0, END - 1e-4); ctx.globalAlpha = 1; const c = render3D(t); let nxt = END; for (const q of SHOTS) if (q[0] > t) { nxt = q[0]; break; }
-    if (c.heat) { heat(t); ctx.imageSmoothingEnabled = true; ctx.drawImage(ht, 0, 0, W0 * scale, H0 * scale); } else ctx.drawImage(gl.domElement, 0, 0);
+    ctx.filter = c.gray ? 'grayscale(1) contrast(1.3)' : 'none'; if (c.heat) { heat(t); ctx.imageSmoothingEnabled = true; ctx.drawImage(ht, 0, 0, W0 * scale, H0 * scale); } else ctx.drawImage(gl.domElement, 0, 0);
     for (let i = 1; i < c.blur; i++) { render3D(Math.min(nxt - 1e-4, t + i / c.blur * .7 / FPS)); ctx.globalAlpha = 1 / (i + 1); ctx.drawImage(gl.domElement, 0, 0); }
-    ctx.globalAlpha = 1; if (c.bloom) { bx.globalCompositeOperation = 'copy'; bx.filter = 'none'; bx.drawImage(out, 0, 0, 270, 480); bx2.globalCompositeOperation = 'copy'; bx2.filter = `blur(${c.bloomR || 7}px) contrast(1.25) brightness(.9)`; bx2.drawImage(bl, 0, 0); ctx.globalCompositeOperation = c.bloom > .4 ? 'lighter' : 'screen'; ctx.globalAlpha = c.bloom; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bl2, 0, 0, W0 * scale, H0 * scale); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    ctx.globalAlpha = 1; ctx.filter = 'none'; if (c.bloom) { bx.globalCompositeOperation = 'copy'; bx.filter = 'none'; bx.drawImage(out, 0, 0, 270, 480); bx2.globalCompositeOperation = 'copy'; bx2.filter = `blur(${c.bloomR || 7}px) contrast(1.25) brightness(.9)`; bx2.drawImage(bl, 0, 0); ctx.globalCompositeOperation = c.bloom > .4 ? 'lighter' : 'screen'; ctx.globalAlpha = c.bloom; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bl2, 0, 0, W0 * scale, H0 * scale); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
     D2.overlay(t, c, def); return out;
   }
   return { renderAt, out, gl, total: END, frames: Math.round(END * FPS), cues: { events: EV, music: MUS } };
