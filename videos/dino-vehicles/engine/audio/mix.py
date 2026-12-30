@@ -44,15 +44,15 @@ def score(name, L, cues):
     return np.stack([filt(mus[:, c], st["lp"]) for c in (0, 1)], 1)
 def main(ep):
     story = json.load(open(f"{ep}/story.json")); b = f"{ep}/build"; cues = json.load(open(f"{b}/cues.json")); tl = json.load(open(f"{b}/timeline.json")); L = tl["total"]; N = int(round(L*SR)); T = np.arange(N)/SR
-    v, _ = sf.read(f"{b}/voice.wav"); v = np.pad(v[:N], (0, max(0, N-len(v)))); fx = np.zeros((N, 2)); say = np.zeros(N)
+    v, _ = sf.read(f"{b}/voice.wav"); v = np.pad(v[:N], (0, max(0, N-len(v)))); fx = np.zeros((N, 2)); say, near = np.zeros(N), np.zeros(N)
     for l in tl["lines"]:
-        for w in l["words"]: say[int(max(0, w["s"]-.03)*SR):int((w["e"]+.04)*SR)] = 1
+        for w in l["words"]: say[int(max(0, w["s"]-.03)*SR):int((w["e"]+.04)*SR)] = 1; near[int(max(0, w["s"]-.1)*SR):int((w["e"]+.05)*SR)] = 1      # music dips just before each word
     for i, e in enumerate(cues["events"]):
         x = norm(FX[e["sfx"]](e.get("d", 0)), 1)*DEFAULT_GAIN[e["sfx"]]*e["gain"]; p = e.get("pan", .5); k0 = int(e["t"]*SR); x = x[:max(0, N-k0)]
         if len(x): x = x*(1-.68*filt(say[k0:k0+len(x)], 12, "low", 1))      # keep speech clear: effects dip under words
         fx[k0:k0+len(x), 0] += x*np.sqrt(2*(1-p)); fx[k0:k0+len(x), 1] += x*np.sqrt(2*p)
     v = filt(v, 85, "high"); v = v+.25*filt(v, [2500, 6000], "band"); v = np.tanh(1.5*norm(v))/np.tanh(1.5)
-    a = filt(np.abs(v), 6, "low", 1); duck = 1+filt(-.64*np.clip(a/.1, 0, 1), 5, "low", 1); rms = lambda x: np.sqrt(np.mean(x**2))
+    a = filt(np.abs(v), 6, "low", 1); duck = 1+filt(-.66*np.maximum(np.clip(a/.1, 0, 1), near), 7, "low", 1); rms = lambda x: np.sqrt(np.mean(x**2))
     m = score(story["music"], L, cues["music"]); act = np.abs(m).max(1) > 1e-3; m *= story.get("music_gain", 1)*.105/rms(m[act]); mv = m*duck[:, None]; mix = .82*v[:, None]+mv+1.15*fx
     mix *= np.minimum(1, np.minimum(np.arange(N), np.arange(N)[::-1])/(.006*SR))[:, None]; sf.write(f"{b}/premix.wav", mix/max(1, np.max(np.abs(mix))/.98), SR, subtype="FLOAT")
     def meter(f): r = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)[-1])

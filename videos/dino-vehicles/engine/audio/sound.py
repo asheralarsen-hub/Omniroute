@@ -99,6 +99,7 @@ FX.update({
  "cricket": lambda d: cat(*[(o+i*.045, .8*np.sin(2*np.pi*4300*tt(.03))*hump(.03)) for o in (0, .42) for i in range(4)]), "cork": lambda d: cat((0, sweep(.06, 300, 1300, .5)*env(.06, .001, 20)), (.02, .6*filt(noise(.12), [600, 3000], "band")*env(.12, .001, 30))), "maglev": lambda d: fade(sum(np.sin(2*np.pi*f*tt(d or 1.5)*(1+.02*tt(d or 1.5)))/n for n, f in ((1, 220), (2, 331), (2, 441), (4, 662))), .2, .3), "bigquack": lambda d: cat((0, 1.2*quack(.75, 150)), (0, .9*thud(60, .6, .5)), (.02, .6*quack(.7, 226))),
 })
 DEFAULT_GAIN.update(hic=.62, ribbit=.3, gulp=.4, bubbles=.2, clang=.34, prop=.36, rev=.26, revup=.3, **{"pass": .4}, horn=.24, neigh=.26, gallop=.3, wrench=.3, sizzle=.2, tracks=.3, cannon=.9, kettle=.16, sip=.34, flyby=.2, train=.34, toot=.3, moo=.34, cricket=.12, cork=.5, maglev=.2, bigquack=.75)
+DEFAULT_GAIN.update(icecrack=.5, shiphorn=.34)
 
 # ---------------- instruments: f(midi, seconds) ----------------
 def adsr(d, a, r, k=0): t = tt(d+r); return np.minimum(1, t/a)*np.minimum(1, np.maximum(0, (d+r-t)/r))*np.exp(-t*k)
