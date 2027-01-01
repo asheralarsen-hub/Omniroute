@@ -1,0 +1,75 @@
+{
+ "title": "At Noon, One of Us Leaves This Town",
+ "music": "western",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "At high noon, one of us leaves this town. Forever.",
+   "gap": 0.5,
+   "rate": "+2%"
+  },
+  {
+   "id": "duck",
+   "who": "G",
+   "text": "Nobody has ever beaten the duck.",
+   "gap": 0.45
+  },
+  {
+   "id": "ready",
+   "who": "D",
+   "text": "You ready, partner?",
+   "gap": 0.7,
+   "rate": "-10%"
+  },
+  {
+   "id": "shake",
+   "who": "G",
+   "text": "My hands were shaking. I had practiced for this all year.",
+   "gap": 0.6
+  },
+  {
+   "id": "three",
+   "who": "G",
+   "text": "Three. Two. One.",
+   "gap": 1.1,
+   "rate": "-24%"
+  },
+  {
+   "id": "rps",
+   "who": "G",
+   "text": "Rock. Paper. Scissors.",
+   "gap": 0.8,
+   "rate": "+4%"
+  },
+  {
+   "id": "rock",
+   "who": "G",
+   "text": "Here's my problem. I don't have fingers. I can only do rock.",
+   "gap": 0.4
+  },
+  {
+   "id": "paper",
+   "who": "G",
+   "text": "And he can only do paper.",
+   "gap": 1.0
+  },
+  {
+   "id": "again",
+   "who": "D",
+   "text": "Best of three?",
+   "gap": 0.9,
+   "rate": "-6%"
+  },
+  {
+   "id": "trash",
+   "who": "G",
+   "text": "And that's why I always take out the trash.",
+   "gap": 1.3
+  }
+ ],
+ "post": {
+  "description": "Two legends. One dusty street. And a very unfair problem with fingers.\n\nRock, paper or scissors? Pick one 👇",
+  "tags": "western, showdown, rock paper scissors, funny animation, 3d animation, plot twist, low poly, gator, duck"
+ }
+}

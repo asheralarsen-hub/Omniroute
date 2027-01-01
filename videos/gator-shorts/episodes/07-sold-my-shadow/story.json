@@ -1,0 +1,71 @@
+{
+ "title": "I Sold My Shadow for $5",
+ "music": "noir",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "I sold my shadow for five dollars. Worst deal of my life.",
+   "gap": 0.4
+  },
+  {
+   "id": "one",
+   "who": "G",
+   "text": "Day one, he bought a tie. Day two, he got a job. My job.",
+   "gap": 0.3
+  },
+  {
+   "id": "mom",
+   "who": "G",
+   "text": "By Friday he had a car, a condo, and my mom liked him better.",
+   "gap": 0.45
+  },
+  {
+   "id": "float",
+   "who": "G",
+   "text": "And me? It turns out your shadow is what holds you down.",
+   "gap": 0.8
+  },
+  {
+   "id": "roof",
+   "who": "G",
+   "text": "By Sunday, I was above the rooftops.",
+   "gap": 0.3
+  },
+  {
+   "id": "yell",
+   "who": "G",
+   "text": "I'll buy you back!",
+   "gap": 0.35,
+   "rate": "+16%"
+  },
+  {
+   "id": "five",
+   "who": "SHADOW",
+   "text": "Five dollars.",
+   "gap": 0.5
+  },
+  {
+   "id": "four",
+   "who": "G",
+   "text": "I have four.",
+   "gap": 1.0
+  },
+  {
+   "id": "fine",
+   "who": "SHADOW",
+   "text": "Fine.",
+   "gap": 1.2
+  },
+  {
+   "id": "tie",
+   "who": "G",
+   "text": "He let me keep the car. He kept the tie.",
+   "gap": 1.2
+  }
+ ],
+ "post": {
+  "description": "It was the easiest five dollars he ever made. Then his shadow got a tie, a job and his mom.\n\nHow much would you sell yours for? 👤",
+  "tags": "sold my shadow, surreal story, funny animation, 3d animation, plot twist, low poly, gator"
+ }
+}

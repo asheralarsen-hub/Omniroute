@@ -1,0 +1,82 @@
+{
+ "title": "The Island Blinked",
+ "music": "island",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "Day three on this island. Today, it blinked.",
+   "gap": 0.7
+  },
+  {
+   "id": "knock",
+   "who": "G",
+   "text": "I figured it was the heat. So I knocked on the ground.",
+   "gap": 0.75
+  },
+  {
+   "id": "back",
+   "who": "G",
+   "text": "It knocked back.",
+   "gap": 0.9
+  },
+  {
+   "id": "linda",
+   "who": "G",
+   "text": "Turns out, my island is four hundred years old, and her name is Linda.",
+   "gap": 0.3
+  },
+  {
+   "id": "lonely",
+   "who": "G",
+   "text": "Nobody had talked to her in ninety years.",
+   "gap": 0.25
+  },
+  {
+   "id": "days",
+   "who": "G",
+   "text": "So we talked. We watched the whales. I taught her tic tac toe.",
+   "gap": 0.2
+  },
+  {
+   "id": "cheat",
+   "who": "G",
+   "text": "She cheats.",
+   "gap": 0.6
+  },
+  {
+   "id": "home",
+   "who": "OLD",
+   "text": "Would you like to go home?",
+   "gap": 0.3
+  },
+  {
+   "id": "yes",
+   "who": "G",
+   "text": "I said yes. So she turned around.",
+   "gap": 1.0
+  },
+  {
+   "id": "house",
+   "who": "G",
+   "text": "My house was right there. The whole time.",
+   "gap": 0.45
+  },
+  {
+   "id": "ask",
+   "who": "OLD",
+   "text": "You never asked.",
+   "gap": 1.0
+  },
+  {
+   "id": "sun",
+   "who": "G",
+   "text": "Anyway, I visit every Sunday.",
+   "gap": 1.1
+  }
+ ],
+ "post": {
+  "description": "He was stranded for days. Then the island opened its eyes.\n\nHer name is Linda, she is 400 years old, and she cheats at tic tac toe. 🐢",
+  "tags": "turtle island, stranded on an island, wholesome animation, 3d animation, funny story, low poly, gator"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "title": "Something Under My Bed Knocked. I Knocked Back.",
+ "music": "spooky",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "Something under my bed keeps knocking. Tonight, I knocked back.",
+   "gap": 1.5,
+   "rate": "+4%"
+  },
+  {
+   "id": "hello",
+   "who": "KID",
+   "text": "Hello? Is somebody up there?",
+   "gap": 0.8,
+   "rate": "-6%"
+  },
+  {
+   "id": "look",
+   "who": "G",
+   "text": "So I looked.",
+   "gap": 1.5,
+   "rate": "-2%"
+  },
+  {
+   "id": "mon",
+   "who": "KID",
+   "text": "There's a monster on top of my bed!",
+   "gap": 0.6,
+   "rate": "+14%"
+  },
+  {
+   "id": "kevin",
+   "who": "G",
+   "text": "That's Kevin. He's been scared of me for six years.",
+   "gap": 0.35
+  },
+  {
+   "id": "deal",
+   "who": "G",
+   "text": "So we made a deal. I stop snoring. He stops knocking.",
+   "gap": 0.35
+  },
+  {
+   "id": "cards",
+   "who": "G",
+   "text": "Now every night at three, we play cards.",
+   "gap": 0.7
+  },
+  {
+   "id": "asked",
+   "who": "G",
+   "text": "Last night I asked him. Why do you always scratch the closet door?",
+   "gap": 0.7,
+   "rate": "+2%"
+  },
+  {
+   "id": "you",
+   "who": "KID",
+   "text": "I thought that was you.",
+   "gap": 2.4,
+   "rate": "-14%"
+  }
+ ],
+ "post": {
+  "description": "He was scared of the thing under the bed. The thing under the bed was scared of him.\n\nSo who is in the closet? 🚪",
+  "tags": "monster under the bed, spooky but cute, plot twist, 3d animation, short horror story, funny, low poly, gator"
+ }
+}

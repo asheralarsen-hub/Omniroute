@@ -1,0 +1,79 @@
+{
+ "title": "I'm One Inch Tall and the Vacuum Just Turned On",
+ "music": "chase",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "I'm one inch tall, and the vacuum just turned on.",
+   "gap": 0.35
+  },
+  {
+   "id": "plan",
+   "who": "G",
+   "text": "That cookie makes me big again. All I have to do is cross the rug.",
+   "gap": 0.3
+  },
+  {
+   "id": "saw",
+   "who": "G",
+   "text": "It saw me.",
+   "gap": 0.7
+  },
+  {
+   "id": "run",
+   "who": "G",
+   "text": "Run, run, run, run!",
+   "gap": 0.35,
+   "rate": "+30%"
+  },
+  {
+   "id": "brick",
+   "who": "G",
+   "text": "Not the toy brick! Ow! Ow! Ow!",
+   "gap": 0.35,
+   "rate": "+22%"
+  },
+  {
+   "id": "sock",
+   "who": "G",
+   "text": "So I hid in a sock. Never hide in a sock.",
+   "gap": 0.7
+  },
+  {
+   "id": "weak",
+   "who": "G",
+   "text": "Then I remembered. Every vacuum has one weakness.",
+   "gap": 0.5
+  },
+  {
+   "id": "lace",
+   "who": "G",
+   "text": "Shoelaces.",
+   "gap": 1.3,
+   "rate": "-6%"
+  },
+  {
+   "id": "ate",
+   "who": "G",
+   "text": "So I ate the whole cookie.",
+   "gap": 0.45
+  },
+  {
+   "id": "bite",
+   "who": "G",
+   "text": "The box said one bite.",
+   "gap": 1.0
+  },
+  {
+   "id": "ask",
+   "who": "G",
+   "text": "Does anybody have a smaller cookie?",
+   "gap": 0.7
+  }
+ ],
+ "post": {
+  "description": "One inch tall. One hungry vacuum. One cookie on the other side of the rug.\n\nEvery vacuum has one weakness. You already know what it is. 🍪",
+  "tags": "shrunk, one inch tall, robot vacuum, chase, funny animation, 3d animation, tiny, low poly, gator"
+ }
+}

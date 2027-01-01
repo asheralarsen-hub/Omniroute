@@ -1,0 +1,67 @@
+{
+ "title": "My Elevator Has 5 Floors. Who Added a 6?",
+ "music": "muzak",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "My elevator has five floors. So why is there a button for six?",
+   "gap": 0.35
+  },
+  {
+   "id": "push",
+   "who": "G",
+   "text": "Obviously, I pushed it.",
+   "gap": 1.0
+  },
+  {
+   "id": "ocean",
+   "who": "G",
+   "text": "First, it opened on the bottom of the ocean.",
+   "gap": 0.35
+  },
+  {
+   "id": "me",
+   "who": "D",
+   "text": "This is me.",
+   "gap": 1.0
+  },
+  {
+   "id": "dino",
+   "who": "G",
+   "text": "Then it opened on a dinosaur.",
+   "gap": 0.7
+  },
+  {
+   "id": "wrong",
+   "who": "G",
+   "text": "Wrong floor. Sorry.",
+   "gap": 0.7
+  },
+  {
+   "id": "self",
+   "who": "G",
+   "text": "Then it opened on me. Getting into this elevator. Reaching for six.",
+   "gap": 0.5,
+   "rate": "+4%"
+  },
+  {
+   "id": "dont",
+   "who": "SHADOW",
+   "text": "Don't.",
+   "gap": 1.2,
+   "pitch": "-6Hz"
+  },
+  {
+   "id": "seven",
+   "who": "G",
+   "text": "Now there's a button for seven.",
+   "gap": 1.3,
+   "rate": "-4%"
+  }
+ ],
+ "post": {
+  "description": "Five floors. Six buttons. And somebody in there already knows how this ends.\n\nWould you push seven? 🛗",
+  "tags": "elevator, mystery, plot twist, liminal, 3d animation, short story, time loop, low poly, gator"
+ }
+}

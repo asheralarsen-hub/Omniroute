@@ -1,0 +1,1 @@
+{ "name": "gator-shorts", "private": true, "type": "module", "description": "Ten 9:16 low-poly story shorts starring the gator", "dependencies": { "three": "^0.188.0" } }
