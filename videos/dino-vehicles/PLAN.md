@@ -36,7 +36,7 @@ with two numbers before we know what he wants. This is a small sample, so RESULT
 | Dec 31 (posted) | I Threw a Duck Into Next Year | Pop-up storybook | Duck drops into a giant sling | Powder barrel blows up in his face |
 | Jan 1 (scheduled) | My Getaway Vehicle Is Slower Than a Snail | Cut-open ground | Giant drill, overtaken by a snail | The drill grates a block of cheese |
 | Jan 2 (scheduled) | A Duck Took My Parking Spot. So I Built This. | Made earlier | | |
-| Jan 3 | I Shrank Myself to Steal One Crumb | Giant kitchen, tiny dinosaur | He falls into a cereal bowl | The crumb gets up: an ant is carrying it |
+| Jan 3 (scheduled) | I Shrank Myself to Steal One Crumb | Giant kitchen, tiny dinosaur | He falls into a cereal bowl | The crumb gets up: an ant is carrying it |
 | Jan 4 (scheduled) | I Took the Fastest Jet in the World to Escape a Duck | Made earlier | | |
 | Jan 5 | I Cooked One Pizza on a Volcano | Clay stop-motion | Pizza flies into the crater | The pizza comes back, on fire |
 | Jan 6 (scheduled) | An Asteroid Killed My Family. So I Hit One With a Spaceship. | Made earlier | | |
@@ -81,7 +81,7 @@ One joke, about 12 to 18 seconds, in the **same world as that day's big one**. I
 | --- | --- | --- | --- |
 | Jan 1 (scheduled) | I Lost a Race to a Snail | Tunnel machine | The snail laps him, then waves |
 | Jan 2 (scheduled) | This Duck Parks Better Than Me | Parking lot | 214 tries, the duck needs one; he ends up on a lamp post |
-| Jan 3 | I Sneezed in the Flour | Giant kitchen | One sneeze and the whole kitchen is white |
+| Jan 3 (scheduled) | I Sneezed in the Flour | Same kitchen at normal size | One sneeze, the whole street is white and school is closed |
 | Jan 4 | I Opened the Window in the Fastest Jet | Spy jet | Only his face stays behind |
 | Jan 5 | I Toasted One Marshmallow. Too Much. | Clay volcano | The marshmallow grows bigger than the volcano |
 | Jan 6 | I Jumped Once on an Asteroid. Bye. | Asteroid | One hop and he never comes down |

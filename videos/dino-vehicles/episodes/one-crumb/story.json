@@ -1,0 +1,96 @@
+{
+ "title": "I Shrank Myself to Steal One Crumb",
+ "music": "heist",
+ "tail": 0.8,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "I shrank myself to steal one crumb!",
+   "gap": 0.75
+  },
+  {
+   "id": "big",
+   "who": "G",
+   "text": "It's bigger than my house!",
+   "gap": 0.55
+  },
+  {
+   "id": "legs",
+   "who": "G",
+   "text": "Why does it have legs?",
+   "gap": 0.35
+  },
+  {
+   "id": "own",
+   "who": "KID",
+   "text": "Get your own crumb.",
+   "gap": 0.4
+  },
+  {
+   "id": "fifty",
+   "who": "G",
+   "text": "Ants can carry up to fifty times their own weight!",
+   "gap": 0.45
+  },
+  {
+   "id": "drop",
+   "who": "G",
+   "text": "Drop it!",
+   "gap": 0.5
+  },
+  {
+   "id": "girls",
+   "who": "KID",
+   "text": "Girls?",
+   "gap": 1.55
+  },
+  {
+   "id": "keep",
+   "who": "G",
+   "text": "Keep the crumb! Keep the crumb!",
+   "gap": 0.4
+  },
+  {
+   "id": "who",
+   "who": "D",
+   "text": "Who is eating my cookie?",
+   "gap": 1.15
+  },
+  {
+   "id": "make",
+   "who": "G",
+   "text": "Big! Make me big!",
+   "gap": 0.95
+  },
+  {
+   "id": "got",
+   "who": "G",
+   "text": "Ha! I got it!",
+   "gap": 0.5
+  },
+  {
+   "id": "where",
+   "who": "G",
+   "text": "Where did it go?",
+   "gap": 0.35
+  },
+  {
+   "id": "ask",
+   "who": "D",
+   "text": "You could just ask.",
+   "gap": 0.35
+  },
+  {
+   "id": "never",
+   "who": "G",
+   "text": "Never!",
+   "gap": 0.1
+  }
+ ],
+ "post": {
+  "title": "I Shrank Myself to Steal One Crumb",
+  "description": "He could have just asked. 🍪\n\nAnts really can carry 10 to 50 times their own weight. He is not that heavy.\n\nWould you have asked for the cookie?\n\n#dinosaur #3danimation #shorts",
+  "tags": "ants, tiny, shrink, cookie, crumb, giant kitchen, dinosaur, t rex, duck, funny animation, 3d animation, low poly, comedy, shorts"
+ }
+}

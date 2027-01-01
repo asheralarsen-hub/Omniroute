@@ -22,11 +22,13 @@ Voices: `G` dinosaur, `D` duck, `OLD KID MOON SHADOW MC` others.
 - Smoke and bits: `smoke.set(p => burst(p, t, [{ t, at, v: [side, up], life, n, size, col, al, g }]))`, `K.fire` the same, `fling` for solid bits.
 - Sound: `ev(time, name, volume, { d })`. Names are the keys in `engine/audio/sound.py`. Music: `mus(time, { drum, bass, keys, lead, extra }, fade)`; `{}` is silence before a joke.
 
-**Looks that are ready to reuse:** pop-up book with white paper edges (`sticker`, `cut`, `page`, `book()` in `episodes/trebuchet`), x-ray (`K.xray`, `K.X`), cut-open ground (`tunnel-machine`), globe (`K.earth`).
+**Looks that are ready to reuse:** giant breakfast table and the same table at normal size (`world`, `mini` in `episodes/one-crumb/models.js`, plus the ant, one or hundreds: `antGeos`),
+kitchen, house and garden, and anything covered in snow or flour (`whiten` in `episodes/flour/models.js`), pop-up book with white paper edges (`sticker`, `cut`, `page`, `book()` in `episodes/trebuchet`), x-ray (`K.xray`, `K.X`), cut-open ground (`tunnel-machine`), globe (`K.earth`).
 
 **Quick ones:** import the world from the day's big film (`import models from '../monster-truck/models.js'`). `episodes/snail-race` and `episodes/parking` are
 the pattern. In `story.json`, `gap` is the silence **after** a line. To recolour a baked model, clone the material (see `paint` in `episodes/parking`).
 To carry him inside a vehicle, put `G.root` in a group with the vehicle and move the group.
 
-**Traps:** a prop between the camera and the duck hides it, so check the first frame. Anything that flies leaves the picture faster than you think.
+**Traps:** `proj` only works inside `c.draw`, when the camera is already set. At a view height of 13 the picture is 7.3 wide: keep him within 3 of the centre. End on a
+sound, or the check finds silence. a prop between the camera and the duck hides it, so check the first frame. Anything that flies leaves the picture faster than you think.
 Names on top must not cover his face or the captions.

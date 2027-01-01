@@ -1,0 +1,69 @@
+{
+ "title": "I Sneezed in the Flour",
+ "music": "heist",
+ "tail": 0.28,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "Do not sneeze. Do not sneeze.",
+   "gap": 0.3
+  },
+  {
+   "id": "pep",
+   "who": "D",
+   "text": "Pepper?",
+   "gap": 0.45
+  },
+  {
+   "id": "ah",
+   "who": "G",
+   "text": "Ahh. Ahhh.",
+   "say": "Aah! Aaaah!",
+   "gap": 0.55,
+   "rate": "-45%",
+   "pitch": "+10Hz"
+  },
+  {
+   "id": "choo",
+   "who": "G",
+   "text": "CHOO!",
+   "say": "Achoo!",
+   "gap": 1.9,
+   "rate": "-10%",
+   "pitch": "+12Hz"
+  },
+  {
+   "id": "bless",
+   "who": "D",
+   "text": "Bless you.",
+   "gap": 0.35
+  },
+  {
+   "id": "snow",
+   "who": "KID",
+   "text": "Snow day!",
+   "gap": 0.65
+  },
+  {
+   "id": "fix",
+   "who": "G",
+   "text": "I can fix this.",
+   "gap": 2.0
+  },
+  {
+   "id": "done",
+   "who": "G",
+   "text": "Ahhh.",
+   "say": "Aaaah!",
+   "gap": 0.1,
+   "rate": "-45%",
+   "pitch": "+10Hz"
+  }
+ ],
+ "post": {
+  "title": "I Sneezed in the Flour",
+  "description": "School is closed because of him. 🤧\n\nWho put pepper there? We all know who put pepper there.\n\nSay bless you in the comments.\n\n#dinosaur #3danimation #shorts",
+  "tags": "sneeze, flour, baking, kitchen, snow day, dinosaur, t rex, duck, funny animation, 3d animation, low poly, comedy, shorts"
+ }
+}

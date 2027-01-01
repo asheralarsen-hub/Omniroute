@@ -5,6 +5,8 @@ Every film has its own story, and the end of each one leads back into its first 
 
 | Episode | Title | Length |
 | --- | --- | --- |
+| `one-crumb` | I Shrank Myself to Steal One Crumb | 24 s |
+| `flour` (quick) | I Sneezed in the Flour | 13 s |
 | `trebuchet` | I Threw a Duck Into Next Year | 31 s |
 | `parking` (quick) | This Duck Parks Better Than Me | 12 s |
 | `snail-race` (quick) | I Lost a Race to a Snail | 12 s |
@@ -81,6 +83,10 @@ ones were reported to throw stones of about 300 lb (Edward I's at Stirling in 13
 Hawaii, the Line Islands of Kiribati have the same clock time one day later. Throwing a duck across the Pacific is a joke.
 Sources: [NOVA on the sling](https://www.pbs.org/wgbh/nova/lostempires/trebuchet/sling.html), [USC Illumin](https://illumin.usc.edu/the-trebuchet/),
 [Warwolf](https://en.wikipedia.org/wiki/Warwolf), [Time in Kiribati](https://en.wikipedia.org/wiki/Time_in_Kiribati).
+
+**One crumb.** Real: ants can carry 10 to 50 times their own weight, and worker ants are all sisters. "Up to fifty" is the top of that range and differs by kind of
+ant. The sizes are a cartoon, not to scale. The shrinking button and the duck's temper are jokes. The flour short has no fact in it.
+Source: [Arizona State University, Ask A Biologist](https://askabiologist.asu.edu/content/ant-factoids).
 
 **Snail race.** At the tunnel machine's 50 feet a day, one 400 m lap (1,312 feet) takes 26 days, so the day counter is right. Fifty laps, the trophies and
 the beard are jokes.

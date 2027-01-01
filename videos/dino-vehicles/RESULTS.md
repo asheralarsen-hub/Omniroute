@@ -21,9 +21,10 @@ Zernio's numbers can be hours behind on a new post; `tools/views.sh <videoId>` r
 | Dinosaur egg (22 s) | 12% | 32% | 23% | Second 4 to 6: the egg hatches, so the big question is answered | Open the next question before you answer the first one |
 | Secret base (35 s) | 9% | 17% | 23% | Second 4.6: "Step one. Dig." The story turns into a list of steps | Never count steps; show the next problem instead |
 | Hug championship (70 s) | 6% | 17% | 37% | About second 5 to 8: the list of who hugs whom starts (times are estimated) | One example, then on with the story |
+| Silent submarine (36 s) | 19% | 18% | 31% | Second 5.8: the duck has already heard him, so the joke is over and "So, x-ray time" starts. Second 1 to 2: a slow look at a submarine while he says how quiet it is | When he gets caught, something has to chase him; the explaining waits |
 | B-2 bomber (45 s) | 20% | 14% | 24% | Second 1 to 2: "Wider than a football field. Two billion dollars." | No numbers before we know what he wants |
 
-Where the "on screen" notes come from: the films' own timelines for the secret base and the bomber, the script for the hug film, and the stills
+Where the "on screen" notes come from: the films' own timelines for the secret base, the submarine and the bomber, the script for the hug film, and the stills
 YouTube keeps from a quarter of the way in for the other two.
 
 ## Lessons for the next ones
@@ -34,4 +35,4 @@ YouTube keeps from a quarter of the way in for the other two.
 3. **No numbers first.** Say what he wants, then the number.
 4. **He is never just standing there** between second 4 and 8.
 
-These come from five shorts, so they are good guesses, not proof. Add to them or strike them out as new graphs come in.
+These come from six shorts, so they are good guesses, not proof. Add to them or strike them out as new graphs come in.
