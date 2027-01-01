@@ -5,8 +5,11 @@ a post. So there are two looks at every short.
 
 ## Two hours after posting
 
+Zernio's numbers can be hours behind on a new post; `tools/views.sh <videoId>` reads the public page. The first line here is the one to compare with.
+
 | Posted (Hawaii) | Short | Kind | Look | First line | Views | Likes | Comments |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dec 31, 7:24 pm | I Threw a Duck Into Next Year | big | Pop-up storybook | I'm throwing this duck into next year. | 236 | 2 | 0 |
 
 ## Where people left (read when the graph is out)
 
