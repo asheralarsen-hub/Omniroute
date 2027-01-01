@@ -1,0 +1,1 @@
+{ "name": "in-this-town-goats", "private": true, "type": "module", "description": "9:16 short: in this town, every goat you eat is a speed level", "dependencies": { "@fontsource/lilita-one": "^5.3.1", "three": "^0.170.0" } }
