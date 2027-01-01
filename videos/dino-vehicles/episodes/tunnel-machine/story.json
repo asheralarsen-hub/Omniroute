@@ -1,0 +1,26 @@
+{
+ "title": "My Getaway Vehicle Is Slower Than a Snail",
+ "music": "chase",
+ "tail": 0.1,
+ "lines": [
+  { "id": "hook", "who": "G", "text": "This is my getaway vehicle. It's slower than a snail.", "gap": 0.2 },
+  { "id": "hi", "who": "D", "text": "Going somewhere?", "gap": 0.15 },
+  { "id": "under", "who": "G", "text": "Underground. No ducks down there.", "gap": 0.25 },
+  { "id": "cut", "who": "G", "text": "The front is a giant cheese grater. It spins, and eats rock.", "gap": 0.25 },
+  { "id": "jack", "who": "G", "text": "X-ray the back. Those jacks push off the last ring of wall.", "gap": 0.15 },
+  { "id": "ring", "who": "G", "text": "Then a robot arm builds a new ring. Push. Build. Push.", "gap": 0.3, "pause": 0.2 },
+  { "id": "feet", "who": "G", "text": "On a good day, I move fifty feet.", "gap": 0.3 },
+  { "id": "here", "who": "D", "text": "Still here!", "gap": 0.25 },
+  { "id": "back", "who": "G", "text": "Fine. I'll back up.", "gap": 0.45 },
+  { "id": "cant", "who": "G", "text": "It can't back up. The machine is fatter than its own tunnel.", "gap": 0.25 },
+  { "id": "dig", "who": "G", "text": "So I dig. For eleven months.", "gap": 0.75, "pause": 0.2 },
+  { "id": "free", "who": "G", "text": "Freedom!", "gap": 0.75 },
+  { "id": "occ", "who": "D", "text": "Occupied!", "gap": 0.45 },
+  { "id": "leave", "who": "G", "text": "I need to leave. Right now.", "gap": 0.2, "pause": 0.2 }
+ ],
+ "post": {
+  "title": "My Getaway Vehicle Is Slower Than a Snail",
+  "description": "A tunnel boring machine digs about 50 feet on a good day. A snail does that in about 20 minutes. 🐌\n\nIt also can't back up, because it's wider than the tunnel it builds behind itself.\n\nWhere should he dig next?\n\n#dinosaur #3danimation #shorts",
+  "tags": "tunnel boring machine, how it works, x-ray, 3d animation, dinosaur, t rex, duck, snail, funny animation, engineering, machines, shorts"
+ }
+}
