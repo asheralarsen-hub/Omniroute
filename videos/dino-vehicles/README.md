@@ -6,6 +6,7 @@ Every film has its own story, and the end of each one leads back into its first 
 | Episode | Title | Length |
 | --- | --- | --- |
 | `trebuchet` | I Threw a Duck Into Next Year | 31 s |
+| `snail-race` (quick) | I Lost a Race to a Snail | 12 s |
 | `tunnel-machine` | My Getaway Vehicle Is Slower Than a Snail | 31 s |
 | `monster-truck` | A Duck Took My Parking Spot. So I Built This. | 38 s |
 | `spy-jet` | I Took the Fastest Jet in the World to Escape a Duck | 37 s |
@@ -79,6 +80,9 @@ ones were reported to throw stones of about 300 lb (Edward I's at Stirling in 13
 Hawaii, the Line Islands of Kiribati have the same clock time one day later. Throwing a duck across the Pacific is a joke.
 Sources: [NOVA on the sling](https://www.pbs.org/wgbh/nova/lostempires/trebuchet/sling.html), [USC Illumin](https://illumin.usc.edu/the-trebuchet/),
 [Warwolf](https://en.wikipedia.org/wiki/Warwolf), [Time in Kiribati](https://en.wikipedia.org/wiki/Time_in_Kiribati).
+
+**Snail race.** At the tunnel machine's 50 feet a day, one 400 m lap (1,312 feet) takes 26 days, so the day counter is right. Fifty laps, the trophies and
+the beard are jokes.
 
 **Monster truck.** Real: 66-inch tyres, nitrogen shocks with 30 inches of travel, 1,500 hp on methanol, 12,000 lb,
 0 to 30 mph in about 1.5 seconds, and a remote switch that lets event staff kill the engine. T. rex really had short arms

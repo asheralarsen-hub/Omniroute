@@ -1,0 +1,60 @@
+{
+ "title": "I Lost a Race to a Snail",
+ "music": "chase",
+ "tail": 0.95,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "I'm racing a snail. In this.",
+   "gap": 0.1
+  },
+  {
+   "id": "last",
+   "who": "D",
+   "text": "And he's last!",
+   "gap": 0.15
+  },
+  {
+   "id": "pow",
+   "who": "G",
+   "text": "Full power!",
+   "gap": 0.25
+  },
+  {
+   "id": "lap",
+   "who": "G",
+   "text": "Did he just lap me?",
+   "gap": 1.75
+  },
+  {
+   "id": "won",
+   "who": "G",
+   "text": "I won!",
+   "gap": 1.45
+  },
+  {
+   "id": "one",
+   "who": "D",
+   "text": "That was lap one.",
+   "gap": 0.25
+  },
+  {
+   "id": "of",
+   "who": "G",
+   "text": "Out of what?",
+   "gap": 0.2
+  },
+  {
+   "id": "fif",
+   "who": "D",
+   "text": "Fifty.",
+   "gap": 0.1
+  }
+ ],
+ "post": {
+  "title": "I Lost a Race to a Snail",
+  "description": "His racing car is a tunnel digging machine. On a good day it moves about 50 feet, so one lap of a running track takes it about 26 days. 🐌\n\nThe snail needs one night.\n\nWho are you cheering for?\n\n#dinosaur #3danimation #shorts",
+  "tags": "snail, race, snail race, tunnel boring machine, dinosaur, t rex, duck, funny animation, 3d animation, low poly, comedy, shorts"
+ }
+}

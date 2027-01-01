@@ -15,16 +15,16 @@ never feels like the same video twice. X-ray is one tool, not the whole show: no
 
 (Share of the people who were there in the first moment. The curve counts replays, which is why it starts above 100% on YouTube.)
 
-In four of the five, the biggest loss is **between second 4 and second 8**, when the joke stops and the explaining starts. The B-2 short is the
-exception: it lost most in the first 4 seconds, with him standing and talking. After second 8 the curves fall much more slowly.
-This is a small sample (five shorts), so read the curves again at the end of every week and change the rules if they say something else.
+In four of the five, the biggest loss is **between second 4 and second 8**. [RESULTS.md](RESULTS.md) has what was on screen at that moment: the
+opening question had just been answered and a list, a lesson or a fact came next. The B-2 short lost most in the first 4 seconds, where it opens
+with two numbers before we know what he wants. This is a small sample, so RESULTS.md is updated after every short.
 
 ## Rules for every short
 
 1. **Second 0:** something is already moving, falling or flying. No standing and talking.
 2. **By second 2:** one short line says what he is about to do, and it sounds impossible or stupid.
 3. **Second 3 to 4:** a new place or a completely new look.
-4. **Second 4 to 8:** something blows up, breaks, or goes wrong for him. No labels, no explaining here.
+4. **Second 4 to 8:** something blows up, breaks, or goes wrong for him, and it opens a **new question** before the first one is answered. No labels, no lists, no "step one", no explaining here.
 5. **After second 8:** now the real fact, shown with a thing you can see, in one line.
 6. **Every 2 seconds** the picture changes. **25 to 32 seconds** in all.
 7. The last line runs straight into the first one.
@@ -79,7 +79,7 @@ One joke, 12 to 18 seconds, in the **same world as that day's big one**. It reus
 
 | Day | Short | World it uses | The joke |
 | --- | --- | --- | --- |
-| Jan 1 | I Lost a Race to a Snail | Tunnel machine | The snail laps him, then waves |
+| Jan 1 (scheduled) | I Lost a Race to a Snail | Tunnel machine | The snail laps him, then waves |
 | Jan 2 | This Duck Parks Better Than Me | Parking lot | He parks for an hour, the duck does it in one second |
 | Jan 3 | I Sneezed in the Flour | Giant kitchen | One sneeze and the whole kitchen is white |
 | Jan 4 | I Opened the Window in the Fastest Jet | Spy jet | Only his face stays behind |
