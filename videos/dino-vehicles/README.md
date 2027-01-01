@@ -52,7 +52,7 @@ A new film is a new folder in `episodes/` with a `story.json` and a `film.js` th
 
 ## The daily short
 
-One new short a day for the channel. The rules:
+Two new shorts a day for the channel: a big one at 9:00 am and a quick 12 to 18 second one at 3:00 pm, Hawaii time (see [PLAN.md](PLAN.md)). The rules for the big one:
 
 - **The dinosaur is always the main character.** He tells the story and is on screen in nearly every shot. Everyone else is a side character.
 - **A new look every time**: pop-up book, clay, toy town, comic, video game and so on. X-ray at most once a week.
@@ -64,7 +64,7 @@ What did best on the channel up to 1 January 2027: a funny story with him, the d
 one has "Hide From a Duck" in its title. Horror and anime did worst (17 to 377).
 
 Before it goes out, check the finished file: 1080x1920, no black, frozen or silent stretch, no crowded words, -14 LUFS, and look at a contact sheet.
-Uploads go through the Zernio connector, never Uplika: public, not made for kids, 9:00 am Hawaii time (19:00 UTC).
+Uploads go through the Zernio connector, never Uplika: public, not made for kids.
 
 [PLAN.md](PLAN.md) has the calendar for January 2027 and the rules for the first 8 seconds. [ENGINE-NOTES.md](ENGINE-NOTES.md) is the film
 engine on one page; read that before writing a new film.

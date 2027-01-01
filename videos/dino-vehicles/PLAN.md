@@ -1,6 +1,6 @@
-# January 2027: one dinosaur short a day
+# January 2027: two dinosaur shorts a day
 
-Every short goes up at 9:00 am Hawaii time. The dinosaur is the star of all of them. Each new one gets a **new look**, so the channel
+Two shorts a day, Hawaii time: the **big one at 9:00 am** (19:00 UTC) and the **quick one at 3:00 pm** (01:00 UTC the next day). The dinosaur is the star of all of them. Each new one gets a **new look**, so the channel
 never feels like the same video twice. X-ray is one tool, not the whole show: no more than one short a week.
 
 ## What the numbers say (YouTube retention, read 1 January 2027)
@@ -29,7 +29,7 @@ This is a small sample (five shorts), so read the curves again at the end of eve
 6. **Every 2 seconds** the picture changes. **25 to 32 seconds** in all.
 7. The last line runs straight into the first one.
 
-## The calendar
+## The big one, 9:00 am
 
 | Day | Short | Look | Second 0 | Second 4 to 8 |
 | --- | --- | --- | --- | --- |
@@ -67,3 +67,49 @@ This is a small sample (five shorts), so read the curves again at the end of eve
 | Jan 31 | I Counted Every Duck. There's One Extra. | Security cameras | The count goes up by one | It's behind him |
 
 Any day can be swapped. A real fact goes into each one after second 8, looked up before the script is written, with its source in the README.
+
+## The quick one, 3:00 pm
+
+One joke, 12 to 18 seconds, in the **same world as that day's big one**. It reuses the places and props, so it costs far less to make. Rules:
+
+- It makes sense on its own, to someone who never saw the big one.
+- It is a different joke, not a cut from the big one. At least one thing in it is new.
+- Something is moving at second 0, the joke lands by second 5, a bigger one lands at the end, and the last frame runs into the first.
+- Six spoken lines at most. A real fact only if the joke needs it.
+
+| Day | Short | World it uses | The joke |
+| --- | --- | --- | --- |
+| Jan 1 | I Lost a Race to a Snail | Tunnel machine | The snail laps him, then waves |
+| Jan 2 | This Duck Parks Better Than Me | Parking lot | He parks for an hour, the duck does it in one second |
+| Jan 3 | I Sneezed in the Flour | Giant kitchen | One sneeze and the whole kitchen is white |
+| Jan 4 | I Opened the Window in the Fastest Jet | Spy jet | Only his face stays behind |
+| Jan 5 | I Toasted One Marshmallow. Too Much. | Clay volcano | The marshmallow grows bigger than the volcano |
+| Jan 6 | I Jumped Once on an Asteroid. Bye. | Asteroid | One hop and he never comes down |
+| Jan 7 | I Found the Secret Level. It's Homework. | Video game | He tries to go back out of the pipe |
+| Jan 8 | It's Snowing Indoors Again | Snow globe | He shovels, someone shakes |
+| Jan 9 | I Went Down the Drain on Purpose | Bathroom | He comes out of the neighbour's sink |
+| Jan 10 | I Built a Cardboard Robot. It Fired Me. | Cardboard | The robot hires the duck |
+| Jan 11 | I Made Toast on My Floor | Lava house | Breakfast is ready, the kitchen is gone |
+| Jan 12 | My Speech Bubble Is Lying About Me | Comic book | The bubble says what he really thinks |
+| Jan 13 | My Shadow Dances Better Than Me | Shadow theatre | The shadow gets the applause |
+| Jan 14 | One Domino. Do Not Touch It. | Chain reaction table | He touches it |
+| Jan 15 | I Have 10 Seconds to Hide | Countdown room | He hides behind the duck |
+| Jan 16 | I Dropped a Ball Through the Earth | Cake planet | It comes back up and hits him |
+| Jan 17 | Ants Stole My Bed. I Was in It. | Ant farm | They file him under "snacks" |
+| Jan 18 | Wrong Floor | Deep-sea lift | Every door is worse than the last |
+| Jan 19 | I Pressed the Red Button | Factory | It makes more red buttons |
+| Jan 20 | It Ate My Dollar. So I Went In. | Vending machine | Now he is for sale |
+| Jan 21 | I Froze Time to Win Hide and Seek | Frozen street | He forgets who he was looking for |
+| Jan 22 | My House Burped | Whale island | The roof lands on the duck's house |
+| Jan 23 | The Museum Put Me in the Wrong Room | Museum | He is in "Kitchen Tools" |
+| Jan 24 | I Got a 2 Out of 10. For Breathing. | Sports arena | The judge is the duck |
+| Jan 25 | I Sneezed. It's a Hurricane Now. | Weather map | The forecast says bless you |
+| Jan 26 | Room 4 Wants a Towel | Ghost hotel | The towel is a ghost |
+| Jan 27 | I'm Stuck to the Fridge | Magnet house | The duck hangs a drawing on him |
+| Jan 28 | I Stepped on a Traffic Jam | Toy city | He gets a tiny parking ticket |
+| Jan 29 | I Drew a Snack. It Ran Away. | Chalk wall | He draws a fork and it chases him |
+| Jan 30 | I Built a Bridge Out of Breadsticks | Kitchen test | The duck eats it while he is on it |
+| Jan 31 | Camera 4 Is Just Him Staring | Security cameras | Then it is all the cameras |
+
+**If credits or time run short, the big one comes first** and the quick one waits. One short a day all month beats two a day that stop halfway.
+This is a test: after the first week, compare the views of the quick ones with the big ones and keep what works.
