@@ -5,6 +5,7 @@ Every film has its own story, and the end of each one leads back into its first 
 
 | Episode | Title | Length |
 | --- | --- | --- |
+| `tunnel-machine` | My Getaway Vehicle Is Slower Than a Snail | 31 s |
 | `monster-truck` | A Duck Took My Parking Spot. So I Built This. | 38 s |
 | `spy-jet` | I Took the Fastest Jet in the World to Escape a Duck | 37 s |
 | `icebreaker` | I Moved to the North Pole to Get Away From a Duck | 36 s |
@@ -48,6 +49,22 @@ Check single frames: `node render.mjs tank --out /tmp/check --scale .4 --times 0
 A new film is a new folder in `episodes/` with a `story.json` and a `film.js` that starts from `engine/world.js`
 (ready-made places and skies) or straight from `engine/kit.js`.
 
+## The daily short
+
+One new short a day for the channel. The rules:
+
+- **The dinosaur is always the main character.** He tells the story and is on screen in nearly every shot. Everyone else is a side character.
+- A new machine and a new story every time. Check the channel and the table above first. He is a dinosaur, never a gator.
+- Low-poly 3D, a hook in the first 3 seconds, about 30 to 40 seconds long, and an ending that leads back into the first line.
+- Real facts only, looked up, with the sources added below.
+
+What did best on the channel up to 1 January 2027: a funny story with him, the duck and a real machine (about 900 to 1,700 views). The top
+one has "Hide From a Duck" in its title. Horror and anime did worst (17 to 377).
+
+Before it goes out, check the finished file: 1080x1920, no black, frozen or silent stretch, no crowded words, -14 LUFS, and look at a contact sheet.
+Uploads go through Uplika. Its shared YouTube allowance ran out in the evening on day one and refills at midnight Los Angeles time, so upload soon after
+that and let YouTube publish later in the day (`privacyStatus: private` with `publishAt`).
+
 ## What is real and what is a joke
 
 The insides are cartoon layouts, not technical drawings. The dials and gauges ("duck hears a fish", "tunnel says quack",
@@ -59,6 +76,21 @@ the tea level) are jokes. The race car's speedometer readings are made up apart 
 Sources: Monster Jam fact sheets on [power](https://www.monsterjam.com/wp-content/uploads/2023/12/Monster-Jam-Pounds-and-Power-Facts-ENGLISH.pdf)
 and [the truck](https://www.monsterjam.com/wp-content/uploads/2023/12/Monster-Jam-Truck-Body-Facts-ENGLISH.pdf),
 [Monster truck](https://en.wikipedia.org/wiki/Monster_truck), [Tyrannosaurus](https://en.wikipedia.org/wiki/Tyrannosaurus).
+
+**Tunnel boring machine.** Real: the spinning cutterhead with steel discs, jacks that push off the last concrete ring, and an arm
+that builds the next ring in pieces. The wall is built inside the machine's own shield, so the finished tunnel is narrower than
+the machine and it normally can't back out. A garden snail does about 0.03 mph. 50 feet in 24 hours is about 0.0004 mph, and a
+snail would need about 20 minutes for it. "Fifty feet on a good day" is a round figure: Seattle's Bertha averaged about 35 feet,
+and planners of some UK drives count on 60 to 75. The Boring Company says a snail is 14 times faster than a soft-soil machine, and that its own newer
+machine is still 4 to 5 times slower than one. Jokes: nobody drives one alone from an armchair, a real one has far more than five jacks on a side, and
+eleven months is his own number.
+Facts come from search summaries of these pages, not from reading each page in full.
+Sources: [Boring Company snail](https://www.inverse.com/article/44997-boring-company-gary-the-snail),
+[Prufrock](https://boringcompany.com/prufrock), [snail speed](https://hypertextbook.com/facts/1999/AngieYee.shtml),
+[Bertha](https://en.wikipedia.org/wiki/Bertha_(tunnel_boring_machine)),
+[Bertha's progress](https://tunneltalk.com/Seattle-SR99-11Oct2016-TBM-Bertha-reaches-half-way-point.php),
+[jacks and rings](https://patents.google.com/patent/US3967463A/en),
+[why it can't back out](https://www.autonocion.com/us/51-foot-boring-machine-sydney-harbour-cutterheads-sealed-into-rock/).
 
 **Spy jet (SR-71 Blackbird).** Real: still the fastest jet a crew has flown, 85% titanium, loose skin panels that leak fuel on
 the ground and close up as the jet heats and grows by inches, Mach 3 (over half a mile a second), a windshield around 600 °F
