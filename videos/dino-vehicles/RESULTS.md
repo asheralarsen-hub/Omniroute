@@ -7,9 +7,12 @@ a post. So there are two looks at every short.
 
 Zernio's numbers can be hours behind on a new post; `tools/views.sh <videoId>` reads the public page. The first line here is the one to compare with.
 
+Two hours says little about the end result: the New Year short had 236 views after 2 hours and 961 after about 16.
+
 | Posted (Hawaii) | Short | Kind | Look | First line | Views | Likes | Comments |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Dec 31, 7:24 pm | I Threw a Duck Into Next Year | big | Pop-up storybook | I'm throwing this duck into next year. | 236 | 2 | 0 |
+| Jan 1, 9:00 am | My Getaway Vehicle Is Slower Than a Snail | big | Cut-open ground | This is my getaway vehicle. It's slower than a snail. | 180 | 1 | 0 |
 
 ## Where people left (read when the graph is out)
 
