@@ -1,0 +1,33 @@
+{
+ "title": "In This Town, Goats Make You Fast",
+ "choices": ["EAT THE GOAT", "STAY SLOW"],
+ "tail": 0.55,
+ "lines": [
+  {"id": "rule",    "text": "In this town, you gain a speed level every time you eat a goat.", "gap": 0.16},
+  {"id": "baker",   "text": "The baker is level nine. Your bread comes before you order it.", "gap": 0.16},
+  {"id": "grandma", "text": "Grandma is level forty. The police have been chasing her since Tuesday.", "gap": 0.2},
+  {"id": "zero",    "text": "Me? I'm level zero.", "gap": 0.22},
+  {"id": "snail",   "text": "A snail beats me to work. Every day.", "gap": 0.2},
+  {"id": "need",    "text": "See, you need speed to catch a goat.", "gap": 0.3},
+  {"id": "need2",   "text": "And you need a goat to get speed.", "gap": 0.25},
+  {"id": "costume", "text": "So I dressed up as a goat. Now I'm engaged.", "gap": 0.3},
+  {"id": "trap",    "text": "I built a trap. It worked. On me.", "gap": 0.3},
+  {"id": "yawn",    "text": "Then one night, I yawned. And a goat fell off a roof.", "gap": 1.35},
+  {"id": "one",     "text": "Level one. I passed the snail.", "gap": 0.12},
+  {"id": "ten",     "text": "Level ten. I passed a car.", "gap": 0.12},
+  {"id": "fifty",   "text": "Level fifty. I passed my own shadow.", "gap": 0.12},
+  {"id": "world",   "text": "Level ninety nine. I ran around the world and crashed into my own back.", "gap": 0.7},
+  {"id": "baa",     "text": "Then my belly said,", "gap": 0.95},
+  {"id": "truth",   "text": "And I finally understood. I was never fast. The goats were.", "gap": 0.15},
+  {"id": "stop",    "text": "And goats don't know how to stop.", "gap": 0.75},
+  {"id": "burp",    "text": "So I burped.", "gap": 1.5},
+  {"id": "back",    "text": "Now I'm back to level zero. And the snail?", "gap": 0.35},
+  {"id": "ate",     "text": "The snail ate a goat.", "gap": 1.0},
+  {"id": "ask",     "text": "So would you, A, eat the goat? Or B, stay slow?", "gap": 0.2}
+ ],
+ "post": {
+  "title": "In This Town, Goats Make You Fast 🐐⚡",
+  "description": "Every goat you eat = +1 speed level. Grandma is level 40. I'm level 0.\n\nA: eat the goat. B: stay slow. Which one are you?",
+  "tags": "in this town, dinosaur, goat, speed level, level up, low poly, 3d animation, funny animation, would you rather, shorts"
+ }
+}
