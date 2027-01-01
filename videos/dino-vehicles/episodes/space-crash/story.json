@@ -1,0 +1,102 @@
+{
+ "title": "An Asteroid Killed My Family. So I Hit One With a Spaceship.",
+ "music": "synth",
+ "tail": 0.1,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "An asteroid killed my whole family. So I'm going to hit one with a spaceship.",
+   "gap": 0.2
+  },
+  {
+   "id": "hi",
+   "who": "D",
+   "text": "Hi neighbor!",
+   "gap": 0.15
+  },
+  {
+   "id": "him",
+   "who": "G",
+   "text": "Oh good. He's on it.",
+   "gap": 0.2
+  },
+  {
+   "id": "real",
+   "who": "G",
+   "text": "This is real. NASA crashed a ship into an asteroid. On purpose.",
+   "gap": 0.2
+  },
+  {
+   "id": "xray",
+   "who": "G",
+   "text": "X-ray. No bomb. Just a camera, and it steers itself.",
+   "gap": 0.2
+  },
+  {
+   "id": "size",
+   "who": "G",
+   "text": "That rock is five hundred feet wide. The ship? Thirteen hundred pounds.",
+   "gap": 0.2
+  },
+  {
+   "id": "fast",
+   "who": "G",
+   "text": "So you hit it at fourteen thousand miles an hour.",
+   "gap": 0.25
+  },
+  {
+   "id": "would",
+   "who": "D",
+   "text": "You wouldn't.",
+   "gap": 0.15
+  },
+  {
+   "id": "do",
+   "who": "G",
+   "text": "Watch me.",
+   "gap": 1.7
+  },
+  {
+   "id": "yes",
+   "who": "G",
+   "text": "Yes! Millions of pounds of rock, gone! And its orbit got thirty three minutes shorter.",
+   "gap": 0.45
+  },
+  {
+   "id": "short",
+   "who": "G",
+   "text": "Wait. Shorter?",
+   "gap": 0.2
+  },
+  {
+   "id": "soon",
+   "who": "D",
+   "text": "Now I come back sooner!",
+   "gap": 0.5
+  },
+  {
+   "id": "hey",
+   "who": "D",
+   "text": "Hi!",
+   "gap": 0.75
+  },
+  {
+   "id": "again",
+   "who": "D",
+   "text": "Hi again!",
+   "gap": 0.35
+  },
+  {
+   "id": "big",
+   "who": "G",
+   "text": "I need a bigger ship.",
+   "gap": 0.35
+  }
+ ],
+ "post": {
+  "title": "An Asteroid Killed My Family. So I Hit One With a Spaceship.",
+  "description": "NASA really did this. In 2022 the DART spacecraft hit an asteroid at 14,000 miles an hour to see if it would move. It did.\n\nThe duck was not part of the mission. 🦆\n\nWould you have pressed the button?",
+  "tags": "nasa dart, asteroid, spacecraft, x-ray, 3d animation, space, how it works, funny animation, dinosaur, t rex, duck, shorts"
+ }
+}
