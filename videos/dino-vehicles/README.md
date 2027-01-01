@@ -58,7 +58,7 @@ One new short a day for the channel. The rules:
 - Low-poly 3D, a hook in the first 3 seconds, about 30 to 40 seconds long, and an ending that leads back into the first line.
 - Real facts only, looked up, with the sources added below.
 
-What did best on the channel up to 1 January 2027: a funny story with him, the duck and a real machine (about 900 to 1,700 views). The top
+What did best on the channel up to 1 January 2027: a funny story with him, the duck and a real machine (mostly 900 to 1,700 views). The top
 one has "Hide From a Duck" in its title. Horror and anime did worst (17 to 377).
 
 Before it goes out, check the finished file: 1080x1920, no black, frozen or silent stretch, no crowded words, -14 LUFS, and look at a contact sheet.
