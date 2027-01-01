@@ -1,0 +1,96 @@
+{
+ "title": "I Moved to the North Pole to Get Away From a Duck",
+ "music": "heist",
+ "tail": 0.1,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "There are no ducks at the North Pole. So I'm moving there.",
+   "gap": 0.12
+  },
+  {
+   "id": "come",
+   "who": "D",
+   "text": "Can I come?",
+   "gap": 0.1
+  },
+  {
+   "id": "no",
+   "who": "G",
+   "text": "No!",
+   "gap": 0.25
+  },
+  {
+   "id": "ice",
+   "who": "G",
+   "text": "Problem. The ocean is frozen. Nine feet thick.",
+   "gap": 0.2
+  },
+  {
+   "id": "climb",
+   "who": "G",
+   "text": "But this ship doesn't cut the ice. It climbs on top, and crushes it.",
+   "gap": 0.3
+  },
+  {
+   "id": "spoon",
+   "who": "G",
+   "text": "X-ray the front. It's round, like a spoon. So the ship slides right up. Then gravity does the rest.",
+   "gap": 0.2
+  },
+  {
+   "id": "nuke",
+   "who": "G",
+   "text": "Inside, two nuclear reactors. One load of fuel lasts seven years.",
+   "gap": 0.2
+  },
+  {
+   "id": "stuck",
+   "who": "G",
+   "text": "Stuck? Pump water from side to side, and the ship wiggles free.",
+   "gap": 0.25
+  },
+  {
+   "id": "pole",
+   "who": "G",
+   "text": "The North Pole. No noise. No neighbors. No ducks.",
+   "gap": 0.3
+  },
+  {
+   "id": "peng",
+   "who": "G",
+   "text": "Aww. A penguin.",
+   "gap": 0.7
+  },
+  {
+   "id": "wait",
+   "who": "G",
+   "text": "Wait. Penguins live at the other end of the planet.",
+   "gap": 0.35
+  },
+  {
+   "id": "uh",
+   "who": "D",
+   "text": "Uh oh.",
+   "gap": 0.25
+  },
+  {
+   "id": "full",
+   "who": "G",
+   "text": "Full speed ahead!",
+   "gap": 0.6
+  },
+  {
+   "id": "party",
+   "who": "D",
+   "text": "It's a costume party!",
+   "gap": 0.3
+  }
+ ],
+ "post": {
+  "title": "I Moved to the North Pole to Get Away From a Duck",
+  "description": "A nuclear icebreaker doesn't cut the ice. It climbs on top and crushes it.\n\nNo ducks live at the North Pole. No penguins either. 🐧\n\nWhen did you notice?",
+  "tags": "icebreaker, nuclear ship, north pole, x-ray, 3d animation, ships, how it works, funny animation, dinosaur, t rex, duck, shorts"
+ }
+}

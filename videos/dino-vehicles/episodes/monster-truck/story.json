@@ -1,0 +1,96 @@
+{
+ "title": "A Duck Took My Parking Spot. So I Built This.",
+ "music": "phonk",
+ "tail": 0.1,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "A duck parked in my spot. So I'm going to park on top of him.",
+   "gap": 0.15
+  },
+  {
+   "id": "first",
+   "who": "D",
+   "text": "First come, first served!",
+   "gap": 0.2
+  },
+  {
+   "id": "tire",
+   "who": "G",
+   "text": "Step one. Tires. Sixty six inches tall. That's taller than a duck.",
+   "gap": 0.2
+  },
+  {
+   "id": "shock",
+   "who": "G",
+   "text": "X-ray the legs. The shocks are full of nitrogen. They squish thirty inches, so I land soft. He won't.",
+   "gap": 0.2
+  },
+  {
+   "id": "eng",
+   "who": "G",
+   "text": "Fifteen hundred horsepower. It drinks race fuel.",
+   "gap": 0.2
+  },
+  {
+   "id": "arms",
+   "who": "G",
+   "text": "One problem. T. rex arms.",
+   "gap": 0.55
+  },
+  {
+   "id": "laugh",
+   "who": "D",
+   "text": "He can't reach the wheel!",
+   "gap": 0.2
+  },
+  {
+   "id": "bite",
+   "who": "G",
+   "text": "That's it. Now you're getting squished twice.",
+   "gap": 0.2
+  },
+  {
+   "id": "weigh",
+   "who": "G",
+   "text": "Twelve thousand pounds. Zero to thirty in one and a half seconds. Bye, duck!",
+   "gap": 1.35
+  },
+  {
+   "id": "why",
+   "who": "G",
+   "text": "Why did it turn off?",
+   "gap": 0.25
+  },
+  {
+   "id": "kill",
+   "who": "D",
+   "text": "Monster trucks have a remote kill switch.",
+   "gap": 0.15
+  },
+  {
+   "id": "guess",
+   "who": "D",
+   "text": "Guess who's holding it?",
+   "gap": 0.3
+  },
+  {
+   "id": "spots",
+   "who": "D",
+   "text": "Also, you're parked in two spots.",
+   "gap": 0.25
+  },
+  {
+   "id": "duck",
+   "who": "G",
+   "text": "Duck!",
+   "gap": 0.45
+  }
+ ],
+ "post": {
+  "title": "A Duck Took My Parking Spot. So I Built This.",
+  "description": "12,000 pounds. 1,500 horsepower. Tires taller than most ten-year-olds. All for one parking spot.\n\nThe kill switch at the end is real: monster truck events can shut a truck off by remote. 🦆\n\nWho gets the spot?",
+  "tags": "monster truck, how to build, x-ray, 3d animation, engine, how it works, funny animation, dinosaur, t rex, duck, shorts"
+ }
+}

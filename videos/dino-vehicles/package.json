@@ -1,0 +1,1 @@
+{ "name": "dino-vehicles", "private": true, "type": "module", "description": "9:16 shorts: a low-poly dino builds vehicles, and a duck gets in the way", "dependencies": { "three": "^0.188.0" } }
