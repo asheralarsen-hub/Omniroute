@@ -70,7 +70,7 @@ Any day can be swapped. A real fact goes into each one after second 8, looked up
 
 ## The quick one, 3:00 pm
 
-One joke, 12 to 18 seconds, in the **same world as that day's big one**. It reuses the places and props, so it costs far less to make. Rules:
+One joke, about 12 to 18 seconds, in the **same world as that day's big one**. It reuses the places and props, so it costs far less to make. Rules:
 
 - It makes sense on its own, to someone who never saw the big one.
 - It is a different joke, not a cut from the big one. At least one thing in it is new.
@@ -80,7 +80,7 @@ One joke, 12 to 18 seconds, in the **same world as that day's big one**. It reus
 | Day | Short | World it uses | The joke |
 | --- | --- | --- | --- |
 | Jan 1 (scheduled) | I Lost a Race to a Snail | Tunnel machine | The snail laps him, then waves |
-| Jan 2 | This Duck Parks Better Than Me | Parking lot | He parks for an hour, the duck does it in one second |
+| Jan 2 (scheduled) | This Duck Parks Better Than Me | Parking lot | 214 tries, the duck needs one; he ends up on a lamp post |
 | Jan 3 | I Sneezed in the Flour | Giant kitchen | One sneeze and the whole kitchen is white |
 | Jan 4 | I Opened the Window in the Fastest Jet | Spy jet | Only his face stays behind |
 | Jan 5 | I Toasted One Marshmallow. Too Much. | Clay volcano | The marshmallow grows bigger than the volcano |

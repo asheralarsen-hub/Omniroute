@@ -6,6 +6,7 @@ Every film has its own story, and the end of each one leads back into its first 
 | Episode | Title | Length |
 | --- | --- | --- |
 | `trebuchet` | I Threw a Duck Into Next Year | 31 s |
+| `parking` (quick) | This Duck Parks Better Than Me | 12 s |
 | `snail-race` (quick) | I Lost a Race to a Snail | 12 s |
 | `tunnel-machine` | My Getaway Vehicle Is Slower Than a Snail | 31 s |
 | `monster-truck` | A Duck Took My Parking Spot. So I Built This. | 38 s |

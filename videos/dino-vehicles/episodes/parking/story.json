@@ -1,0 +1,48 @@
+{
+ "title": "This Duck Parks Better Than Me",
+ "music": "heist",
+ "tail": 0.72,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "Watch me park.",
+   "gap": 0.55
+  },
+  {
+   "id": "left",
+   "who": "D",
+   "text": "Left. No. Other left.",
+   "gap": 1.25
+  },
+  {
+   "id": "small",
+   "who": "G",
+   "text": "This spot is too small!",
+   "gap": 0.2
+  },
+  {
+   "id": "may",
+   "who": "D",
+   "text": "May I?",
+   "gap": 1.35
+  },
+  {
+   "id": "mine",
+   "who": "G",
+   "text": "That was my spot!",
+   "gap": 1.3
+  },
+  {
+   "id": "see",
+   "who": "G",
+   "text": "See? Parked.",
+   "gap": 0.1
+  }
+ ],
+ "post": {
+  "title": "This Duck Parks Better Than Me",
+  "description": "214 tries. The duck needed one. 🦆\n\nTechnically, he is parked now.\n\nRate his parking from 1 to 10.\n\n#dinosaur #3danimation #shorts",
+  "tags": "parking, parking fail, drift, dinosaur, t rex, duck, funny animation, 3d animation, low poly, comedy, car, shorts"
+ }
+}
