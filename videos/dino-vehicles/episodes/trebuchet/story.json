@@ -1,0 +1,25 @@
+{
+ "title": "I Threw a Duck Into Next Year",
+ "music": "chase",
+ "tail": 0.1,
+ "lines": [
+  { "id": "hook", "who": "G", "text": "I'm throwing this duck into next year.", "gap": 0.15 },
+  { "id": "snack", "who": "D", "text": "Are there snacks?", "gap": 0.2 },
+  { "id": "tre", "who": "G", "text": "This is a trebuchet. No engine. No gunpowder. Just gravity.", "gap": 0.3 },
+  { "id": "box", "who": "G", "text": "Look. That box is full of rocks. It falls, and the arm whips up.", "gap": 0.2, "pause": 0.16 },
+  { "id": "sling", "who": "G", "text": "Then the sling swings over, and throws even faster.", "gap": 0.3 },
+  { "id": "war", "who": "G", "text": "Real ones threw three hundred pound stones. At castles.", "gap": 0.35, "pause": 0.16 },
+  { "id": "line", "who": "G", "text": "And past this line, it's already next year.", "gap": 0.3 },
+  { "id": "fire", "who": "G", "text": "Three. Two. One. Fire!", "gap": 1.4, "pause": 0.34 },
+  { "id": "whee", "who": "D", "text": "Happy new year!", "gap": 0.75 },
+  { "id": "fin", "who": "G", "text": "Finally. A whole year with no ducks.", "gap": 0.55, "pause": 0.25 },
+  { "id": "mid", "who": "G", "text": "Happy new year to me!", "gap": 0.35 },
+  { "id": "took", "who": "D", "text": "What took you so long?", "gap": 0.55 },
+  { "id": "plan", "who": "G", "text": "Okay. New plan.", "gap": 0.15, "pause": 0.22 }
+ ],
+ "post": {
+  "title": "I Threw a Duck Into Next Year",
+  "description": "A trebuchet has no engine and no gunpowder. A box of rocks falls, and that's it. 🪨\n\nThe biggest ones were said to throw 300 pound stones at castles. And on New Year's Eve, if you cross the date line in the Pacific, it's already January 1st on the other side.\n\nWhat should he try next year? Happy New Year! 🎆\n\n#dinosaur #3danimation #shorts",
+  "tags": "trebuchet, catapult, how it works, pop-up book, new year, date line, castle, physics, 3d animation, dinosaur, t rex, duck, funny animation, shorts"
+ }
+}

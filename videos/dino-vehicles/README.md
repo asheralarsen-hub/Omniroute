@@ -5,6 +5,15 @@ Every film has its own story, and the end of each one leads back into its first 
 
 | Episode | Title | Length |
 | --- | --- | --- |
+| `one-crumb` | I Shrank Myself to Steal One Crumb | 24 s |
+| `catapult-mail` (comeback) | I Mailed Myself With a Catapult | 11 s |
+| `missed-stop` (machine) | I Missed My Stop by 300 Miles | 11 s |
+| `snowman` (comeback) | I Built a Snowman. It Blinked. | 12 s |
+| `sub-pizza` (machine) | I Ordered a Pizza to My Submarine | 12 s |
+| `flour` (quick) | I Sneezed in the Flour | 13 s |
+| `trebuchet` | I Threw a Duck Into Next Year | 31 s |
+| `parking` (quick) | This Duck Parks Better Than Me | 12 s |
+| `snail-race` (quick) | I Lost a Race to a Snail | 12 s |
 | `tunnel-machine` | My Getaway Vehicle Is Slower Than a Snail | 31 s |
 | `monster-truck` | A Duck Took My Parking Spot. So I Built This. | 38 s |
 | `spy-jet` | I Took the Fastest Jet in the World to Escape a Duck | 37 s |
@@ -51,24 +60,41 @@ A new film is a new folder in `episodes/` with a `story.json` and a `film.js` th
 
 ## The daily short
 
-One new short a day for the channel. The rules:
+Four new shorts a day for the channel from 2 January 2027: a big one at 9:00 am and three short ones at noon, 3:00 pm and 6:00 pm, Hawaii time (see [PLAN.md](PLAN.md)). Every one is a different story. The rules for the big one:
 
 - **The dinosaur is always the main character.** He tells the story and is on screen in nearly every shot. Everyone else is a side character.
-- A new machine and a new story every time. Check the channel and the table above first. He is a dinosaur, never a gator.
-- Low-poly 3D, a hook in the first 3 seconds, about 30 to 40 seconds long, and an ending that leads back into the first line.
+- **A new look every time**: pop-up book, clay, toy town, comic, video game and so on. X-ray at most once a week.
+- A new machine or place and a new story every time. Check the channel and the table above first. He is a dinosaur, never a gator.
+- Low-poly 3D, a hook in the first 2 seconds, **something going wrong between second 4 and 8** (that is where people leave), 25 to 32 seconds long, and an ending that leads back into the first line.
 - Real facts only, looked up, with the sources added below.
 
 What did best on the channel up to 1 January 2027: a funny story with him, the duck and a real machine (mostly 900 to 1,700 views). The top
 one has "Hide From a Duck" in its title. Horror and anime did worst (17 to 377).
 
 Before it goes out, check the finished file: 1080x1920, no black, frozen or silent stretch, no crowded words, -14 LUFS, and look at a contact sheet.
-Uploads go through Uplika. Its shared YouTube allowance ran out in the evening on day one and refills at midnight Los Angeles time, so upload soon after
-that and let YouTube publish later in the day (`privacyStatus: private` with `publishAt`).
+Uploads go through the Zernio connector, never Uplika: public, not made for kids.
+
+[PLAN.md](PLAN.md) has the calendar for January 2027 and the rules for the first 8 seconds. [ENGINE-NOTES.md](ENGINE-NOTES.md) is the film
+engine on one page; read that before writing a new film.
 
 ## What is real and what is a joke
 
 The insides are cartoon layouts, not technical drawings. The dials and gauges ("duck hears a fish", "tunnel says quack",
 the tea level) are jokes. The race car's speedometer readings are made up apart from the 130 mph mark.
+
+**Trebuchet.** Real: no engine and no gunpowder, only a falling box of weight; the sling makes the throw faster than the arm alone; the biggest
+ones were reported to throw stones of about 300 lb (Edward I's at Stirling in 1304). The date line is real too: when it is New Year's Eve in
+Hawaii, the Line Islands of Kiribati have the same clock time one day later. Throwing a duck across the Pacific is a joke.
+Sources: [NOVA on the sling](https://www.pbs.org/wgbh/nova/lostempires/trebuchet/sling.html), [USC Illumin](https://illumin.usc.edu/the-trebuchet/),
+[Warwolf](https://en.wikipedia.org/wiki/Warwolf), [Time in Kiribati](https://en.wikipedia.org/wiki/Time_in_Kiribati).
+
+**One crumb.** Real: ants can carry 10 to 50 times their own weight, and worker ants are all sisters. "Up to fifty" is the top of that range and differs by kind of
+ant. The sizes are a cartoon, not to scale. The shrinking button and the duck's temper are jokes. The flour short has no fact in it.
+The pizza, snowman, train and catapult shorts have no facts in them either; the miles and the speeds are jokes.
+Source: [Arizona State University, Ask A Biologist](https://askabiologist.asu.edu/content/ant-factoids).
+
+**Snail race.** At the tunnel machine's 50 feet a day, one 400 m lap (1,312 feet) takes 26 days, so the day counter is right. Fifty laps, the trophies and
+the beard are jokes.
 
 **Monster truck.** Real: 66-inch tyres, nitrogen shocks with 30 inches of travel, 1,500 hp on methanol, 12,000 lb,
 0 to 30 mph in about 1.5 seconds, and a remote switch that lets event staff kill the engine. T. rex really had short arms

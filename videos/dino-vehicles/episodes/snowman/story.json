@@ -1,0 +1,18 @@
+{
+ "title": "I Built a Snowman. It Blinked.",
+ "music": "heist",
+ "tail": 0.5,
+ "lines": [
+  { "id": "hook", "who": "G", "text": "Best snowman ever!", "gap": 1.0 },
+  { "id": "blink", "who": "G", "text": "Did it just blink?", "gap": 0.55 },
+  { "id": "bus", "who": "SHADOW", "text": "I'm waiting for the bus.", "gap": 0.5 },
+  { "id": "when", "who": "G", "text": "Since when?", "gap": 0.35 },
+  { "id": "nov", "who": "SHADOW", "text": "November.", "gap": 2.9 },
+  { "id": "best", "who": "D", "text": "Best snowman ever!", "gap": 0.1 }
+ ],
+ "post": {
+  "title": "I Built a Snowman. It Blinked.",
+  "description": "Rule one of snowmen: check if somebody is already using it. ⛄\n\nHow long would you wait for a bus?\n\n#dinosaur #3danimation #shorts",
+  "tags": "snowman, snow, winter, bus stop, dinosaur, t rex, duck, funny animation, 3d animation, low poly, comedy, shorts"
+ }
+}

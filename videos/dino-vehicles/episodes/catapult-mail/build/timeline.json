@@ -1,0 +1,149 @@
+{
+ "total": 10.8667,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "G",
+   "text": "I'm mailing myself to the beach!",
+   "start": 0.1,
+   "end": 1.57,
+   "words": [
+    {
+     "w": "I'm",
+     "s": 0.1,
+     "e": 0.176
+    },
+    {
+     "w": "mailing",
+     "s": 0.186,
+     "e": 0.478
+    },
+    {
+     "w": "myself",
+     "s": 0.488,
+     "e": 0.894
+    },
+    {
+     "w": "to",
+     "s": 0.905,
+     "e": 0.988
+    },
+    {
+     "w": "the",
+     "s": 0.999,
+     "e": 1.103
+    },
+    {
+     "w": "beach",
+     "s": 1.113,
+     "e": 1.509
+    }
+   ]
+  },
+  {
+   "id": "fly",
+   "who": "G",
+   "text": "First class!",
+   "start": 2.72,
+   "end": 3.343,
+   "words": [
+    {
+     "w": "First",
+     "s": 2.72,
+     "e": 2.902
+    },
+    {
+     "w": "class",
+     "s": 2.913,
+     "e": 3.308
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "who": "G",
+   "text": "Perfect landing!",
+   "start": 4.093,
+   "end": 4.941,
+   "words": [
+    {
+     "w": "Perfect",
+     "s": 4.093,
+     "e": 4.405
+    },
+    {
+     "w": "landing",
+     "s": 4.416,
+     "e": 4.895
+    }
+   ]
+  },
+  {
+   "id": "wrong",
+   "who": "D",
+   "text": "Wrong address.",
+   "start": 5.241,
+   "end": 6.143,
+   "words": [
+    {
+     "w": "Wrong",
+     "s": 5.241,
+     "e": 5.513
+    },
+    {
+     "w": "address",
+     "s": 5.525,
+     "e": 6.102
+    }
+   ]
+  },
+  {
+   "id": "now",
+   "who": "G",
+   "text": "So, what now?",
+   "start": 6.543,
+   "end": 7.25,
+   "words": [
+    {
+     "w": "So",
+     "s": 6.543,
+     "e": 6.706
+    },
+    {
+     "w": "what",
+     "s": 6.726,
+     "e": 6.893
+    },
+    {
+     "w": "now",
+     "s": 6.903,
+     "e": 7.206
+    }
+   ]
+  },
+  {
+   "id": "ret",
+   "who": "D",
+   "text": "Return to sender!",
+   "start": 7.85,
+   "end": 9.034,
+   "words": [
+    {
+     "w": "Return",
+     "s": 7.85,
+     "e": 8.29
+    },
+    {
+     "w": "to",
+     "s": 8.302,
+     "e": 8.422
+    },
+    {
+     "w": "sender",
+     "s": 8.434,
+     "e": 9.023
+    }
+   ]
+  }
+ ]
+}
