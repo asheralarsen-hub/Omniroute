@@ -1,0 +1,24 @@
+{
+ "title": "I Cooked One Pizza on a Volcano",
+ "music": "western",
+ "tail": 1.7,
+ "lines": [
+  { "id": "hook", "who": "G", "text": "I'm cooking a pizza on a volcano!", "gap": 0.3 },
+  { "id": "two", "who": "G", "text": "Two minutes.", "gap": 0.2 },
+  { "id": "try", "who": "D", "text": "Try two seconds.", "gap": 1.6 },
+  { "id": "back", "who": "G", "text": "Why is it coming back?!", "gap": 1.15 },
+  { "id": "crisp", "who": "G", "text": "A little crispy.", "gap": 0.45 },
+  { "id": "lava", "who": "D", "text": "Lava is two thousand degrees.", "gap": 0.2 },
+  { "id": "rocks", "who": "G", "text": "Fine! Then just the hot rocks.", "gap": 0.2 },
+  { "id": "guat", "who": "D", "text": "A cook in Guatemala really does that.", "gap": 0.35 },
+  { "id": "perf", "who": "G", "text": "It's perfect!", "gap": 0.95 },
+  { "id": "mine", "who": "SHADOW", "text": "Is that for me?", "gap": 1.15, "rate": "-18%", "pitch": "-42Hz" },
+  { "id": "my", "who": "G", "text": "That was my pizza!", "gap": 0.2 },
+  { "id": "ten", "who": "SHADOW", "text": "Make ten more.", "gap": 0.1, "rate": "-14%", "pitch": "-42Hz" }
+ ],
+ "post": {
+  "title": "I Cooked One Pizza on a Volcano",
+  "description": "Lava is about 2,000°F, which is a bit much for pizza. But a cook in Guatemala really bakes pizza on the hot rocks of a volcano. 🌋🍕\n\nWhat do you put on a volcano pizza?\n\n#dinosaur #stopmotion #shorts",
+  "tags": "volcano, pizza, lava, volcano pizza, stop motion, claymation, dinosaur, t rex, duck, guatemala, funny animation, 3d animation, comedy, shorts"
+ }
+}

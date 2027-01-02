@@ -32,3 +32,10 @@ To carry him inside a vehicle, put `G.root` in a group with the vehicle and move
 **Traps:** `proj` only works inside `c.draw`, when the camera is already set. At a view height of 13 the picture is 7.3 wide: keep him within 3 of the centre. End on a
 sound, or the check finds silence. a prop between the camera and the duck hides it, so check the first frame. Anything that flies leaves the picture faster than you think.
 Names on top must not cover his face or the captions.
+
+## Clay look (engine/claymation.js)
+`import claymation from '../../engine/claymation.js'` → `const C = claymation({ ...S, scene: S0.scene })` and end with `return C.film(K.film(look, base, shots))`.
+Every clay surface gets lumps and fingerprints and trembles a little; poses are held for 1/10 s, captions stay smooth. First used in `volcano-pizza`.
+Reusable from there: a volcano with a face (`V`, `look({ open, x, y, talk, happy, brow })`), pizzas, chef hat, thermometer, kitchen timer.
+Also new: `jet-window` (cockpit with a wind-down window, loose eyes and eyebrows that can leave his head), `tank-jar` (a tank of loose parts: `pose(0 whole … 1 in pieces)`, `wrong()`), `ant-wrestle` (arms between two points with `link()`, a dinosaur-shaped hole).
+Gap in story.json = the pause AFTER that line. `put()` makes an object visible again, so hide it after, not before.

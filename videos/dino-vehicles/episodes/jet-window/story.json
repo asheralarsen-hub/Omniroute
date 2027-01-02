@@ -1,0 +1,48 @@
+{
+ "title": "I Opened the Window in the Fastest Jet",
+ "music": "synth",
+ "tail": 1.5,
+ "lines": [
+  {
+   "id": "open",
+   "who": "G",
+   "text": "I'm opening the window. At Mach three.",
+   "gap": 0.15
+  },
+  {
+   "id": "dont",
+   "who": "D",
+   "text": "Don't.",
+   "gap": 1.95
+  },
+  {
+   "id": "face",
+   "who": "G",
+   "text": "Who turned off the lights?",
+   "gap": 0.25
+  },
+  {
+   "id": "your",
+   "who": "D",
+   "text": "Your face left.",
+   "gap": 0.55
+  },
+  {
+   "id": "see",
+   "who": "G",
+   "text": "Wait, I can see us! Hi!",
+   "gap": 0.4
+  },
+  {
+   "id": "close",
+   "who": "D",
+   "text": "Close the window now.",
+   "gap": 0.2
+  }
+ ],
+ "post": {
+  "title": "I Opened the Window in the Fastest Jet",
+  "description": "The fastest jet of its kind flew faster than three times the speed of sound. Keep the window closed. ✈️\n\nWhat would fly out first?\n\n#dinosaur #jet #shorts",
+  "tags": "jet, fastest jet, sr-71, blackbird, mach 3, window, dinosaur, t rex, duck, funny animation, 3d animation, comedy, low poly, shorts"
+ }
+}

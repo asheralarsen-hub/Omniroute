@@ -1,0 +1,48 @@
+{
+ "title": "I Used a Tank to Open One Jar",
+ "music": "phonk",
+ "tail": 1.9,
+ "lines": [
+  {
+   "id": "cant",
+   "who": "G",
+   "text": "I can't open this jar!",
+   "gap": 0.3
+  },
+  {
+   "id": "got",
+   "who": "G",
+   "text": "So I got a tank.",
+   "gap": 0.75
+  },
+  {
+   "id": "fire",
+   "who": "G",
+   "text": "Fire!",
+   "gap": 1.75
+  },
+  {
+   "id": "turn",
+   "who": "D",
+   "text": "Turn it the other way.",
+   "gap": 1.0
+  },
+  {
+   "id": "what",
+   "who": "G",
+   "text": "It's just glue?",
+   "gap": 0.4
+  },
+  {
+   "id": "good",
+   "who": "D",
+   "text": "Good. You need it.",
+   "gap": 0.25
+  }
+ ],
+ "post": {
+  "title": "I Used a Tank to Open One Jar",
+  "description": "The jar would not open. So he got a tank. 🫙💥\n\nWhat's the hardest jar in your kitchen?\n\n#dinosaur #tank #shorts",
+  "tags": "tank, jar, cannot open jar, dinosaur, t rex, duck, funny animation, 3d animation, comedy, kitchen, fail, low poly, shorts"
+ }
+}

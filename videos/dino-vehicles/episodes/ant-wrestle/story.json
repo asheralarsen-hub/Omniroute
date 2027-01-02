@@ -1,0 +1,48 @@
+{
+ "title": "An Ant Wants to Arm Wrestle",
+ "music": "western",
+ "tail": 0.9,
+ "lines": [
+  {
+   "id": "now",
+   "who": "KID",
+   "text": "Arm wrestle me. Now.",
+   "gap": 0.2
+  },
+  {
+   "id": "you",
+   "who": "G",
+   "text": "You? You're an ant!",
+   "gap": 0.75
+  },
+  {
+   "id": "win",
+   "who": "G",
+   "text": "Ha! Too easy!",
+   "gap": 0.45
+  },
+  {
+   "id": "warm",
+   "who": "KID",
+   "text": "Nice warm-up.",
+   "gap": 2.95
+  },
+  {
+   "id": "best",
+   "who": "G",
+   "text": "Best of three?",
+   "gap": 0.95
+  },
+  {
+   "id": "five",
+   "who": "G",
+   "text": "Best of five?",
+   "gap": 0.2
+  }
+ ],
+ "post": {
+  "title": "An Ant Wants to Arm Wrestle",
+  "description": "He won the first round. That was the warm-up. 🐜💪\n\nWho would you bet on?\n\n#dinosaur #ant #shorts",
+  "tags": "ant, arm wrestling, strong ant, dinosaur, t rex, tiny, giant kitchen, funny animation, 3d animation, comedy, low poly, shorts"
+ }
+}

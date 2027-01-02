@@ -56,7 +56,7 @@ with two numbers before we know what he wants. This is a small sample, so RESULT
 | Jan 2 (scheduled) | A Duck Took My Parking Spot. So I Built This. | Made earlier | | |
 | Jan 3 (scheduled) | I Shrank Myself to Steal One Crumb | Giant kitchen, tiny dinosaur | He falls into a cereal bowl | The crumb gets up: an ant is carrying it |
 | Jan 4 (scheduled) | I Took the Fastest Jet in the World to Escape a Duck | Made earlier | | |
-| Jan 5 | I Cooked One Pizza on a Volcano | Clay stop-motion | Pizza flies into the crater | The pizza comes back, on fire |
+| Jan 5 (scheduled) | I Cooked One Pizza on a Volcano | Clay stop-motion | Pizza flies into the crater | The pizza comes back, on fire |
 | Jan 6 (scheduled) | An Asteroid Killed My Family. So I Hit One With a Spaceship. | Made earlier | | |
 | Jan 7 | I'm Stuck in a Video Game and the Boss Is a Duck | Blocky side-scroller with lives and score | He loses his first life | The level starts running backwards |
 | Jan 8 | I Fell Into My Own Snow Globe | Inside a glass ball | The whole world gets shaken | The giant shaking it is the duck |
@@ -100,7 +100,7 @@ One joke, about 12 to 18 seconds, in the **same world as that day's big one**. I
 | Jan 1 (scheduled) | I Lost a Race to a Snail | Tunnel machine | The snail laps him, then waves |
 | Jan 2 (scheduled) | This Duck Parks Better Than Me | Parking lot | 214 tries, the duck needs one; he ends up on a lamp post |
 | Jan 3 (scheduled) | I Sneezed in the Flour | Same kitchen at normal size | One sneeze, the whole street is white and school is closed |
-| Jan 4 | I Opened the Window in the Fastest Jet | Spy jet | Only his face stays behind |
+| Jan 4 (scheduled) | I Opened the Window in the Fastest Jet | Spy jet | Only his face stays behind |
 | Jan 5 | I Toasted One Marshmallow. Too Much. | Clay volcano | The marshmallow grows bigger than the volcano |
 | Jan 6 | I Jumped Once on an Asteroid. Bye. | Asteroid | One hop and he never comes down |
 | Jan 7 | I Found the Secret Level. It's Homework. | Video game | He tries to go back out of the pipe |
@@ -137,7 +137,7 @@ Same rules as the quick one. Noon uses a vehicle from `episodes/`, the kind that
 | --- | --- | --- | --- | --- |
 | Jan 2 (scheduled) | I Ordered a Pizza to My Submarine | The pizza is outside, the ocean is too, and there is one door | I Built a Snowman. It Blinked. | It has been waiting for the bus since November; the bus makes a new snowman out of him |
 | Jan 3 (scheduled) | I Missed My Stop by 300 Miles | Flowers for Grandma on a train that does not stop; she gets there first | I Mailed Myself With a Catapult | Perfect landing, wrong address, return to sender |
-| Jan 4 | I Used a Tank to Open One Jar | The jar survives, the tank does not | An Ant Wants to Arm Wrestle | He wins. She calls it a warm-up and lifts the table |
+| Jan 4 (both scheduled) | I Used a Tank to Open One Jar | The jar survives, the tank does not | An Ant Wants to Arm Wrestle | He wins. She calls it a warm-up and lifts the table |
 | Jan 5 | I Got My Driver's License on the Ceiling | The examiner's clipboard, hat and lunch fall down | The Snail Wants a Rematch | This time both of them lose, to a leaf |
 | Jan 6 | I Asked for One Ice Cube | An icebreaker delivers the iceberg | I Washed My Car Too Well | The colour comes off, then the car |
 | Jan 7 | I Lost My Invisible Plane | He finds it with his face | I Salted My Soup With a Volcano | The soup is now an island |

@@ -5,6 +5,10 @@ Every film has its own story, and the end of each one leads back into its first 
 
 | Episode | Title | Length |
 | --- | --- | --- |
+| `volcano-pizza` | I Cooked One Pizza on a Volcano | 24 s |
+| `ant-wrestle` (comeback) | An Ant Wants to Arm Wrestle | 12 s |
+| `jet-window` (quick) | I Opened the Window in the Fastest Jet | 13 s |
+| `tank-jar` (machine) | I Used a Tank to Open One Jar | 12 s |
 | `one-crumb` | I Shrank Myself to Steal One Crumb | 24 s |
 | `catapult-mail` (comeback) | I Mailed Myself With a Catapult | 11 s |
 | `missed-stop` (machine) | I Missed My Stop by 300 Miles | 11 s |
@@ -188,6 +192,11 @@ Sources:
 44 hours), [Wikipedia](https://en.wikipedia.org/wiki/Northrop_B-2_Spirit) (cost, engines, exhaust mixing, skin, crew,
 toilet) and [BoltFlight](https://boltflight.com/how-the-b-2-spirit-uses-s-shaped-engine-ducts-to-outsmart-radar-and-heat-seeking-missiles/)
 (curved intakes, exhaust on top). The field width is the standard American football field.
+
+**Volcano pizza.** Real: lava at about 2,000 °F (Hawaiian lava is roughly 2,000 to 2,200 °F), and a cook in Guatemala,
+Mario David García, who bakes pizza on the hot rocks of the Pacaya volcano. The joke: the two seconds, the pizza coming
+back, and the volcano's opinion. Sources: [USGS](https://www.usgs.gov/faqs/how-hot-hawaiian-volcano),
+[Pizza Pacaya](https://en.wikipedia.org/wiki/Pizza_Pacaya), [Atlas Obscura](https://atlasobscura.com/articles/cooking-with-lava).
 
 Font: Lilita One (SIL Open Font License, `vendor/lilita-one-LICENSE.txt`).
 The coastlines on the globe come from NASA's Blue Marble, by way of the npm package
