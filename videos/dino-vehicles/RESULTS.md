@@ -13,6 +13,7 @@ Two hours says little about the end result: the New Year short had 236 views aft
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Dec 31, 7:24 pm | I Threw a Duck Into Next Year | big | Pop-up storybook | I'm throwing this duck into next year. | 236 | 2 | 0 |
 | Jan 1, 9:00 am | My Getaway Vehicle Is Slower Than a Snail | big | Cut-open ground | This is my getaway vehicle. It's slower than a snail. | 180 | 1 | 0 |
+| Jan 1, 3:00 pm | I Lost a Race to a Snail | quick | Running track, one joke, 12 s | I'm racing a snail. In this. | 280 | 1 | 0 |
 
 Kinds: big (9:00 am), machine (noon), quick (3:00 pm), comeback (6:00 pm).
 
