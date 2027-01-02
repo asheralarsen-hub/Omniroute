@@ -1,0 +1,18 @@
+{
+ "title": "I Mailed Myself With a Catapult",
+ "music": "island",
+ "tail": 1.75,
+ "lines": [
+  { "id": "hook", "who": "G", "text": "I'm mailing myself to the beach!", "gap": 1.15 },
+  { "id": "fly", "who": "G", "text": "First class!", "gap": 0.75 },
+  { "id": "land", "who": "G", "text": "Perfect landing!", "gap": 0.3 },
+  { "id": "wrong", "who": "D", "text": "Wrong address.", "gap": 0.4 },
+  { "id": "now", "who": "G", "text": "So, what now?", "gap": 0.6 },
+  { "id": "ret", "who": "D", "text": "Return to sender!", "gap": 0.05 }
+ ],
+ "post": {
+  "title": "I Mailed Myself With a Catapult",
+  "description": "Cheapest vacation ever. Always check the address. 📮\n\nWhere would you mail yourself?\n\n#dinosaur #3danimation #shorts",
+  "tags": "catapult, trebuchet, mail, vacation, beach, dinosaur, t rex, duck, funny animation, 3d animation, low poly, comedy, shorts"
+ }
+}

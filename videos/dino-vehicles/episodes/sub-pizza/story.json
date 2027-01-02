@@ -1,0 +1,18 @@
+{
+ "title": "I Ordered a Pizza to My Submarine",
+ "music": "island",
+ "tail": 0.9,
+ "lines": [
+  { "id": "hook", "who": "G", "text": "I ordered a pizza! To my submarine!", "gap": 0.35 },
+  { "id": "del", "who": "D", "text": "Delivery!", "gap": 0.3 },
+  { "id": "crack", "who": "G", "text": "Just a tiny crack.", "gap": 1.75 },
+  { "id": "pay", "who": "D", "text": "Twelve dollars, please.", "gap": 0.3 },
+  { "id": "change", "who": "G", "text": "Keep the change!", "gap": 1.45 },
+  { "id": "worth", "who": "G", "text": "Worth it.", "gap": 0.1 }
+ ],
+ "post": {
+  "title": "I Ordered a Pizza to My Submarine",
+  "description": "Delivery in 30 minutes or the ocean is free. 🍕\n\nWhat topping goes with seawater?\n\n#dinosaur #3danimation #shorts",
+  "tags": "submarine, pizza, pizza delivery, ocean, underwater, dinosaur, t rex, duck, funny animation, 3d animation, low poly, comedy, shorts"
+ }
+}

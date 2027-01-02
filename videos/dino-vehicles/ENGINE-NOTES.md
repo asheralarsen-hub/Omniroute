@@ -4,9 +4,9 @@ Read this instead of the engine files. Copy the shape of `episodes/trebuchet/fil
 
 **Order of work (keeps it cheap):** facts (1 or 2 searches) -> `story.json` -> `python3 engine/audio/voice.py episodes/<ep>` -> models + film ->
 one sheet of small test frames -> fix -> one more sheet -> `./build.sh <ep>` once -> check the file -> post.
-Test frames: `tools/peek.sh <ep> 0,2.5,4,6`. Checking the finished file: `tools/check.sh <ep>`. Never start a second build while one is running.
+Test frames: `tools/peek.sh <ep> 0,2.5,4,6`. It also names any sound or music that does not exist. Checking the finished file: `tools/check.sh <ep>`. Never start a second build while one is running.
 
-**story.json** `title, music (chase | phonk | synth | island | heist ...), tail, lines[{id, who, text, gap, pause?, say?, rate?, pitch?}], post{title, description, tags}`.
+**story.json** `title, music (heist | island | synth | chase | spooky | lullaby | noir | muzak | western | race | phonk), tail, lines[{id, who, text, gap, pause?, say?, rate?, pitch?}], post{title, description, tags}`.
 Voices: `G` dinosaur, `D` duck, `OLD KID MOON SHADOW MC` others.
 
 **film.js** `export default (S0, D) => { const { S, K } = world(S0, D); ... return K.film(look, base, shots); }`, `shots = [[start, (t, c) => {...}], ...]`.

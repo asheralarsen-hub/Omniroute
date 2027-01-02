@@ -135,8 +135,8 @@ Same rules as the quick one. Noon uses a vehicle from `episodes/`, the kind that
 
 | Day | 12:00 noon | The joke | 6:00 pm | The joke |
 | --- | --- | --- | --- | --- |
-| Jan 2 | I Ordered a Pizza to My Submarine | Delivery is a very wet fish, and he has to open the door to pay | I Mailed Myself With a Catapult | Stamp on his forehead, perfect landing, wrong address |
-| Jan 3 | I Missed My Stop by 300 Miles | He stands at the train door with flowers as stations fly by | I Built a Snowman. It Blinked. | The snowman was the neighbour, waiting for a bus |
+| Jan 2 (scheduled) | I Ordered a Pizza to My Submarine | The pizza is outside, the ocean is too, and there is one door | I Built a Snowman. It Blinked. | It has been waiting for the bus since November; the bus makes a new snowman out of him |
+| Jan 3 (scheduled) | I Missed My Stop by 300 Miles | Flowers for Grandma on a train that does not stop; she gets there first | I Mailed Myself With a Catapult | Perfect landing, wrong address, return to sender |
 | Jan 4 | I Used a Tank to Open One Jar | The jar survives, the tank does not | An Ant Wants to Arm Wrestle | He wins. She calls it a warm-up and lifts the table |
 | Jan 5 | I Got My Driver's License on the Ceiling | The examiner's clipboard, hat and lunch fall down | The Snail Wants a Rematch | This time both of them lose, to a leaf |
 | Jan 6 | I Asked for One Ice Cube | An icebreaker delivers the iceberg | I Washed My Car Too Well | The colour comes off, then the car |

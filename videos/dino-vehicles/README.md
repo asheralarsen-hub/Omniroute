@@ -6,6 +6,10 @@ Every film has its own story, and the end of each one leads back into its first 
 | Episode | Title | Length |
 | --- | --- | --- |
 | `one-crumb` | I Shrank Myself to Steal One Crumb | 24 s |
+| `catapult-mail` (comeback) | I Mailed Myself With a Catapult | 11 s |
+| `missed-stop` (machine) | I Missed My Stop by 300 Miles | 11 s |
+| `snowman` (comeback) | I Built a Snowman. It Blinked. | 12 s |
+| `sub-pizza` (machine) | I Ordered a Pizza to My Submarine | 12 s |
 | `flour` (quick) | I Sneezed in the Flour | 13 s |
 | `trebuchet` | I Threw a Duck Into Next Year | 31 s |
 | `parking` (quick) | This Duck Parks Better Than Me | 12 s |
@@ -86,6 +90,7 @@ Sources: [NOVA on the sling](https://www.pbs.org/wgbh/nova/lostempires/trebuchet
 
 **One crumb.** Real: ants can carry 10 to 50 times their own weight, and worker ants are all sisters. "Up to fifty" is the top of that range and differs by kind of
 ant. The sizes are a cartoon, not to scale. The shrinking button and the duck's temper are jokes. The flour short has no fact in it.
+The pizza, snowman, train and catapult shorts have no facts in them either; the miles and the speeds are jokes.
 Source: [Arizona State University, Ask A Biologist](https://askabiologist.asu.edu/content/ant-factoids).
 
 **Snail race.** At the tunnel machine's 50 feet a day, one 400 m lap (1,312 feet) takes 26 days, so the day counter is right. Fifty laps, the trophies and

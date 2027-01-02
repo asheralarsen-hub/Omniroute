@@ -1,0 +1,17 @@
+{
+ "title": "I Missed My Stop by 300 Miles",
+ "music": "race",
+ "tail": 1.15,
+ "lines": [
+  { "id": "hook", "who": "G", "text": "Grandma! I'm almost there!", "gap": 0.85 },
+  { "id": "miss", "who": "G", "text": "That was my stop!", "gap": 0.25 },
+  { "id": "next", "who": "D", "text": "Next stop? Three hundred miles.", "gap": 1.75 },
+  { "id": "sad", "who": "G", "text": "Sorry, Grandma.", "gap": 0.75 },
+  { "id": "late", "who": "OLD", "text": "You're late!", "gap": 0.1, "rate": "-5%", "pitch": "+6Hz" }
+ ],
+ "post": {
+  "title": "I Missed My Stop by 300 Miles",
+  "description": "The train goes 200 miles an hour. Grandma goes faster. 💐\n\nHow far did you go past your stop?\n\n#dinosaur #3danimation #shorts",
+  "tags": "bullet train, train, grandma, missed my stop, dinosaur, t rex, duck, funny animation, 3d animation, low poly, comedy, shorts"
+ }
+}
