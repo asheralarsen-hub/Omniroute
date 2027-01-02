@@ -56,7 +56,7 @@ A new film is a new folder in `episodes/` with a `story.json` and a `film.js` th
 
 ## The daily short
 
-Two new shorts a day for the channel: a big one at 9:00 am and a quick 12 to 18 second one at 3:00 pm, Hawaii time (see [PLAN.md](PLAN.md)). The rules for the big one:
+Four new shorts a day for the channel from 2 January 2027: a big one at 9:00 am and three short ones at noon, 3:00 pm and 6:00 pm, Hawaii time (see [PLAN.md](PLAN.md)). Every one is a different story. The rules for the big one:
 
 - **The dinosaur is always the main character.** He tells the story and is on screen in nearly every shot. Everyone else is a side character.
 - **A new look every time**: pop-up book, clay, toy town, comic, video game and so on. X-ray at most once a week.

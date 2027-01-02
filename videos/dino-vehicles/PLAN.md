@@ -1,7 +1,25 @@
-# January 2027: two dinosaur shorts a day
+# January 2027: four dinosaur shorts a day
 
-Two shorts a day, Hawaii time: the **big one at 9:00 am** (19:00 UTC) and the **quick one at 3:00 pm** (01:00 UTC the next day). The dinosaur is the star of all of them. Each new one gets a **new look**, so the channel
-never feels like the same video twice. X-ray is one tool, not the whole show: no more than one short a week.
+Four shorts a day from 2 January, Hawaii time. The dinosaur is the star of all of them.
+
+| Slot | Kind | UTC | What it is |
+| --- | --- | --- | --- |
+| 9:00 am | big | 19:00 the same date | A new look every day, 25 to 32 seconds |
+| 12:00 noon | machine | 22:00 the same date | A new joke with a machine that is already built, 12 to 18 seconds |
+| 3:00 pm | quick | 01:00 the next date | One joke in the world of that day's big one, 12 to 18 seconds |
+| 6:00 pm | comeback | 04:00 the next date | A new joke in a world from an earlier day, 12 to 18 seconds |
+
+X-ray is one tool, not the whole show: no more than one short a week.
+
+**Why four and not fifty.** Zernio takes 50 a day and YouTube keeps its own daily limit secret, so the uploads are not what holds us back. YouTube
+[does not pay for](https://support.google.com/youtube/answer/1311392?hl=en) videos that look mass-produced: made with a template, or "characters put in the same situation over and over again with
+the same outcome". The user wants the channel to earn money and to last the whole month on the credits there are. So every one of the four has to be a different story:
+
+- Before writing, look at the last ten shorts. Not the same situation, not the same ending. The duck does not always win; sometimes he does, sometimes nobody does.
+- No two shorts on one day have the same first line, the same opening move or the same last joke.
+- If there is no good joke for a slot, leave the slot empty. An empty slot costs nothing, a copy can cost the channel its income.
+
+**If credits or time run short**, drop the 6:00 pm one first, then noon, then 3:00 pm. The 9:00 am one always comes first: one short a day all month beats four a day that stop halfway.
 
 ## What the numbers say (YouTube retention, read 1 January 2027)
 
@@ -111,5 +129,26 @@ One joke, about 12 to 18 seconds, in the **same world as that day's big one**. I
 | Jan 30 | I Built a Bridge Out of Breadsticks | Kitchen test | The duck eats it while he is on it |
 | Jan 31 | Camera 4 Is Just Him Staring | Security cameras | Then it is all the cameras |
 
-**If credits or time run short, the big one comes first** and the quick one waits. One short a day all month beats two a day that stop halfway.
-This is a test: after the first week, compare the views of the quick ones with the big ones and keep what works.
+## The machine one, 12:00 noon, and the comeback, 6:00 pm
+
+Same rules as the quick one. Noon uses a vehicle from `episodes/`, the kind that did best on this channel (mostly 900 to 1,700 views). Six o'clock goes back to a world from an earlier day.
+
+| Day | 12:00 noon | The joke | 6:00 pm | The joke |
+| --- | --- | --- | --- | --- |
+| Jan 2 | I Ordered a Pizza to My Submarine | Delivery is a very wet fish, and he has to open the door to pay | I Mailed Myself With a Catapult | Stamp on his forehead, perfect landing, wrong address |
+| Jan 3 | I Missed My Stop by 300 Miles | He stands at the train door with flowers as stations fly by | I Built a Snowman. It Blinked. | The snowman was the neighbour, waiting for a bus |
+| Jan 4 | I Used a Tank to Open One Jar | The jar survives, the tank does not | An Ant Wants to Arm Wrestle | He wins. She calls it a warm-up and lifts the table |
+| Jan 5 | I Got My Driver's License on the Ceiling | The examiner's clipboard, hat and lunch fall down | The Snail Wants a Rematch | This time both of them lose, to a leaf |
+| Jan 6 | I Asked for One Ice Cube | An icebreaker delivers the iceberg | I Washed My Car Too Well | The colour comes off, then the car |
+| Jan 7 | I Lost My Invisible Plane | He finds it with his face | I Salted My Soup With a Volcano | The soup is now an island |
+| Jan 8 | I Took a Monster Truck Through a Drive-Thru | The building leaves with him, fries included | I Paused the Game. They Didn't. | He is the only one standing still |
+| Jan 9 | I Locked My Keys in the Spaceship | He is outside, in space, in slippers | I'm Selling My House. It's This Big. | The buyer puts it in a pocket |
+| Jan 10 | I Dug a Pool. Wrong Garden. | The neighbours are thrilled and invite everyone | My Rubber Duck Has Opinions | It rates his singing |
+| Jan 11 | I Delivered a Letter at Mach 3 | It arrives as toast, the reader loves it | My Cardboard Car Passed the Test | Then one cloud comes by |
+| Jan 12 | There's a Fish Driving My Submarine | The fish is better, he gets promoted to snack officer | I Live on the Ceiling Fan Now | Somebody turns it on |
+| Jan 13 | I Fell Asleep on the Roof of a Train | He wakes up with a new hat from every city | I Erased My Own Feet | He has to draw new ones, badly |
+| Jan 14 | I Gave My Tank a Bubble Bath | The bubbles win the battle | I Taught My Shadow One Trick | It does the trick without him |
+
+From 15 January on: fill these in from what the numbers say, a week at a time.
+
+This is a test. After the first week, compare the four kinds and keep what works; a kind that does clearly worse goes.
